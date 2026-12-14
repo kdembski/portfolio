@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { projects } from "./projects/data";
-import ProjectCard from "./projects/ProjectCard";
+import ProjectCard from "./projects/components/ProjectCard";
 import { recommendations } from "./recommendations";
-import Recommendation from "./Recommendation";
+import Recommendation from "./components/Recommendation";
 
 export default function Home() {
   return (
