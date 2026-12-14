@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   basePath: process.env.PAGES_BASE_PATH,
   // No image optimization server in a static export.
   images: { unoptimized: true },
+  // Stop `next dev` from writing AGENTS.md.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     rules: {
       "*.css": {
