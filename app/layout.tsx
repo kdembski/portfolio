@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,10 +21,17 @@ export const metadata: Metadata = {
 };
 
 const nav = [
-  ["/", "Home"],
-  ["/projects", "Projects"],
-  ["/about", "About"],
-];
+  ["/", "Home", LuHouse],
+  ["/projects", "Projects", LuFolderOpen],
+  ["/about", "About", LuContact],
+] as const;
+
+// Lucide set (lu) has no brand logos, so GitHub/LinkedIn come from Font Awesome (fa6).
+const contact = [
+  ["mailto:krldembski@gmail.com", "krldembski@gmail.com", LuMail],
+  ["https://github.com/kdembski", "GitHub", FaGithub],
+  ["https://www.linkedin.com/in/karol-dembski", "LinkedIn", FaLinkedin],
+] as const;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -34,8 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
           <Link href="/" className="font-semibold">Karol Dembski</Link>
           <nav className="flex gap-5 text-sm">
-            {nav.map(([href, label]) => (
-              <Link key={href} href={href} className="hover:underline">{label}</Link>
+            {nav.map(([href, label, Icon]) => (
+              <Link key={href} href={href} className="inline-flex items-center gap-1.5 hover:underline">
+                <Icon size={16} aria-hidden />
+                {label}
+              </Link>
             ))}
           </nav>
         </header>
@@ -43,9 +55,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer id="contact" className="mx-auto w-full max-w-3xl border-t border-zinc-200 px-6 py-10 dark:border-zinc-800">
           <h2 className="text-xl font-semibold">Contact</h2>
           <div className="mt-3 flex flex-wrap gap-5 text-sm">
-            <a href="mailto:krldembski@gmail.com" className="underline">krldembski@gmail.com</a>
-            <a href="https://github.com/kdembski" className="underline">GitHub</a>
-            <a href="https://www.linkedin.com/in/karol-dembski" className="underline">LinkedIn</a>
+            {contact.map(([href, label, Icon]) => (
+              <a key={href} href={href} className="inline-flex items-center gap-1.5 underline">
+                <Icon size={16} aria-hidden />
+                {label}
+              </a>
+            ))}
           </div>
         </footer>
       </body>
