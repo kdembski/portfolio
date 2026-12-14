@@ -1,5 +1,5 @@
 import Image from "next/image";
-import mascot from "./icon.svg";
+import mascot from "./mascot.svg";
 
 export default function Mascot() {
   return (
