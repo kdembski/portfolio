@@ -1,51 +1,172 @@
 import type { Metadata } from "next";
+import type { StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import { getProject } from "../data";
 import ProjectHeader from "../ProjectHeader";
+import Gallery, { type GalleryItem } from "../Gallery";
+import tokensPalette from "./images/tokens-palette.png";
+import tokensButton from "./images/tokens-button.png";
+import tokensInput from "./images/tokens-input.png";
+import buttonFigma from "./images/button-figma.png";
+import popupFigma from "./images/popup-figma.png";
+import figmaPlugin from "./images/figma-plugin.png";
+import buttonProps from "./images/button-props.png";
+import buttonAppearances from "./images/button-appearances.png";
+import storybook from "./images/storybook.png";
+import playground from "./images/playground.png";
 
 const project = getProject("design-system");
 
 export const metadata: Metadata = { title: project.title, description: project.summary };
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-semibold">{title}</h2>
+      <div className="mt-2 space-y-4 leading-7 text-zinc-700 dark:text-zinc-300">{children}</div>
+    </section>
+  );
+}
+
+// Screenshot mosaic with a caption; a click on a screenshot opens it full screen.
+function Shots({ aspect, items, caption }: { aspect: number; items: GalleryItem[]; caption: string }) {
+  return (
+    <figure className="mt-6">
+      <Gallery aspect={aspect} items={items} />
+      <figcaption className="mt-4 text-sm text-zinc-500">{caption}</figcaption>
+    </figure>
+  );
+}
+
+// One screenshot at full column width.
+function Shot({ src, alt, caption }: { src: StaticImageData; alt: string; caption: string }) {
+  return <Shots aspect={src.width / src.height} items={[{ src, alt, x: 0, y: 0, w: 100 }]} caption={caption} />;
+}
 
 export default function DesignSystem() {
   return (
     <article>
       <ProjectHeader project={project} />
 
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">My role</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
-          Built the whole system from scratch at Currenda: component library, Figma plugin, playground, API,
-          CLI, tests and MCP server.
+      <Section title="My role">
+        <p>
+          Built the whole system from scratch at Currenda (2023 – present): component library, design tokens,
+          Figma plugin, token API and CLI, playground, tests and MCP server. Since the first release in March
+          2024 the library has shipped 165 versions and grown to over 50 components used across the
+          company&apos;s products.
         </p>
-      </section>
+      </Section>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">Problem</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
-          Design and frontend drifted apart: components in Figma and in code had to be kept consistent by hand,
-          across multiple styling variants.
+      <Section title="Problem">
+        <p>
+          Every project in the company had its own component library, built and maintained separately, so the
+          same button or table was written again in each product. Design and frontend drifted apart. Components in Figma and in code had to be kept consistent by hand,
+          and every product needed its own styling variant, so a single change to a button meant edits in many
+          places and small differences crept in everywhere.
         </p>
-      </section>
+      </Section>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">Approach</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
-          A component library in Vue 3 documented in Storybook, mirrored by a set of Figma components. A design
-          token system maps to Figma Variables, and Figma Modes provide multiple styling variants. A React Figma
-          plugin handles the tokens, an Express API connects the system&apos;s elements, and a CLI manages the
-          system from the frontend app. A Vue 3 playground app tests and presents use cases. An MCP server gives
-          AI agents the tools and guidelines to build with the design system. Unit, integration and visual
-          regression tests cover it.
+      <Section title="Design tokens as the single source of truth">
+        <p>
+          Every visual decision lives in a design token, organized in three layers. The two global layers are
+          the brand layer, with raw values such as the palette, spacing and typography (
+          <code className="font-mono text-sm">global/color/primary/primary70</code>), and the semantic layer,
+          which names their purpose (<code className="font-mono text-sm">global/color/onSurface/primaryOnSurface</code>).
+          The component layer references semantic tokens per variant, type, size and state, for example{" "}
+          <code className="font-mono text-sm">button / color / solid / primary / enabled / bgColor</code>.
         </p>
-      </section>
+        <Shots
+          aspect={1.45}
+          items={[
+            { src: tokensPalette, alt: "Brand layer: primary color palette with a different value in each mode", x: 0, y: 0, w: 72 },
+            { src: tokensButton, alt: "Component layer: Button color tokens referencing semantic tokens in each mode", x: 26, y: 18, w: 74 },
+            { src: tokensInput, alt: "Component layer: Text Field color tokens referencing semantic tokens in each mode", x: 2, y: 44, w: 62 },
+          ]}
+          caption="Tokens in Figma Variables, one column per mode: the brand palette, then Button and Text Field component tokens. Click a screenshot to enlarge it."
+        />
+        <Shots
+          aspect={1.6}
+          items={[
+            { src: buttonFigma, alt: "Figma page with every button variant in small, regular and large sizes", x: 0, y: 0, w: 66 },
+            { src: popupFigma, alt: "Figma page with small and regular popup variants", x: 58, y: 12, w: 42 },
+          ]}
+          caption="Button and Popup components in Figma: every type, variant and state in each size, built from the same tokens as the code."
+        />
+      </Section>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">Result</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
-          Frontend and Figma stay synchronized through design tokens, multiple styling variants are supported out
-          of the box, and the team can prototype with AI on top of real components.
+      <Section title="Figma plugin">
+        <p>
+          A React Figma plugin exports tokens from Figma, validates them and publishes them as a new version.
+          Before publishing it shows a diff against the last version, so designers see exactly which tokens
+          change. It also imports tokens back into Figma and manages the icon set.
         </p>
-      </section>
+        <Shot
+          src={figmaPlugin}
+          alt="Figma plugin showing a side-by-side diff of changed button tokens"
+          caption="The plugin's change view: token values before and after, ready to validate and publish."
+        />
+      </Section>
+
+      <Section title="Token API and CLI">
+        <p>
+          An Express API stores every version of every component&apos;s tokens in object storage, validates them
+          and serves them per mode. A CLI published to the company registry connects frontend apps to it:{" "}
+          <code className="font-mono text-sm">cds init -m &lt;mode&gt;</code> picks the styling variant,{" "}
+          <code className="font-mono text-sm">cds update [component]</code> moves one component or all of them
+          to a newer token version, and <code className="font-mono text-sm">cds build</code> generates the
+          styles. Apps pin token versions per component, so a design change rolls out on purpose, never by
+          accident.
+        </p>
+      </Section>
+
+      <Section title="Component library and Storybook">
+        <p>
+          The library is written in Vue 3 and TypeScript on top of Vuetify 3. Each component reads its styles
+          only from the generated tokens. Storybook documents every component with a live playground, the full
+          props API and an appearances page that renders all combinations of variant, type and size, which
+          doubles as a visual check against Figma.
+        </p>
+        <Shots
+          aspect={1.35}
+          items={[
+            { src: storybook, alt: "Storybook page for the Text Editor component with its props table", x: 22, y: 0, w: 78 },
+            { src: buttonProps, alt: "Storybook props table for the Button component", x: 0, y: 22, w: 36 },
+            { src: buttonAppearances, alt: "Storybook grid of all button variants, types and sizes", x: 34, y: 42, w: 40 },
+          ]}
+          caption="Storybook: components grouped by category, each with a playground and a typed props table, plus an appearances page with every variant, type and size side by side, the code mirror of the Figma page."
+        />
+      </Section>
+
+      <Section title="Playground">
+        <p>
+          A Vue 3 playground app lets anyone write a component in the browser against any released version of
+          the library and any mode, and see it render live. The team uses it to test use cases and present
+          layouts. The API can also compile a playground file into a single self-contained HTML prototype that
+          opens without a server.
+        </p>
+        <Shot
+          src={playground}
+          alt="Playground app with Vue code on the left and a rendered dashboard on the right"
+          caption="A full dashboard built only from design system components in the playground."
+        />
+      </Section>
+
+      <Section title="AI and testing">
+        <p>
+          An MCP server gives AI agents the components, their APIs and usage guidelines, so they build
+          prototypes with real components instead of guessing. Unit and integration tests in Vitest cover the
+          library, the token pipeline is tested against recorded snapshots, and visual regression tests compare
+          screenshots of every component state.
+        </p>
+      </Section>
+
+      <Section title="Result">
+        <p>
+          Frontend and Figma stay synchronized through versioned design tokens. A new styling variant is a new
+          Figma Mode rather than new code, design changes reach apps through one CLI command, and the team can
+          prototype with AI on top of real components.
+        </p>
+      </Section>
     </article>
   );
 }
