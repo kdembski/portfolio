@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import Mascot from "./Mascot";
+import Mascot from "./components/Mascot";
 import "./globals.css";
 
 const geistSans = Geist({

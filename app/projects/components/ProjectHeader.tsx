@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
-import type { Project } from "./data";
+import type { Project } from "../data";
 
 export default function ProjectHeader({ project }: { project: Project }) {
   return (

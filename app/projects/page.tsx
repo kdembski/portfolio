@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { projects } from "./data";
-import ProjectCard from "./ProjectCard";
+import ProjectCard from "./components/ProjectCard";
 
 export const metadata: Metadata = { title: "Projects" };
 

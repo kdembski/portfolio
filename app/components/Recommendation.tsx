@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { recommendations } from "./recommendations";
+import type { recommendations } from "../recommendations";
 
 const LINES = 3;
 

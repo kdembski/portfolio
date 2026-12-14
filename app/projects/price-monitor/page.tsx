@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getProject } from "../data";
-import ProjectHeader from "../ProjectHeader";
+import ProjectHeader from "../components/ProjectHeader";
 
 const project = getProject("price-monitor");
 
