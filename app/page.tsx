@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { projects } from "./projects/data";
 import ProjectCard from "./projects/ProjectCard";
+import { recommendations } from "./recommendations";
+import Recommendation from "./Recommendation";
 
 export default function Home() {
   return (
@@ -22,6 +24,14 @@ export default function Home() {
         <Link href="/projects" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
           All projects <ArrowRight size={16} aria-hidden />
         </Link>
+      </section>
+      <section className="mt-16">
+        <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
+        <div className="mt-6 grid gap-4">
+          {recommendations.map((r) => (
+            <Recommendation key={r.name} r={r} />
+          ))}
+        </div>
       </section>
     </>
   );
