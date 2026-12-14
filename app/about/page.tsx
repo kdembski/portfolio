@@ -36,7 +36,7 @@ export default function About() {
   return (
     <>
       <h1 className="text-3xl font-semibold tracking-tight">About</h1>
-      <p className="mt-6 text-lg leading-8 text-zinc-700 dark:text-zinc-300">
+      <p className="mt-6 text-base leading-7 text-zinc-700 dark:text-zinc-300">
         I&apos;m a Software Engineer from Wrocław with over 5 years of experience building web
         applications in TypeScript. I built a design system
         that keeps frontend and design in sync, and introduced AI into

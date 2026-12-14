@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { LuArrowRight } from "react-icons/lu";
 import { projects } from "./projects/data";
 import ProjectCard from "./projects/ProjectCard";
 import { recommendations } from "./recommendations";
@@ -22,7 +22,7 @@ export default function Home() {
           ))}
         </div>
         <Link href="/projects" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
-          All projects <ArrowRight size={16} aria-hidden />
+          All projects <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
       <section className="mt-16">

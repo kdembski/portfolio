@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { LuArrowLeft } from "react-icons/lu";
 import { notFound } from "next/navigation";
 import { projects } from "../data";
 
@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   return (
     <article>
       <Link href="/projects" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:underline">
-        <ArrowLeft size={16} aria-hidden /> All projects
+        <LuArrowLeft size={16} aria-hidden /> All projects
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">{project.title}</h1>
       <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{project.summary}</p>
