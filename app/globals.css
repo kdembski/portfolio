@@ -10,6 +10,13 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --animate-blink: blink 4.5s infinite;
+
+  /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
+  @keyframes blink {
+    0%, 95%, 100% { transform: scaleY(0); }
+    97% { transform: scaleY(1); }
+  }
 }
 
 @media (prefers-color-scheme: dark) {

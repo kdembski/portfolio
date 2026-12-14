@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import Mascot from "./Mascot";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <Mascot />
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
           <Link href="/" className="font-semibold">Karol Dembski</Link>
           <nav className="flex gap-5 text-sm">
