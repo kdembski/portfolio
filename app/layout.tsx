@@ -13,10 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// TODO: replace placeholders.
 export const metadata: Metadata = {
-  title: { default: "Your Name — Software Developer", template: "%s — Your Name" },
-  description: "Portfolio: selected projects and case studies.",
+  title: { default: "Karol Dembski — Software Engineer", template: "%s — Karol Dembski" },
+  description: "Software Engineer from Wrocław building web applications in TypeScript.",
 };
 
 const nav = [
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
-          <Link href="/" className="font-semibold">Your Name</Link>
+          <Link href="/" className="font-semibold">Karol Dembski</Link>
           <nav className="flex gap-5 text-sm">
             {nav.map(([href, label]) => (
               <Link key={href} href={href} className="hover:underline">{label}</Link>
@@ -44,9 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer id="contact" className="mx-auto w-full max-w-3xl border-t border-zinc-200 px-6 py-10 dark:border-zinc-800">
           <h2 className="text-xl font-semibold">Contact</h2>
           <div className="mt-3 flex flex-wrap gap-5 text-sm">
-            <a href="mailto:you@example.com" className="underline">you@example.com</a>
+            <a href="mailto:krldembski@gmail.com" className="underline">krldembski@gmail.com</a>
             <a href="https://github.com/kdembski" className="underline">GitHub</a>
-            <a href="https://www.linkedin.com/in/your-profile" className="underline">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/karol-dembski" className="underline">LinkedIn</a>
           </div>
         </footer>
       </body>
