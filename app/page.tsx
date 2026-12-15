@@ -64,7 +64,7 @@ export default function Home() {
             <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
               <span>
                 {job.role}
-                <span className="block text-sm">{job.company}</span>
+                <span className="block text-sm text-zinc-500">{job.company}</span>
               </span>
               <span className="text-sm text-zinc-500">{job.period}</span>
               <p className="w-full text-sm leading-6 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
@@ -87,8 +87,8 @@ export default function Home() {
               </div>
               <figcaption className="mt-4 text-sm">
                 <span className="font-semibold">{r.name}</span>
-                <span className="text-zinc-500"> · {r.headline}</span>
-                <span className="block text-zinc-500">{r.context} · translated from Polish</span>
+                <span className="text-zinc-500"> {r.headline}</span>
+                <span className="block text-sm text-zinc-500">{r.context} · translated from Polish</span>
               </figcaption>
             </figure>
           ))}

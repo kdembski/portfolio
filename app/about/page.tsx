@@ -19,21 +19,22 @@ export default function About() {
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">Experience</h2>
-      {experience.map((job) => (
-        <div key={job.company} className="mt-5">
-          <div className="flex flex-wrap justify-between gap-x-4">
-            <h3 className="font-semibold">
-              {job.role} · <span className="font-normal">{job.company}</span>
-            </h3>
+      <ul className="mt-6 grid gap-5">
+        {experience.map((job) => (
+          <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
+            <span>
+              {job.role}
+              <span className="block text-sm text-zinc-500">{job.company}</span>
+            </span>
             <span className="text-sm text-zinc-500">{job.period}</span>
-          </div>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300">
-            {job.points.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            <ul className="w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+              {job.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
       <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{primarySkills.join(" · ")}</p>

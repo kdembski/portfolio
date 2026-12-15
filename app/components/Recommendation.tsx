@@ -75,8 +75,8 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
       </blockquote>
       <figcaption className="mt-4 text-sm">
         <span className="font-semibold">{r.name}</span>
-        <span className="text-zinc-500"> · {r.headline}</span>
-        <span className="block text-zinc-500">{r.context}</span>
+        <span className="text-zinc-500"> {r.headline}</span>
+        <span className="block text-sm text-zinc-500">{r.context}</span>
       </figcaption>
     </figure>
   );
