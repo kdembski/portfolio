@@ -58,7 +58,7 @@ export default function Home() {
         </Link>
       </section>
       <section className="mt-16">
-        <h2 className="text-2xl font-semibold">Experience</h2>
+        <h2 className="text-2xl font-semibold">Where I&apos;ve worked</h2>
         <ul className="mt-6 grid gap-3">
           {experience.map((job) => (
             <li key={job.company} className="flex flex-wrap justify-between gap-x-4">

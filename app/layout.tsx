@@ -3,7 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
-import Mascot from "./components/Mascot";
+// Mascot hidden for now; restore this import and <Mascot /> below to bring it back.
+// import Mascot from "./components/Mascot";
 import ThemeToggle from "./components/ThemeToggle";
 import "./globals.css";
 
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
-        <Mascot />
+        {/* <Mascot /> */}
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
           <Link href="/" className="font-semibold">Karol Dembski</Link>
           <nav className="flex gap-5 text-sm">
