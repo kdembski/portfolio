@@ -19,7 +19,7 @@ export default function About() {
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">Experience</h2>
-      <ul className="mt-6 grid gap-5">
+      <ul className="mt-2 grid gap-5">
         {experience.map((job) => (
           <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
             <span>
@@ -27,7 +27,8 @@ export default function About() {
               <span className="block text-sm text-zinc-500">{job.company}</span>
             </span>
             <span className="text-sm text-zinc-500">{job.period}</span>
-            <ul className="w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+            {job.intro && <p className="mt-2 w-full text-sm leading-6 text-zinc-700 dark:text-zinc-300">{job.intro}</p>}
+            <ul className="mt-2 w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
               {job.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -37,9 +38,9 @@ export default function About() {
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
-      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{primarySkills.join(" · ")}</p>
-      <h2 className="mt-6 text-xl font-semibold">Also worked with</h2>
-      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{secondarySkills.join(" · ")}</p>
+      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{primarySkills.join(" · ")}</p>
+      <h3 className="mt-6 font-semibold">Also worked with</h3>
+      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{secondarySkills.join(" · ")}</p>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
       <p className="mt-2 text-zinc-700 dark:text-zinc-300">
