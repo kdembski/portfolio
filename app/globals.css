@@ -23,12 +23,26 @@
 }
 
 :root.dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #18181b;
+  --foreground: #f4f4f4;
   color-scheme: dark;
+
+  /* Zinc shifted ~6% lighter (oklch L) than Tailwind defaults, dark mode only. */
+  --color-zinc-100: oklch(98.5% 0.001 286.375);
+  --color-zinc-300: oklch(91.5% 0.006 286.286);
+  --color-zinc-400: oklch(77% 0.015 286.067);
+  --color-zinc-500: oklch(62% 0.016 285.938);
+  --color-zinc-700: oklch(43% 0.013 285.805);
+  --color-zinc-800: oklch(33% 0.006 286.033);
+  --color-zinc-900: oklch(27% 0.006 285.885);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Reserve scrollbar space so content doesn't shift between short and long pages. */
+html {
+  scrollbar-gutter: stable;
 }

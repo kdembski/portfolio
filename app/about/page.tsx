@@ -1,36 +1,9 @@
 import type { Metadata } from "next";
+import Recommendation from "../components/Recommendation";
+import { recommendations } from "../recommendations";
+import { experience, primarySkills, secondarySkills } from "./data";
 
 export const metadata: Metadata = { title: "About" };
-
-const primarySkills = ["TypeScript", "JavaScript", "React", "Vue 3", "Node.js", "HTML", "CSS"];
-const secondarySkills = [
-  "Redux", "Nuxt.js", "Pinia", "Vuetify", "Vite", "Angular", "Express", "Prisma", "MySQL",
-  "SCSS", "Tailwind CSS", "Vitest", "Jest", "Playwright", "Storybook", "Figma",
-  "Docker", "GitHub Actions",
-];
-
-const experience = [
-  {
-    role: "Frontend Engineer",
-    company: "Currenda, Sopot",
-    period: "10.2023 – present",
-    points: [
-      "Built the company's design system from scratch: Vue 3 component library, Figma components and plugin, playground app, API, CLI and an MCP server.",
-      "Automated development and release processes via MCP servers integrating Jira, Bitbucket and Figma.",
-    ],
-  },
-  {
-    role: "Frontend Engineer",
-    company: "Virtua, Wrocław",
-    period: "05.2021 – 10.2023",
-    points: [
-      "Developed a business application: new features, component library, unit and e2e tests.",
-      "Worked directly with a US-based client.",
-      "Optimized frontend performance using Lighthouse and Core Web Vitals.",
-      "Developed online stores on Magento and Shopify.",
-    ],
-  },
-];
 
 export default function About() {
   return (
@@ -46,31 +19,40 @@ export default function About() {
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">Experience</h2>
-      {experience.map((job) => (
-        <div key={job.company} className="mt-5">
-          <div className="flex flex-wrap justify-between gap-x-4">
-            <h3 className="font-semibold">
-              {job.role} · <span className="font-normal">{job.company}</span>
-            </h3>
+      <ul className="mt-2 grid gap-5">
+        {experience.map((job) => (
+          <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
+            <span>
+              {job.role}
+              <span className="block text-sm text-zinc-500">{job.company}</span>
+            </span>
             <span className="text-sm text-zinc-500">{job.period}</span>
-          </div>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300">
-            {job.points.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            {job.intro && <p className="mt-2 w-full text-sm leading-6 text-zinc-700 dark:text-zinc-300">{job.intro}</p>}
+            <ul className="mt-2 w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+              {job.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
-      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{primarySkills.join(" · ")}</p>
-      <h2 className="mt-6 text-xl font-semibold">Also worked with</h2>
-      <p className="mt-2 font-mono text-zinc-500">{secondarySkills.join(" · ")}</p>
+      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{primarySkills.join(" · ")}</p>
+      <h3 className="mt-6 font-semibold">Also worked with</h3>
+      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{secondarySkills.join(" · ")}</p>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
       <p className="mt-2 text-zinc-700 dark:text-zinc-300">
-        Automation and Robotics, Wrocław University of Science and Technology (2015 – 2020)
+        Automation and Robotics, Wrocław University of Science and Technology (2015 - 2020)
       </p>
+
+      <h2 id="recommendations" className="mt-10 scroll-mt-8 text-xl font-semibold">Recommendations</h2>
+      <div className="mt-4 grid gap-4">
+        {recommendations.map((r) => (
+          <Recommendation key={r.name} r={r} />
+        ))}
+      </div>
 
       <h2 className="mt-10 text-xl font-semibold">Outside work</h2>
       <p className="mt-2 text-zinc-700 dark:text-zinc-300">
