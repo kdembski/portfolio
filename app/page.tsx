@@ -57,13 +57,14 @@ export default function Home() {
           All projects <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
-      <section className="mt-24">
+      <section className="mt-16">
         <h2 className="text-2xl font-semibold">Where I&apos;ve worked</h2>
         <ul className="mt-6 grid gap-5">
           {experience.map((job) => (
             <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
-              <span className="font-semibold">
-                {job.role} · <span className="font-normal">{job.company}</span>
+              <span>
+                {job.role}
+                <span className="block text-sm">{job.company}</span>
               </span>
               <span className="text-sm text-zinc-500">{job.period}</span>
               <p className="w-full text-sm leading-6 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
@@ -74,7 +75,7 @@ export default function Home() {
           Full experience <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
-      <section className="mt-24">
+      <section className="mt-16">
         <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
         <div className="mt-6 grid gap-4">
           {recommendations.filter((r) => r.quotes).map((r) => (
