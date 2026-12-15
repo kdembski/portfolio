@@ -17,7 +17,7 @@ const skillIcons = {
 export default function Home() {
   return (
     <>
-      <section className="pb-12">
+      <section className="pb-16">
         <h1 className="text-4xl font-semibold tracking-tight">Hi, I&apos;m Karol.</h1>
         <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
@@ -57,15 +57,16 @@ export default function Home() {
           All projects <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
-      <section className="mt-16">
+      <section className="mt-24">
         <h2 className="text-2xl font-semibold">Where I&apos;ve worked</h2>
-        <ul className="mt-6 grid gap-3">
+        <ul className="mt-6 grid gap-5">
           {experience.map((job) => (
             <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
               <span className="font-semibold">
                 {job.role} · <span className="font-normal">{job.company}</span>
               </span>
               <span className="text-sm text-zinc-500">{job.period}</span>
+              <p className="w-full text-sm leading-6 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
             </li>
           ))}
         </ul>
@@ -73,12 +74,16 @@ export default function Home() {
           Full experience <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
-      <section className="mt-16">
+      <section className="mt-24">
         <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
         <div className="mt-6 grid gap-4">
-          {recommendations.filter((r) => r.quote).map((r) => (
+          {recommendations.filter((r) => r.quotes).map((r) => (
             <figure key={r.name} className="border border-zinc-200 p-5 dark:border-zinc-800">
-              <blockquote className="leading-7 text-zinc-700 dark:text-zinc-300">“{r.quote}”</blockquote>
+              <div className="space-y-3">
+                {r.quotes?.map((q) => (
+                  <blockquote key={q} className="leading-7 text-zinc-700 dark:text-zinc-300">“{q}”</blockquote>
+                ))}
+              </div>
               <figcaption className="mt-4 text-sm">
                 <span className="font-semibold">{r.name}</span>
                 <span className="text-zinc-500"> · {r.headline}</span>

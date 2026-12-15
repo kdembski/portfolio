@@ -8,18 +8,20 @@ export const secondarySkills = [
 
 export const experience = [
   {
-    role: "Frontend Engineer",
+    role: "Frontend Developer",
     company: "Currenda, Sopot",
     period: "10.2023 - present",
+    summary: "Built the company's design system from scratch and automated development and release work with AI.",
     points: [
       "Built the company's design system from scratch: Vue 3 component library, Figma components and plugin, playground app, API, CLI and an MCP server.",
       "Automated development and release processes via MCP servers integrating Jira, Bitbucket and Figma.",
     ],
   },
   {
-    role: "Frontend Engineer",
+    role: "Frontend Developer",
     company: "Virtua, Wrocław",
     period: "05.2021 - 10.2023",
+    summary: "Built a business application for a US client and online stores on Magento and Shopify.",
     points: [
       "Developed a business application: new features, component library, unit and e2e tests.",
       "Worked directly with a US-based client.",
