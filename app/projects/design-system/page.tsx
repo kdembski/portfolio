@@ -54,7 +54,7 @@ export default function DesignSystem() {
 
       <Section title="My role">
         <p>
-          Built the whole system from scratch at Currenda (2023 â€“ present): component library, design tokens,
+          Built the whole system from scratch at Currenda (2023 - present): component library, design tokens,
           Figma plugin, token API and CLI, playground, tests and MCP server. Since the first release in March
           2024 the library has shipped 165 versions and grown to over 50 components used across the
           company&apos;s products.

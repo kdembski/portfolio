@@ -14,7 +14,7 @@ export default function PriceMonitor() {
       <section className="mt-8">
         <h2 className="text-xl font-semibold">My role</h2>
         <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
-          Private project (2024 – present), designed and built end to end. Repositories: scraper, admin, server.
+          Private project (2024 - present), designed and built end to end. Repositories: scraper, admin, server.
         </p>
       </section>
 

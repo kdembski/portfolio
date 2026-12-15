@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Karol Dembski — Software Engineer", template: "%s — Karol Dembski" },
+  title: { default: "Karol Dembski - Software Engineer", template: "%s - Karol Dembski" },
   description: "Software Engineer from Wrocław building web applications in TypeScript.",
 };
 

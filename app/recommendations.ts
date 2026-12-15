@@ -1,9 +1,11 @@
 // From LinkedIn, quoted in the original Polish. Line breaks are kept (whitespace-pre-line).
+// `quote`: a short English translation, shown on the home page.
 export const recommendations = [
   {
     name: "Yevhen Shershen",
     headline: "AI Frontend Developer",
     context: "Currenda, different team",
+    quote: "He doesn't stop at completing the task: he looks at the problem more broadly, proposes a good solution and makes sure it is well thought out, scalable and easy to build on.",
     text: `Miałem przyjemność pracować z Karolem i mogę z pełnym przekonaniem powiedzieć, że jest świetnym specjalistą oraz osobą, z którą po prostu bardzo dobrze się współpracuje.
 
 Karol wyróżnia się bardzo dobrą znajomością frontendu, szczególnie TypeScriptu i Vue, a także dużą dbałością o jakość kodu, architekturę i doświadczenie użytkownika. Nie ogranicza się tylko do realizacji zadania — potrafi spojrzeć na problem szerzej, zaproponować dobre rozwiązanie i zadbać o to, aby było ono przemyślane, skalowalne i wygodne w dalszym rozwoju.
@@ -16,6 +18,7 @@ To osoba, która łączy solidne kompetencje techniczne z odpowiedzialnością, 
     name: "Michał Sipiński",
     headline: "Front-end Developer",
     context: "Currenda, different team",
+    quote: "Karol came to Currenda and built a modern component library the way it should be done. The time from a request to delivery is usually shorter than the meetings with the business about naming the services.",
     text: `Karol przyszedł do Currendy i stworzył nowoczesną bibliotekę komponentów tak jak to powinno się robić - zintegrowaną z Design System firmy, przyjemną w używaniu, rozszerzalną o niekiedy zbyt oryginalne pomysły projektantów i świetnie udokumentowaną.
 
 Technicznie to magik w Typescript i Vue, a do tego mocno skupiony na tym, żeby interfejs był przyjazny użytkownikowi w praktyce, a nie tylko ładnie wyglądał na makiecie.
