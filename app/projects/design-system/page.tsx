@@ -7,9 +7,13 @@ import Gallery, { type GalleryItem } from "../components/Gallery";
 import tokensPalette from "./images/tokens-palette.png";
 import tokensButton from "./images/tokens-button.png";
 import tokensInput from "./images/tokens-input.png";
-import buttonFigma from "./images/button-figma.png";
-import popupFigma from "./images/popup-figma.png";
+import figmaButton from "./images/figma-button.png";
+import figmaButtonIcon from "./images/figma-button-icon.png";
+import figmaPopup from "./images/figma-popup.png";
+import figmaNotification from "./images/figma-notification.png";
+import figmaChip from "./images/figma-chip.png";
 import figmaPlugin from "./images/figma-plugin.png";
+import figmaPluginTokens from "./images/figma-plugin-tokens.png";
 import buttonProps from "./images/button-props.png";
 import buttonAppearances from "./images/button-appearances.png";
 import storybook from "./images/storybook.png";
@@ -29,10 +33,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 // Screenshot mosaic with a caption; a click on a screenshot opens it full screen.
-function Shots({ aspect, items, caption }: { aspect: number; items: GalleryItem[]; caption: string }) {
+function Shots({ aspect, items, caption, filled }: { aspect: number; items: GalleryItem[]; caption: string; filled?: boolean }) {
   return (
     <figure className="mt-6">
-      <Gallery aspect={aspect} items={items} />
+      <Gallery aspect={aspect} items={items} filled={filled} />
       <figcaption className="mt-4 text-sm text-zinc-500">{caption}</figcaption>
     </figure>
   );
@@ -84,13 +88,26 @@ export default function DesignSystem() {
           ]}
           caption="Tokens in Figma Variables, one column per mode: the brand palette, then Button and Text Field component tokens. Click a screenshot to enlarge it."
         />
+      </Section>
+
+      <Section title="Figma components">
+        <p>
+          Every component in the code has a Figma counterpart, close to 40 in total. Each one is built from Figma
+          component variants for size, type, variant and state, and every visual property is bound to its
+          component tokens. Switching the mode restyles the whole design for another product, so designers work
+          with exactly what the frontend ships.
+        </p>
         <Shots
-          aspect={1.6}
+          aspect={2.26}
+          filled
           items={[
-            { src: buttonFigma, alt: "Figma page with every button variant in small, regular and large sizes", x: 0, y: 0, w: 66 },
-            { src: popupFigma, alt: "Figma page with small and regular popup variants", x: 58, y: 12, w: 42 },
+            { src: figmaButton, alt: "Figma Button variants: solid, outlined and text in each type and state", x: 0, y: 3, w: 39.8 },
+            { src: figmaButtonIcon, alt: "Figma icon-only Button variants in each type and state", x: 32, y: 14.4, w: 17.2 },
+            { src: figmaPopup, alt: "Figma Popup variants, plain and with a danger accent", x: 51, y: 0, w: 36.4 },
+            { src: figmaNotification, alt: "Figma Notification variants for every status", x: 66.7, y: 8.6, w: 26.8 },
+            { src: figmaChip, alt: "Figma Chip variants in each state", x: 82.5, y: 40.9, w: 17.5 },
           ]}
-          caption="Button and Popup components in Figma: every type, variant and state in each size, built from the same tokens as the code."
+          caption="Button, icon-only Button, Notification, Popup and Chip in Figma: every type, variant and state, built from the same tokens as the code."
         />
       </Section>
 
@@ -100,10 +117,13 @@ export default function DesignSystem() {
           Before publishing it shows a diff against the last version, so designers see exactly which tokens
           change. It also imports tokens back into Figma and manages the icon set.
         </p>
-        <Shot
-          src={figmaPlugin}
-          alt="Figma plugin showing a side-by-side diff of changed button tokens"
-          caption="The plugin's change view: token values before and after, ready to validate and publish."
+        <Shots
+          aspect={2.04}
+          items={[
+            { src: figmaPluginTokens, alt: "Figma plugin showing the exported Button tokens as a JSON tree", x: 0, y: 0, w: 42 },
+            { src: figmaPlugin, alt: "Figma plugin showing a side-by-side diff of changed button tokens", x: 30, y: 14, w: 70 },
+          ]}
+          caption="The plugin's token view, with the exported tokens as a JSON tree, and its change view, with values before and after, ready to validate and publish."
         />
       </Section>
 
