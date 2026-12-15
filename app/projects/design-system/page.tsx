@@ -32,11 +32,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-// Screenshot mosaic with a caption; a click on a screenshot opens it full screen.
-function Shots({ aspect, items, caption, filled }: { aspect: number; items: GalleryItem[]; caption: string; filled?: boolean }) {
+// Screenshot row with a caption; a click on a screenshot opens it full screen.
+function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: string; filled?: boolean }) {
   return (
     <figure className="mt-6">
-      <Gallery aspect={aspect} items={items} filled={filled} />
+      <Gallery items={items} filled={filled} />
       <figcaption className="mt-4 text-sm text-zinc-500">{caption}</figcaption>
     </figure>
   );
@@ -44,7 +44,7 @@ function Shots({ aspect, items, caption, filled }: { aspect: number; items: Gall
 
 // One screenshot at full column width.
 function Shot({ src, alt, caption }: { src: StaticImageData; alt: string; caption: string }) {
-  return <Shots aspect={src.width / src.height} items={[{ src, alt, x: 0, y: 0, w: 100 }]} caption={caption} />;
+  return <Shots items={[{ src, alt }]} caption={caption} />;
 }
 
 export default function DesignSystem() {
@@ -54,7 +54,7 @@ export default function DesignSystem() {
 
       <Section title="My role">
         <p>
-          Built the whole system from scratch at Currenda (2023 – present): component library, design tokens,
+          Built the whole system from scratch at Currenda (2023 â€“ present): component library, design tokens,
           Figma plugin, token API and CLI, playground, tests and MCP server. Since the first release in March
           2024 the library has shipped 165 versions and grown to over 50 components used across the
           company&apos;s products.
@@ -80,11 +80,10 @@ export default function DesignSystem() {
           <code className="font-mono text-sm">button / color / solid / primary / enabled / bgColor</code>.
         </p>
         <Shots
-          aspect={1.45}
           items={[
-            { src: tokensPalette, alt: "Brand layer: primary color palette with a different value in each mode", x: 0, y: 0, w: 72 },
-            { src: tokensButton, alt: "Component layer: Button color tokens referencing semantic tokens in each mode", x: 26, y: 18, w: 74 },
-            { src: tokensInput, alt: "Component layer: Text Field color tokens referencing semantic tokens in each mode", x: 2, y: 44, w: 62 },
+            { src: tokensPalette, alt: "Brand layer: primary color palette with a different value in each mode" },
+            { src: tokensButton, alt: "Component layer: Button color tokens referencing semantic tokens in each mode" },
+            { src: tokensInput, alt: "Component layer: Text Field color tokens referencing semantic tokens in each mode" },
           ]}
           caption="Tokens in Figma Variables, one column per mode: the brand palette, then Button and Text Field component tokens. Click a screenshot to enlarge it."
         />
@@ -98,14 +97,13 @@ export default function DesignSystem() {
           with exactly what the frontend ships.
         </p>
         <Shots
-          aspect={2.26}
           filled
           items={[
-            { src: figmaButton, alt: "Figma Button variants: solid, outlined and text in each type and state", x: 0, y: 3, w: 39.8 },
-            { src: figmaButtonIcon, alt: "Figma icon-only Button variants in each type and state", x: 32, y: 14.4, w: 17.2 },
-            { src: figmaPopup, alt: "Figma Popup variants, plain and with a danger accent", x: 51, y: 0, w: 36.4 },
-            { src: figmaNotification, alt: "Figma Notification variants for every status", x: 66.7, y: 8.6, w: 26.8 },
-            { src: figmaChip, alt: "Figma Chip variants in each state", x: 82.5, y: 40.9, w: 17.5 },
+            { src: figmaButton, alt: "Figma Button variants: solid, outlined and text in each type and state" },
+            { src: figmaButtonIcon, alt: "Figma icon-only Button variants in each type and state" },
+            { src: figmaPopup, alt: "Figma Popup variants, plain and with a danger accent" },
+            { src: figmaNotification, alt: "Figma Notification variants for every status" },
+            { src: figmaChip, alt: "Figma Chip variants in each state" },
           ]}
           caption="Button, icon-only Button, Notification, Popup and Chip in Figma: every type, variant and state, built from the same tokens as the code."
         />
@@ -118,10 +116,9 @@ export default function DesignSystem() {
           change. It also imports tokens back into Figma and manages the icon set.
         </p>
         <Shots
-          aspect={2.04}
           items={[
-            { src: figmaPluginTokens, alt: "Figma plugin showing the exported Button tokens as a JSON tree", x: 0, y: 0, w: 42 },
-            { src: figmaPlugin, alt: "Figma plugin showing a side-by-side diff of changed button tokens", x: 30, y: 14, w: 70 },
+            { src: figmaPluginTokens, alt: "Figma plugin showing the exported Button tokens as a JSON tree" },
+            { src: figmaPlugin, alt: "Figma plugin showing a side-by-side diff of changed button tokens" },
           ]}
           caption="The plugin's token view, with the exported tokens as a JSON tree, and its change view, with values before and after, ready to validate and publish."
         />
@@ -147,11 +144,10 @@ export default function DesignSystem() {
           doubles as a visual check against Figma.
         </p>
         <Shots
-          aspect={1.35}
           items={[
-            { src: storybook, alt: "Storybook page for the Text Editor component with its props table", x: 22, y: 0, w: 78 },
-            { src: buttonProps, alt: "Storybook props table for the Button component", x: 0, y: 22, w: 36 },
-            { src: buttonAppearances, alt: "Storybook grid of all button variants, types and sizes", x: 34, y: 42, w: 40 },
+            { src: storybook, alt: "Storybook page for the Text Editor component with its props table" },
+            { src: buttonProps, alt: "Storybook props table for the Button component" },
+            { src: buttonAppearances, alt: "Storybook grid of all button variants, types and sizes" },
           ]}
           caption="Storybook: components grouped by category, each with a playground and a typed props table, plus an appearances page with every variant, type and size side by side, the code mirror of the Figma page."
         />
