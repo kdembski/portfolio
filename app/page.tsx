@@ -8,7 +8,7 @@ import Recommendation from "./components/Recommendation";
 export default function Home() {
   return (
     <>
-      <section className="py-12">
+      <section className="pb-12">
         <h1 className="text-4xl font-semibold tracking-tight">Hi, I&apos;m Karol.</h1>
         <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.

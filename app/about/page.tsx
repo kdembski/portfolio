@@ -65,7 +65,7 @@ export default function About() {
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
       <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{primarySkills.join(" · ")}</p>
       <h2 className="mt-6 text-xl font-semibold">Also worked with</h2>
-      <p className="mt-2 font-mono text-zinc-500">{secondarySkills.join(" · ")}</p>
+      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-300">{secondarySkills.join(" · ")}</p>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
       <p className="mt-2 text-zinc-700 dark:text-zinc-300">

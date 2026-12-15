@@ -50,7 +50,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
   const collapsed = !open && cut != null;
 
   return (
-    <figure className="rounded-lg border border-zinc-200 p-5 dark:border-zinc-800">
+    <figure className="border border-zinc-200 p-5 dark:border-zinc-800">
       <blockquote
         ref={ref}
         lang="pl"

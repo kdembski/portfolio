@@ -5,7 +5,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="block rounded-lg border border-zinc-200 p-5 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
+      className="block border border-zinc-200 p-5 hover:bg-zinc-100 dark:border-zinc-800 dark:hover:bg-zinc-900"
     >
       <h3 className="font-semibold">{project.title}</h3>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">{project.summary}</p>
