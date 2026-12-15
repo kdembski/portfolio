@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
+import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
 import { projects } from "./projects/data";
 import ProjectCard from "./projects/components/ProjectCard";
 import { recommendations } from "./recommendations";
 import { experience, primarySkills } from "./about/data";
 
-// Figures from the Design System project page.
-const stats = [
-  ["5+", "years building web apps"],
-  ["50+", "components in the design system"],
-  ["165", "library releases since 2024"],
-];
+// Simple Icons (si) has the brand logos; keyed by primarySkills names, with brand colors.
+const skillIcons = {
+  TypeScript: [SiTypescript, "#3178C6"],
+  React: [SiReact, "#3ABCE2"],
+  "Vue 3": [SiVuedotjs, "#33A06F"],
+  "Node.js": [SiNodedotjs, "#5FA04E"],
+} as const;
 
 export default function Home() {
   return (
@@ -20,7 +22,18 @@ export default function Home() {
         <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
         </p>
-        <p className="mt-4 inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-zinc-700 dark:text-zinc-300">
+          {primarySkills.map((skill) => {
+            const [Icon, color] = skillIcons[skill];
+            return (
+              <li key={skill} className="inline-flex items-center gap-2">
+                <Icon size={16} color={color} aria-hidden />
+                {skill}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-6 inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
           <span className="size-2 rounded-full bg-green-500" aria-hidden />
           Open to work · Wrocław / Remote
         </p>
@@ -32,15 +45,6 @@ export default function Home() {
             About me
           </Link>
         </div>
-        <div className="mt-10 grid grid-cols-3 gap-4">
-          {stats.map(([value, label]) => (
-            <div key={label}>
-              <p className="text-3xl font-semibold tracking-tight">{value}</p>
-              <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{label}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-8 font-mono text-sm text-zinc-700 dark:text-zinc-300">{primarySkills.join(" · ")}</p>
       </section>
       <section>
         <h2 className="text-2xl font-semibold">Things I&apos;ve built</h2>
