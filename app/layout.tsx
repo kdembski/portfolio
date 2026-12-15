@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import Mascot from "./components/Mascot";
+import ThemeToggle from "./components/ThemeToggle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,12 +35,20 @@ const contact = [
   ["https://www.linkedin.com/in/karol-dembski", "LinkedIn", FaLinkedin],
 ] as const;
 
+// Runs in <head> before paint: saved choice, else system preference. Avoids a flash of the wrong theme.
+const themeScript = `document.documentElement.classList.toggle("dark",localStorage.theme==="dark"||(!("theme" in localStorage)&&matchMedia("(prefers-color-scheme: dark)").matches))`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // themeScript adds .dark before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <Mascot />
         <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-6">
@@ -51,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 {label}
               </Link>
             ))}
+            <ThemeToggle />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">{children}</main>
