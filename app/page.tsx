@@ -4,6 +4,7 @@ import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
 import { projects } from "./projects/data";
 import ProjectCard from "./projects/components/ProjectCard";
 import { recommendations } from "./recommendations";
+import LinkedinRecommendationsLink from "@/app/components/LinkedinRecommendationsLink";
 import Timeline from "@/app/components/Timeline";
 import { experience, primarySkills } from "./about/data";
 
@@ -73,7 +74,10 @@ export default function Home() {
         </Link>
       </section>
       <section className="mt-16">
-        <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
+          <LinkedinRecommendationsLink />
+        </div>
         <div className="mt-6 grid gap-4">
           {recommendations.filter((r) => r.quotes).map((r) => (
             <figure key={r.name} className="border border-zinc-200 p-5 dark:border-zinc-800">

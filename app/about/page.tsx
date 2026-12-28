@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Chip from "@/app/components/Chip";
+import LinkedinRecommendationsLink from "@/app/components/LinkedinRecommendationsLink";
 import Recommendation from "../components/Recommendation";
 import Timeline from "@/app/components/Timeline";
 import { recommendations } from "../recommendations";
@@ -67,7 +68,10 @@ export default function About() {
         Automation and Robotics, Wrocław University of Science and Technology (2015 - 2020)
       </p>
 
-      <h2 id="recommendations" className="mt-10 scroll-mt-8 text-xl font-semibold">Recommendations</h2>
+      <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="recommendations" className="scroll-mt-8 text-xl font-semibold">Recommendations</h2>
+        <LinkedinRecommendationsLink />
+      </div>
       <div className="mt-4 grid gap-4">
         {recommendations.map((r) => (
           <Recommendation key={r.name} r={r} />

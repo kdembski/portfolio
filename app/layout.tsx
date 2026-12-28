@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { LINKEDIN_URL } from "@/app/links";
 import Mascot from "./components/Mascot";
 import ThemeToggle from "./components/ThemeToggle";
 import "./globals.css";
@@ -32,7 +33,7 @@ const nav = [
 const contact = [
   ["mailto:krldembski@gmail.com", "krldembski@gmail.com", LuMail],
   ["https://github.com/kdembski", "GitHub", FaGithub],
-  ["https://www.linkedin.com/in/karol-dembski", "LinkedIn", FaLinkedin],
+  [LINKEDIN_URL, "LinkedIn", FaLinkedin],
 ] as const;
 
 // Runs in <head> before paint: saved choice, else system preference. Avoids a flash of the wrong theme.
