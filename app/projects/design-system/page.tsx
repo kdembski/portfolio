@@ -27,7 +27,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
       <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="mt-2 space-y-4 leading-7 text-zinc-700 dark:text-zinc-300">{children}</div>
+      <div className="mt-2 space-y-4 leading-7">{children}</div>
     </section>
   );
 }
@@ -37,7 +37,7 @@ function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: stri
   return (
     <figure className="mt-6">
       <Gallery items={items} filled={filled} />
-      <figcaption className="mt-4 text-sm text-zinc-500">{caption}</figcaption>
+      <figcaption className="mt-4 text-sm text-muted-foreground">{caption}</figcaption>
     </figure>
   );
 }

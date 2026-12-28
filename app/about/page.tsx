@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <h1 className="text-3xl font-semibold tracking-tight">About</h1>
-      <p className="mt-6 text-base leading-7 text-zinc-700 dark:text-zinc-300">
+      <p className="mt-6 text-base leading-7">
         I&apos;m a Software Engineer from Wrocław with over 5 years of experience building web
         applications in TypeScript. I built a design system
         that keeps frontend and design in sync, and introduced AI into
@@ -64,7 +64,7 @@ export default function About() {
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
-      <p className="mt-2 text-zinc-700 dark:text-zinc-300">
+      <p className="mt-2">
         Automation and Robotics, Wrocław University of Science and Technology (2015 - 2020)
       </p>
 
@@ -79,7 +79,7 @@ export default function About() {
       </div>
 
       <h2 className="mt-10 text-xl font-semibold">Outside work</h2>
-      <p className="mt-2 text-zinc-700 dark:text-zinc-300">
+      <p className="mt-2">
         Hiking and nature walks; strategy, logic and card games.
       </p>
     </>

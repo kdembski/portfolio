@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">{children}</main>
-        <footer id="contact" className="mx-auto w-full max-w-3xl border-t border-zinc-200 px-6 py-10 dark:border-zinc-800">
+        <footer id="contact" className="mx-auto w-full max-w-3xl border-t border-border px-6 py-10">
           <h2 className="text-xl font-semibold">Contact</h2>
           <div className="mt-3 flex flex-wrap gap-5 text-sm">
             {contact.map(([href, label, Icon]) => (

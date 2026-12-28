@@ -55,7 +55,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
       <blockquote
         ref={ref}
         lang="pl"
-        className={`whitespace-pre-line text-sm leading-6 text-zinc-700 dark:text-zinc-300 ${cut === undefined && !open ? `line-clamp-3` : ""}`}
+        className={`whitespace-pre-line text-sm leading-6 ${cut === undefined && !open ? `line-clamp-3` : ""}`}
       >
         {collapsed ? (
           <>
@@ -65,7 +65,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
               type="button"
               onClick={() => setOpen(true)}
               lang="en"
-              className="cursor-pointer text-zinc-500 hover:underline"
+              className="cursor-pointer text-muted-foreground hover:underline"
             >
               more
             </button>

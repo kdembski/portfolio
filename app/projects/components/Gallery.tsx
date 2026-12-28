@@ -40,10 +40,10 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
             style={{ flex: `${item.src.width / item.src.height} 1 0` }}
           >
             {/* Hover corner markers, mascot green. */}
-            <span className="absolute -left-1.5 -top-1.5 hidden size-4 rounded-tl-md border-l-3 border-t-3 border-[#6cc4a1] group-hover:block" />
-            <span className="absolute -right-1.5 -top-1.5 hidden size-4 rounded-tr-md border-r-3 border-t-3 border-[#6cc4a1] group-hover:block" />
-            <span className="absolute -bottom-1.5 -left-1.5 hidden size-4 rounded-bl-md border-b-3 border-l-3 border-[#6cc4a1] group-hover:block" />
-            <span className="absolute -bottom-1.5 -right-1.5 hidden size-4 rounded-br-md border-b-3 border-r-3 border-[#6cc4a1] group-hover:block" />
+            <span className="absolute -left-1.5 -top-1.5 hidden size-4 rounded-tl-md border-l-3 border-t-3 border-primary group-hover:block" />
+            <span className="absolute -right-1.5 -top-1.5 hidden size-4 rounded-tr-md border-r-3 border-t-3 border-primary group-hover:block" />
+            <span className="absolute -bottom-1.5 -left-1.5 hidden size-4 rounded-bl-md border-b-3 border-l-3 border-primary group-hover:block" />
+            <span className="absolute -bottom-1.5 -right-1.5 hidden size-4 rounded-br-md border-b-3 border-r-3 border-primary group-hover:block" />
             <Image
               src={item.src}
               alt={item.alt}

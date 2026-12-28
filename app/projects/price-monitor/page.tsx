@@ -13,21 +13,21 @@ export default function PriceMonitor() {
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">My role</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
+        <p className="mt-2 leading-7">
           Private project (2024 - present), designed and built end to end. Repositories: scraper, admin, server.
         </p>
       </section>
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Problem</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
+        <p className="mt-2 leading-7">
           Spotting unusual price drops means collecting prices from many sources continuously and reliably.
         </p>
       </section>
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Approach</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
+        <p className="mt-2 leading-7">
           Distributed, stateless scrapers in TypeScript collect product prices through rotating proxies. A
           modular REST API (Express, Prisma, MySQL) stores prices and detects anomalies. An Angular admin panel
           shows scraping statistics and scraper status. Everything runs in containers.
@@ -36,7 +36,7 @@ export default function PriceMonitor() {
 
       <section className="mt-8">
         <h2 className="text-xl font-semibold">Result</h2>
-        <p className="mt-2 leading-7 text-zinc-700 dark:text-zinc-300">
+        <p className="mt-2 leading-7">
           A running system that collects prices and flags anomalies, with live visibility into scraper health.
         </p>
       </section>

@@ -6,11 +6,11 @@ import type { Project } from "../data";
 export default function ProjectHeader({ project }: { project: Project }) {
   return (
     <header>
-      <Link href="/projects" className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:underline">
+      <Link href="/projects" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:underline">
         <LuArrowLeft size={16} aria-hidden /> All projects
       </Link>
       <h1 className="mt-4 text-3xl font-semibold tracking-tight">{project.title}</h1>
-      <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{project.summary}</p>
+      <p className="mt-2 text-lg text-muted-foreground">{project.summary}</p>
       <ul className="mt-3 flex flex-wrap gap-1.5">
         {project.stack.map((tech) => (
           <Chip key={tech}>{tech}</Chip>

@@ -22,10 +22,10 @@ export default function Home() {
     <>
       <section className="pb-16">
         <h1 className="text-4xl font-semibold tracking-tight">Hi, I&apos;m Karol.</h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-4 max-w-xl text-lg leading-8 text-muted-foreground">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-zinc-700 dark:text-zinc-300">
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
           {primarySkills.map((skill) => {
             const [Icon, color] = skillIcons[skill];
             return (
@@ -36,12 +36,12 @@ export default function Home() {
             );
           })}
         </ul>
-        <p className="mt-6 inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="size-2 rounded-full bg-green-500" aria-hidden />
           Open to work · Wrocław / Remote
         </p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium">
-          <a href="#contact" className="border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
+          <a href="#contact" className="border border-border-strong px-4 py-2 hover:bg-accent hover:text-accent-foreground">
             Get in touch
           </a>
         </div>
@@ -84,7 +84,7 @@ export default function Home() {
             <RecommendationCard key={r.name} r={r} note="translated from Polish">
               <div className="space-y-3">
                 {r.quotes?.map((q) => (
-                  <blockquote key={q} className="leading-7 text-zinc-700 dark:text-zinc-300">“{q}”</blockquote>
+                  <blockquote key={q} className="leading-7">“{q}”</blockquote>
                 ))}
               </div>
             </RecommendationCard>
