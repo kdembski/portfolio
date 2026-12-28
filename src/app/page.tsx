@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
-import { projects } from "./projects/data";
-import ProjectCard from "./projects/components/ProjectCard";
-import { recommendations } from "./recommendations";
-import LinkedinRecommendationsLink from "@/app/components/LinkedinRecommendationsLink";
-import RecommendationCard from "@/app/components/RecommendationCard";
-import Timeline from "@/app/components/Timeline";
-import { experience, primarySkills } from "./about/data";
+import { projects } from "@/features/projects/data";
+import ProjectCard from "@/features/projects/ProjectCard";
+import { recommendations } from "@/features/recommendations/data";
+import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
+import RecommendationCard from "@/features/recommendations/RecommendationCard";
+import Timeline from "@/features/about/Timeline";
+import { experience, primarySkills } from "@/features/about/data";
 
 // Simple Icons (si) has the brand logos; keyed by primarySkills names, with brand colors.
 const skillIcons = {
@@ -21,8 +21,8 @@ export default function Home() {
   return (
     <>
       <section className="pb-16">
-        <h1 className="text-4xl font-semibold tracking-tight">Hi, I&apos;m Karol.</h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-muted-foreground">
+        <h1 className="text-4xl font-semibold">Hi, I&apos;m Karol.</h1>
+        <p className="mt-4 max-w-xl text-lg text-muted-foreground">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
         </p>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
@@ -53,7 +53,7 @@ export default function Home() {
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
-        <Link href="/projects" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
+        <Link href="/projects" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
           All projects <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
@@ -70,7 +70,7 @@ export default function Home() {
             }))}
           />
         </div>
-        <Link href="/about" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
+        <Link href="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
           Full experience <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>
@@ -84,13 +84,13 @@ export default function Home() {
             <RecommendationCard key={r.name} r={r} note="translated from Polish">
               <div className="space-y-3">
                 {r.quotes?.map((q) => (
-                  <blockquote key={q} className="leading-7">“{q}”</blockquote>
+                  <blockquote key={q}>“{q}”</blockquote>
                 ))}
               </div>
             </RecommendationCard>
           ))}
         </div>
-        <Link href="/about#recommendations" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
+        <Link href="/about#recommendations" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
           All recommendations <LuArrowRight size={16} aria-hidden />
         </Link>
       </section>

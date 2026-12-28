@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import Chip from "@/app/components/Chip";
-import LinkedinRecommendationsLink from "@/app/components/LinkedinRecommendationsLink";
-import Recommendation from "../components/Recommendation";
-import Timeline from "@/app/components/Timeline";
-import { recommendations } from "../recommendations";
-import { experience, primarySkills, secondarySkills } from "./data";
+import Chip from "@/shared/Chip";
+import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
+import Recommendation from "@/features/recommendations/Recommendation";
+import Timeline from "@/features/about/Timeline";
+import { recommendations } from "@/features/recommendations/data";
+import { experience, primarySkills, secondarySkills } from "@/features/about/data";
 
 export const metadata: Metadata = { title: "About" };
 
 export default function About() {
   return (
     <>
-      <h1 className="text-3xl font-semibold tracking-tight">About</h1>
-      <p className="mt-6 text-base leading-7">
+      <h1 className="text-3xl font-semibold">About</h1>
+      <p className="mt-6 text-base">
         I&apos;m a Software Engineer from Wrocław with over 5 years of experience building web
         applications in TypeScript. I built a design system
         that keeps frontend and design in sync, and introduced AI into
@@ -30,11 +30,11 @@ export default function About() {
             title: job.role,
             subtitle: job.company,
             description: (
-              <ul className="list-disc space-y-1 pl-5">
+              <ul className="list-disc space-y-1 pl-6">
                 {job.parts && (
                   <li>
                     {job.intro}
-                    <ul className="mt-1 list-[circle] space-y-1 pl-5">
+                    <ul className="mt-1 list-[circle] space-y-1 pl-6">
                       {job.parts.map((part) => (
                         <li key={part}>{part}</li>
                       ))}
@@ -51,13 +51,13 @@ export default function About() {
       </div>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
-      <ul className="mt-2 flex flex-wrap gap-1.5">
+      <ul className="mt-2 flex flex-wrap gap-2">
         {primarySkills.map((skill) => (
           <Chip key={skill}>{skill}</Chip>
         ))}
       </ul>
       <h3 className="mt-6 font-semibold">Also worked with</h3>
-      <ul className="mt-2 flex flex-wrap gap-1.5">
+      <ul className="mt-2 flex flex-wrap gap-2">
         {secondarySkills.map((skill) => (
           <Chip key={skill}>{skill}</Chip>
         ))}

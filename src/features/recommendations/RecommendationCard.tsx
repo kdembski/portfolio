@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { recommendations } from "@/app/recommendations";
+import type { recommendations } from "@/features/recommendations/data";
 
 interface RecommendationCardProps {
   r: (typeof recommendations)[number];
@@ -11,10 +11,10 @@ interface RecommendationCardProps {
 /** Bordered frame with the author caption; children are the quoted content. */
 export default function RecommendationCard({ r, note, children }: RecommendationCardProps) {
   return (
-    <figure className="border border-border p-5">
+    <figure className="border border-border p-6">
       {children}
       <figcaption className="mt-4 text-sm">
-        <p className="flex flex-wrap items-baseline gap-x-1.5">
+        <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-semibold">{r.name}</span> <span className="text-muted-foreground">{r.headline}</span>
         </p>
         <span className="block text-sm text-muted-foreground">

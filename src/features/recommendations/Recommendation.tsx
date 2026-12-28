@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import RecommendationCard from "@/app/components/RecommendationCard";
-import type { recommendations } from "../recommendations";
+import RecommendationCard from "@/features/recommendations/RecommendationCard";
+import type { recommendations } from "@/features/recommendations/data";
 
 const LINES = 3;
 
@@ -55,7 +55,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
       <blockquote
         ref={ref}
         lang="pl"
-        className={`whitespace-pre-line text-sm leading-6 ${cut === undefined && !open ? `line-clamp-3` : ""}`}
+        className={`whitespace-pre-line text-sm ${cut === undefined && !open ? `line-clamp-3` : ""}`}
       >
         {collapsed ? (
           <>

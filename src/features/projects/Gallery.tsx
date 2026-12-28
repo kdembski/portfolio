@@ -62,7 +62,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         onKeyDown={onKeyDown}
         className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/85 sm:p-10"
       >
-        {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-xl ${surface}`} />}
+        {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-lg ${surface}`} />}
       </dialog>
     </>
   );

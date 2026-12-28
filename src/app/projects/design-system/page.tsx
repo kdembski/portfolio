@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { getProject } from "../data";
-import ProjectHeader from "../components/ProjectHeader";
-import Gallery, { type GalleryItem } from "../components/Gallery";
-import tokensPalette from "./images/tokens-palette.png";
-import tokensButton from "./images/tokens-button.png";
-import tokensInput from "./images/tokens-input.png";
-import figmaButton from "./images/figma-button.png";
-import figmaButtonIcon from "./images/figma-button-icon.png";
-import figmaPopup from "./images/figma-popup.png";
-import figmaNotification from "./images/figma-notification.png";
-import figmaChip from "./images/figma-chip.png";
-import figmaPlugin from "./images/figma-plugin.png";
-import figmaPluginTokens from "./images/figma-plugin-tokens.png";
-import buttonProps from "./images/button-props.png";
-import buttonAppearances from "./images/button-appearances.png";
-import storybook from "./images/storybook.png";
-import playground from "./images/playground.png";
+import { getProject } from "@/features/projects/data";
+import ProjectHeader from "@/features/projects/ProjectHeader";
+import Gallery, { type GalleryItem } from "@/features/projects/Gallery";
+import tokensPalette from "@/app/projects/design-system/images/tokens-palette.png";
+import tokensButton from "@/app/projects/design-system/images/tokens-button.png";
+import tokensInput from "@/app/projects/design-system/images/tokens-input.png";
+import figmaButton from "@/app/projects/design-system/images/figma-button.png";
+import figmaButtonIcon from "@/app/projects/design-system/images/figma-button-icon.png";
+import figmaPopup from "@/app/projects/design-system/images/figma-popup.png";
+import figmaNotification from "@/app/projects/design-system/images/figma-notification.png";
+import figmaChip from "@/app/projects/design-system/images/figma-chip.png";
+import figmaPlugin from "@/app/projects/design-system/images/figma-plugin.png";
+import figmaPluginTokens from "@/app/projects/design-system/images/figma-plugin-tokens.png";
+import buttonProps from "@/app/projects/design-system/images/button-props.png";
+import buttonAppearances from "@/app/projects/design-system/images/button-appearances.png";
+import storybook from "@/app/projects/design-system/images/storybook.png";
+import playground from "@/app/projects/design-system/images/playground.png";
 
 const project = getProject("design-system");
 
@@ -27,7 +27,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
       <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="mt-2 space-y-4 leading-7">{children}</div>
+      <div className="mt-2 space-y-4">{children}</div>
     </section>
   );
 }
