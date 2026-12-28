@@ -27,8 +27,17 @@ export default function About() {
               <span className="block text-sm text-zinc-500">{job.company}</span>
             </span>
             <span className="text-sm text-zinc-500">{job.period}</span>
-            {job.intro && <p className="mt-2 w-full text-sm leading-6 text-zinc-700 dark:text-zinc-300">{job.intro}</p>}
             <ul className="mt-2 w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+              {job.parts && (
+                <li>
+                  {job.intro}
+                  <ul className="mt-1 list-[circle] space-y-1 pl-5">
+                    {job.parts.map((part) => (
+                      <li key={part}>{part}</li>
+                    ))}
+                  </ul>
+                </li>
+              )}
               {job.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
