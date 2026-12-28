@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Chip from "@/app/components/Chip";
 import type { Project } from "../data";
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -9,7 +10,11 @@ export default function ProjectCard({ project }: { project: Project }) {
     >
       <h3 className="font-semibold">{project.title}</h3>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">{project.summary}</p>
-      <p className="mt-3 font-mono text-sm text-zinc-500">{project.stack.join(" · ")}</p>
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {project.stack.map((tech) => (
+          <Chip key={tech}>{tech}</Chip>
+        ))}
+      </ul>
     </Link>
   );
 }

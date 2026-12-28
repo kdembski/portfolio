@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Chip from "@/app/components/Chip";
 import Recommendation from "../components/Recommendation";
 import { recommendations } from "../recommendations";
 import { experience, primarySkills, secondarySkills } from "./data";
@@ -47,9 +48,17 @@ export default function About() {
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
-      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{primarySkills.join(" · ")}</p>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {primarySkills.map((skill) => (
+          <Chip key={skill}>{skill}</Chip>
+        ))}
+      </ul>
       <h3 className="mt-6 font-semibold">Also worked with</h3>
-      <p className="mt-2 font-mono text-zinc-700 dark:text-zinc-400">{secondarySkills.join(" · ")}</p>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {secondarySkills.map((skill) => (
+          <Chip key={skill}>{skill}</Chip>
+        ))}
+      </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
       <p className="mt-2 text-zinc-700 dark:text-zinc-300">
