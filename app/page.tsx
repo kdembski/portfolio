@@ -87,8 +87,9 @@ export default function Home() {
                 ))}
               </div>
               <figcaption className="mt-4 text-sm">
-                <span className="font-semibold">{r.name}</span>
-                <span className="text-zinc-500"> {r.headline}</span>
+                <p className="flex flex-wrap items-baseline gap-x-1.5">
+                  <span className="font-semibold">{r.name}</span> <span className="text-zinc-500">{r.headline}</span>
+                </p>
                 <span className="block text-sm text-zinc-500">{r.context} · translated from Polish</span>
               </figcaption>
             </figure>

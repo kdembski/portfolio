@@ -29,7 +29,7 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
             </span>
             <span className={`${lineClass} top-11 group-last:hidden`} aria-hidden />
             <p className="text-xs text-zinc-500">{item.period}</p>
-            <p className="flex flex-wrap items-baseline gap-x-2">
+            <p className="flex flex-wrap items-baseline gap-x-1.5">
               <span>{item.title}</span> <span className="text-sm text-zinc-500">{item.subtitle}</span>
             </p>
             <div className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{item.description}</div>
