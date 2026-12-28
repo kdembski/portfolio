@@ -5,6 +5,7 @@ import { projects } from "./projects/data";
 import ProjectCard from "./projects/components/ProjectCard";
 import { recommendations } from "./recommendations";
 import LinkedinRecommendationsLink from "@/app/components/LinkedinRecommendationsLink";
+import RecommendationCard from "@/app/components/RecommendationCard";
 import Timeline from "@/app/components/Timeline";
 import { experience, primarySkills } from "./about/data";
 
@@ -80,19 +81,13 @@ export default function Home() {
         </div>
         <div className="mt-6 grid gap-4">
           {recommendations.filter((r) => r.quotes).map((r) => (
-            <figure key={r.name} className="border border-zinc-200 p-5 dark:border-zinc-800">
+            <RecommendationCard key={r.name} r={r} note="translated from Polish">
               <div className="space-y-3">
                 {r.quotes?.map((q) => (
                   <blockquote key={q} className="leading-7 text-zinc-700 dark:text-zinc-300">“{q}”</blockquote>
                 ))}
               </div>
-              <figcaption className="mt-4 text-sm">
-                <p className="flex flex-wrap items-baseline gap-x-1.5">
-                  <span className="font-semibold">{r.name}</span> <span className="text-zinc-500">{r.headline}</span>
-                </p>
-                <span className="block text-sm text-zinc-500">{r.context} · translated from Polish</span>
-              </figcaption>
-            </figure>
+            </RecommendationCard>
           ))}
         </div>
         <Link href="/about#recommendations" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">

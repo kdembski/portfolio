@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import RecommendationCard from "@/app/components/RecommendationCard";
 import type { recommendations } from "../recommendations";
 
 const LINES = 3;
@@ -50,7 +51,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
   const collapsed = !open && cut != null;
 
   return (
-    <figure className="border border-zinc-200 p-5 dark:border-zinc-800">
+    <RecommendationCard r={r}>
       <blockquote
         ref={ref}
         lang="pl"
@@ -73,12 +74,6 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
           r.text
         )}
       </blockquote>
-      <figcaption className="mt-4 text-sm">
-        <p className="flex flex-wrap items-baseline gap-x-1.5">
-          <span className="font-semibold">{r.name}</span> <span className="text-zinc-500">{r.headline}</span>
-        </p>
-        <span className="block text-sm text-zinc-500">{r.context}</span>
-      </figcaption>
-    </figure>
+    </RecommendationCard>
   );
 }
