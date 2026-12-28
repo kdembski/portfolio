@@ -1,3 +1,5 @@
+import { LuAppWindow, LuComponent } from "react-icons/lu";
+
 // Shared by the About page and the home page.
 export const primarySkills = ["TypeScript", "React", "Vue 3", "Node.js"] as const;
 export const secondarySkills = [
@@ -10,6 +12,7 @@ export const experience = [
   {
     role: "Frontend Developer",
     company: "Currenda, Sopot",
+    icon: LuComponent,
     period: "10.2023 - present",
     summary: "Built the company's design system from scratch.",
     intro: "Built the company's design system from scratch. It consists of:",
@@ -28,6 +31,7 @@ export const experience = [
   {
     role: "Frontend Developer",
     company: "Virtua, Wrocław",
+    icon: LuAppWindow,
     period: "05.2021 - 10.2023",
     summary: "Built a business application for a US client and online stores on Magento and Shopify.",
     points: [

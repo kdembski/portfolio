@@ -4,6 +4,7 @@ import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
 import { projects } from "./projects/data";
 import ProjectCard from "./projects/components/ProjectCard";
 import { recommendations } from "./recommendations";
+import Timeline from "@/app/components/Timeline";
 import { experience, primarySkills } from "./about/data";
 
 // Simple Icons (si) has the brand logos; keyed by primarySkills names, with brand colors.
@@ -56,18 +57,17 @@ export default function Home() {
       </section>
       <section className="mt-16">
         <h2 className="text-2xl font-semibold">Where I&apos;ve worked</h2>
-        <ul className="mt-6 grid gap-5">
-          {experience.map((job) => (
-            <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
-              <span>
-                {job.role}
-                <span className="block text-sm text-zinc-500">{job.company}</span>
-              </span>
-              <span className="text-sm text-zinc-500">{job.period}</span>
-              <p className="w-full text-sm leading-6 text-zinc-600 dark:text-zinc-400">{job.summary}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-6">
+          <Timeline
+            items={experience.map((job) => ({
+              icon: job.icon,
+              period: job.period,
+              title: job.role,
+              subtitle: job.company,
+              description: job.summary,
+            }))}
+          />
+        </div>
         <Link href="/about" className="mt-6 inline-flex items-center gap-1 text-sm font-medium underline">
           Full experience <LuArrowRight size={16} aria-hidden />
         </Link>

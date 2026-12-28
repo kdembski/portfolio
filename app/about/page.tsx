@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Chip from "@/app/components/Chip";
 import Recommendation from "../components/Recommendation";
+import Timeline from "@/app/components/Timeline";
 import { recommendations } from "../recommendations";
 import { experience, primarySkills, secondarySkills } from "./data";
 
@@ -20,32 +21,33 @@ export default function About() {
       </p>
 
       <h2 className="mt-10 text-xl font-semibold">Experience</h2>
-      <ul className="mt-2 grid gap-5">
-        {experience.map((job) => (
-          <li key={job.company} className="flex flex-wrap justify-between gap-x-4">
-            <span>
-              {job.role}
-              <span className="block text-sm text-zinc-500">{job.company}</span>
-            </span>
-            <span className="text-sm text-zinc-500">{job.period}</span>
-            <ul className="mt-2 w-full list-disc space-y-1 pl-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
-              {job.parts && (
-                <li>
-                  {job.intro}
-                  <ul className="mt-1 list-[circle] space-y-1 pl-5">
-                    {job.parts.map((part) => (
-                      <li key={part}>{part}</li>
-                    ))}
-                  </ul>
-                </li>
-              )}
-              {job.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4">
+        <Timeline
+          items={experience.map((job) => ({
+            icon: job.icon,
+            period: job.period,
+            title: job.role,
+            subtitle: job.company,
+            description: (
+              <ul className="list-disc space-y-1 pl-5">
+                {job.parts && (
+                  <li>
+                    {job.intro}
+                    <ul className="mt-1 list-[circle] space-y-1 pl-5">
+                      {job.parts.map((part) => (
+                        <li key={part}>{part}</li>
+                      ))}
+                    </ul>
+                  </li>
+                )}
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            ),
+          }))}
+        />
+      </div>
 
       <h2 className="mt-10 text-xl font-semibold">Main skills</h2>
       <ul className="mt-2 flex flex-wrap gap-1.5">
