@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
+import Availability from "@/shared/Availability";
 import { projects } from "@/features/projects/data";
 import ProjectCard from "@/features/projects/ProjectCard";
 import { recommendations } from "@/features/recommendations/data";
@@ -36,10 +37,7 @@ export default function Home() {
             );
           })}
         </ul>
-        <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="size-2 rounded-full bg-green-500" aria-hidden />
-          Open to work · Wrocław / Remote
-        </p>
+        <Availability />
         <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium">
           <Link href="/contact" className="border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-90">
             Get in touch
