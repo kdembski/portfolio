@@ -75,22 +75,22 @@ export default function Mascot() {
   return (
     // -bottom-0.75 skips the sprite's empty bottom row (3px at 72px), so the feet touch the screen edge.
     // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge.
-    <div className="pointer-events-none fixed -bottom-0.75 left-[min(50%+508px,100%-76px)] z-50 size-18">
+    <div className="pointer-events-none fixed -bottom-0.75 left-[min(50%+514px,100%-76px)] z-50 size-18">
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden hover:brightness-110 ${signColumn === undefined ? "invisible" : ""}`}
+        className={`pointer-events-auto absolute -top-3 -left-7.5 h-18.75 w-12 cursor-pointer overflow-hidden hover:brightness-110 ${signColumn === undefined ? "invisible" : ""}`}
       >
         <Image
           src={sign}
           alt=""
-          width={180}
-          height={72}
+          width={240}
+          height={75}
           loading="eager"
           draggable={false}
           className="max-w-none"
-          style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SPRITE_PX}px` }}
+          style={{ translate: `${(signColumn ?? SIGN.shortPost) * -16 * SPRITE_PX}px` }}
         />
       </button>
       {/* Arm: over the post, behind the body. */}
