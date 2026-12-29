@@ -25,9 +25,9 @@ export const metadata: Metadata = { title: project.title, description: project.s
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <div className="mt-2 space-y-4">{children}</div>
+    <section>
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }
@@ -35,9 +35,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 // Screenshot row with a caption; a click on a screenshot opens it full screen.
 function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: string; filled?: boolean }) {
   return (
-    <figure className="mt-6">
+    <figure className="flex flex-col gap-4">
       <Gallery items={items} filled={filled} />
-      <figcaption className="mt-4 text-sm text-muted-foreground">{caption}</figcaption>
+      <figcaption className="text-sm text-muted-foreground">{caption}</figcaption>
     </figure>
   );
 }
@@ -49,7 +49,7 @@ function Shot({ src, alt, caption }: { src: StaticImageData; alt: string; captio
 
 export default function DesignSystem() {
   return (
-    <article>
+    <>
       <ProjectHeader project={project} />
 
       <Section title="My role">
@@ -183,6 +183,6 @@ export default function DesignSystem() {
           prototype with AI on top of real components.
         </p>
       </Section>
-    </article>
+    </>
   );
 }

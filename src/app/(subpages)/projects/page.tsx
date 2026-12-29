@@ -6,13 +6,14 @@ export const metadata: Metadata = { title: "Projects" };
 
 export default function Projects() {
   return (
-    <>
-      <h1 className="text-3xl font-semibold">Projects</h1>
-      <div className="mt-8 grid gap-4">
+    <section>
+      <h1>Projects</h1>
+      <h2 className="sr-only">All projects</h2>
+      <div className="grid gap-4">
         {projects.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
-    </>
+    </section>
   );
 }

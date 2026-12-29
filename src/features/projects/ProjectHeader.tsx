@@ -6,20 +6,22 @@ import type { Project } from "@/features/projects/data";
 export default function ProjectHeader({ project }: { project: Project }) {
   return (
     <header>
-      <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline">
+      <Link href="/projects" className="inline-flex self-start items-center gap-2 text-sm text-muted-foreground hover:underline">
         <LuArrowLeft size={16} aria-hidden /> All projects
       </Link>
-      <h1 className="mt-4 text-3xl font-semibold">{project.title}</h1>
-      <p className="mt-2 text-lg text-muted-foreground">{project.summary}</p>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <h1>{project.title}</h1>
+      <p className="text-lg text-muted-foreground">{project.summary}</p>
+      <ul className="flex flex-wrap gap-2">
         {project.stack.map((tech) => (
           <Chip key={tech}>{tech}</Chip>
         ))}
       </ul>
-      <div className="mt-4 flex gap-4 text-sm font-medium">
-        {project.demo && <a href={project.demo} className="underline">Live demo</a>}
-        {project.repo && <a href={project.repo} className="underline">Source code</a>}
-      </div>
+      {(project.demo || project.repo) && (
+        <div className="flex gap-4 text-sm font-medium">
+          {project.demo && <a href={project.demo} className="underline">Live demo</a>}
+          {project.repo && <a href={project.repo} className="underline">Source code</a>}
+        </div>
+      )}
     </header>
   );
 }

@@ -23,7 +23,10 @@ export default function SubpagesLayout({ children }: LayoutProps<"/">) {
           <ThemeToggle />
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-8">{children}</main>
+      {/* Each direct child of main is one section; headings and spacing are styled here. */}
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-8 *:flex *:flex-col *:gap-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold">
+        {children}
+      </main>
     </>
   );
 }
