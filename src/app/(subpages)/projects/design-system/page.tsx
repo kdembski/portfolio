@@ -13,9 +13,10 @@ import figmaNotification from "@/app/(subpages)/projects/design-system/images/fi
 import figmaChip from "@/app/(subpages)/projects/design-system/images/figma-chip.png";
 import figmaPlugin from "@/app/(subpages)/projects/design-system/images/figma-plugin.png";
 import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/figma-plugin-tokens.png";
-import buttonProps from "@/app/(subpages)/projects/design-system/images/button-props.png";
-import buttonAppearances from "@/app/(subpages)/projects/design-system/images/button-appearances.png";
 import storybook from "@/app/(subpages)/projects/design-system/images/storybook.png";
+import exampleButton from "@/app/(subpages)/projects/design-system/images/example-button.png";
+import exampleAsidePanel from "@/app/(subpages)/projects/design-system/images/example-aside-panel.png";
+import exampleTabs from "@/app/(subpages)/projects/design-system/images/example-tabs.png";
 import playgroundButton from "@/app/(subpages)/projects/design-system/images/playground-button.png";
 import playground from "@/app/(subpages)/projects/design-system/images/playground.png";
 
@@ -133,16 +134,17 @@ export default function DesignSystem() {
         <p>
           The library is written in Vue 3 and TypeScript on top of Vuetify 3. Each component reads its styles
           only from the generated tokens. Storybook documents every component with a live playground, the full
-          props API and an appearances page that renders all combinations of variant, type and size, which
-          doubles as a visual check against Figma.
+          props API and usage examples. The examples cover component appearances, such as every variant, type
+          and size, as well as a wide range of ways the components are used in the final applications.
         </p>
         <Shots
           items={[
             { src: storybook, alt: "Storybook page for the Text Editor component with its props table" },
-            { src: buttonProps, alt: "Storybook props table for the Button component" },
-            { src: buttonAppearances, alt: "Storybook grid of all button variants, types and sizes" },
+            { src: exampleButton, alt: "Button usage example: a grid of variants, types and sizes" },
+            { src: exampleAsidePanel, alt: "Aside Panel usage example: navigation with nested groups, icons and counters" },
+            { src: exampleTabs, alt: "Tabs usage example: vertical tabs next to a content panel" },
           ]}
-          caption="Storybook: components grouped by category, each with a playground and a typed props table, plus an appearances page with every variant, type and size side by side, the code mirror of the Figma page."
+          caption="Storybook: components grouped by category, each with a playground and a typed props table, plus usage examples: Button appearances, an Aside Panel with nested navigation and vertical Tabs."
         />
       </Section>
 
