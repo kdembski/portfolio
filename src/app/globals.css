@@ -4,21 +4,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary-500: #6cc4a1;
+  --color-primary-500: oklch(75.5% 0.1 166);
 
-  --color-text-50: #e6e6e6;
+  --color-text-50: oklch(92.5% 0 0);
   --color-text-300: oklch(72% 0.015 286.067);
-  --color-text-600: #52525c;
-  --color-text-900: #171717;
+  --color-text-600: oklch(44.2% 0.016 285.7);
+  --color-text-900: oklch(20.5% 0 0);
 
-  --color-surface-0: #ffffff;
-  --color-surface-100: #f4f4f5;
-  --color-surface-200: #e4e4e7;
-  --color-surface-300: #d4d4d8;
+  --color-surface-0: oklch(100% 0 0);
+  --color-surface-100: oklch(96.7% 0.001 286.4);
+  --color-surface-200: oklch(92% 0.004 286.3);
+  --color-surface-300: oklch(87.1% 0.005 286.3);
   --color-surface-600: oklch(43% 0.013 285.805);
   --color-surface-700: oklch(33% 0.006 286.033);
   --color-surface-800: oklch(27% 0.006 285.885);
-  --color-surface-900: #18181b;
+  --color-surface-900: oklch(21% 0.006 285.9);
 
   /* initial drops Tailwind's defaults, so only the steps below generate classes. */
   --radius-*: initial;
