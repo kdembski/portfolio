@@ -33,14 +33,14 @@ interface Frame {
 const FRAMES: Frame[] = [
   { pose: IDLE, ms: 50 },
   { pose: SQUASH, ms: 120 },
-  { pose: STRETCH, sign: { x: -11, y: 7, tilt: TILT.left1 }, ms: 50 },
-  { pose: STRETCH, sign: { x: -7, y: 3, tilt: TILT.left2 }, ms: 50 },
-  { pose: STRETCH, sign: { x: -3, y: 0, tilt: TILT.left2 }, ms: 60 },
-  { pose: STRETCH, sign: { x: 0, y: -2, tilt: TILT.left1 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 0, y: -1, tilt: TILT.right1 }, ms: 50 },
-  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.right2 }, ms: 110 },
-  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.right1 }, ms: 60 },
-  { pose: IDLE, sign: { x: 0, y: 0, tilt: TILT.left1 }, ms: 110 },
+  { pose: STRETCH, sign: { x: 11, y: 7, tilt: TILT.right1 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 7, y: 3, tilt: TILT.right2 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 3, y: 0, tilt: TILT.right2 }, ms: 60 },
+  { pose: STRETCH, sign: { x: 0, y: -2, tilt: TILT.right1 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 0, y: -1, tilt: TILT.left1 }, ms: 50 },
+  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.left2 }, ms: 110 },
+  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.left1 }, ms: 60 },
+  { pose: IDLE, sign: { x: 0, y: 0, tilt: TILT.right1 }, ms: 110 },
   { pose: IDLE, sign: { x: 0, y: 0, tilt: TILT.none }, ms: 50 },
 ];
 
@@ -88,7 +88,7 @@ export default function Mascot() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute top-0 left-15 h-18 w-9 cursor-pointer hover:brightness-110 ${signOffset ? "" : "invisible"}`}
+        className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer hover:brightness-110 ${signOffset ? "" : "invisible"}`}
         style={signOffset && { translate: `${signOffset.x * SPRITE_PX}px ${signOffset.y * SPRITE_PX}px` }}
       >
         <div
@@ -115,8 +115,8 @@ export default function Mascot() {
       {/* Arm: starts inside the body and always ends at the post. */}
       {signOffset && (
         <div
-          className="absolute top-12 left-9.75 h-1.5 bg-primary"
-          style={{ width: (ARM_LENGTH + signOffset.x) * SPRITE_PX }}
+          className="absolute top-12 right-9.75 h-1.5 bg-primary"
+          style={{ width: (ARM_LENGTH - signOffset.x) * SPRITE_PX }}
         />
       )}
       <div className="relative size-18 overflow-hidden">
