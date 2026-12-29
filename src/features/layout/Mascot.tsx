@@ -16,7 +16,7 @@ const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
 /** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back. */
-const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningHalfOpen: 5, leaningFolded: 6, leaningPost: 7 };
+const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6 };
 
 /** Arm length with the hand fully out, in sprite pixels. */
 const ARM_LENGTH = 14;
@@ -41,14 +41,14 @@ const OPENING_FRAMES: Frame[] = [
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
-/** Played from last to first, one per opening frame: the arm pulls back while the sign folds. */
+/** Played from last to first, one per opening frame: the hand swings out a little, then snaps back faster and faster. */
 const CLOSING_FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 0, ms: 65 },
-  { pose: SQUASH, arm: 10, sign: SIGN.shortPost, ms: 38 },
-  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 38 },
-  { pose: STRETCH, arm: 12, sign: SIGN.leaningFolded, ms: 38 },
-  { pose: STRETCH, arm: 13, sign: SIGN.leaningHalfOpen, ms: 38 },
+  { pose: SQUASH, arm: 0, ms: 50 },
+  { pose: SQUASH, arm: 0, ms: 40 },
+  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 30 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.leaningFolded, ms: 35 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, ms: 70 },
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
@@ -101,7 +101,7 @@ export default function Mascot() {
         <Image
           src={sign}
           alt=""
-          width={288}
+          width={252}
           height={72}
           loading="eager"
           draggable={false}
