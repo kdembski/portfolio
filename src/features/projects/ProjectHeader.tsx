@@ -10,7 +10,7 @@ export default function ProjectHeader({ project }: { project: Project }) {
         <LuArrowLeft size={16} aria-hidden /> All projects
       </Link>
       <h1>{project.title}</h1>
-      <p className="text-lg text-muted-foreground">{project.summary}</p>
+      <p className="text-base text-muted-foreground">{project.summary}</p>
       <ul className="flex flex-wrap gap-2">
         {project.stack.map((tech) => (
           <Chip key={tech}>{tech}</Chip>
