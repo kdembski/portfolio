@@ -91,7 +91,7 @@ export default function DesignSystem() {
 
       <Section title="Figma components">
         <p>
-          Every component in the code has a Figma counterpart, close to 40 in total. Each one is built from Figma
+          Every component in the code has a Figma counterpart. Each one is built from Figma
           component variants for size, type, variant and state, and every visual property is bound to its
           component tokens. Switching the mode restyles the whole design for another product, so designers work
           with exactly what the frontend ships.
