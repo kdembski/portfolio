@@ -127,11 +127,8 @@ export default function DesignSystem() {
       <Section title="Token API and CLI">
         <p>
           An Express API stores every version of every component&apos;s tokens in object storage, validates them
-          and serves them per mode. A CLI published to the company registry connects frontend apps to it:{" "}
-          <code className="font-mono text-sm">cds init -m &lt;mode&gt;</code> picks the styling variant,{" "}
-          <code className="font-mono text-sm">cds update [component]</code> moves one component or all of them
-          to a newer token version, and <code className="font-mono text-sm">cds build</code> generates the
-          styles. Apps pin token versions per component, so a design change rolls out on purpose, never by
+          and serves them per mode. A CLI published to the company registry connects frontend apps to it.
+          Apps pin token versions per component, so a design change rolls out on purpose, never by
           accident.
         </p>
       </Section>
