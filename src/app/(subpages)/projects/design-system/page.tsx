@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
@@ -17,6 +16,7 @@ import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/fi
 import buttonProps from "@/app/(subpages)/projects/design-system/images/button-props.png";
 import buttonAppearances from "@/app/(subpages)/projects/design-system/images/button-appearances.png";
 import storybook from "@/app/(subpages)/projects/design-system/images/storybook.png";
+import playgroundButton from "@/app/(subpages)/projects/design-system/images/playground-button.png";
 import playground from "@/app/(subpages)/projects/design-system/images/playground.png";
 
 const project = getProject("design-system");
@@ -40,11 +40,6 @@ function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: stri
       <figcaption className="text-sm text-muted-foreground">{caption}</figcaption>
     </figure>
   );
-}
-
-// One screenshot at full column width.
-function Shot({ src, alt, caption }: { src: StaticImageData; alt: string; caption: string }) {
-  return <Shots items={[{ src, alt }]} caption={caption} />;
 }
 
 export default function DesignSystem() {
@@ -158,10 +153,12 @@ export default function DesignSystem() {
           layouts. The API can also compile a playground file into a single self-contained HTML prototype that
           opens without a server.
         </p>
-        <Shot
-          src={playground}
-          alt="Playground app with Vue code on the left and a rendered dashboard on the right"
-          caption="A full dashboard built only from design system components in the playground."
+        <Shots
+          items={[
+            { src: playgroundButton, alt: "Playground app with a few lines of Vue code on the left and a rendered button on the right" },
+            { src: playground, alt: "Playground app with Vue code on the left and a rendered dashboard on the right" },
+          ]}
+          caption="The playground in its simplest, basic use with a single Button, then a full dashboard built only from design system components."
         />
       </Section>
 
