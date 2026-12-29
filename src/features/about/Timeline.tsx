@@ -32,7 +32,7 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span>{item.title}</span> <span className="text-sm text-muted-foreground">{item.subtitle}</span>
             </p>
-            <div className="mt-1 text-sm text-muted-foreground">{item.description}</div>
+            <div className="mt-1 text-sm">{item.description}</div>
           </li>
         ))}
       </ol>
