@@ -41,9 +41,9 @@ export default function Home() {
           Open to work · Wrocław / Remote
         </p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium">
-          <a href="#contact" className="border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-90">
+          <Link href="/contact" className="border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-90">
             Get in touch
-          </a>
+          </Link>
           <Link href="/about" className="border border-border-strong px-4 py-2 hover:bg-accent hover:text-accent-foreground">
             About me
           </Link>
