@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
@@ -18,10 +19,31 @@ const skillIcons = {
   "Node.js": [SiNodedotjs, "#5FA04E"],
 } as const;
 
+interface HomeSectionProps {
+  title: string;
+  href: string;
+  linkLabel: string;
+  children: ReactNode;
+}
+
+function HomeSection({ title, href, linkLabel, children }: HomeSectionProps) {
+  return (
+    <section className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm">
+        <h2 className="font-mono text-muted-foreground">{title}</h2>
+        <Link href={href} className="inline-flex items-center gap-2 font-medium underline">
+          {linkLabel} <LuArrowRight size={16} aria-hidden />
+        </Link>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 export default function Home() {
   return (
-    <>
-      <section className="flex flex-col gap-4 pb-16">
+    <div className="flex flex-col gap-8">
+      <section className="flex flex-col gap-4">
         <h1 className="text-4xl font-semibold">Karol Dembski</h1>
         <p className="max-w-xl font-mono text-base text-muted-foreground">
           Software Engineer with <span className="text-primary-700 dark:text-primary">5+ years</span> of building web applications, design systems and the tooling around them.
@@ -47,40 +69,26 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section>
-        <h2 className="text-2xl font-semibold">Things I&apos;ve built</h2>
-        <div className="mt-6 grid gap-4">
+      <HomeSection title="Things I've built" href="/projects" linkLabel="All projects">
+        <div className="grid gap-4">
           {projects.slice(0, 3).map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
-        <Link href="/projects" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
-          All projects <LuArrowRight size={16} aria-hidden />
-        </Link>
-      </section>
-      <section className="mt-16">
-        <h2 className="text-2xl font-semibold">Where I&apos;ve worked</h2>
-        <div className="mt-6">
-          <Timeline
-            items={experience.map((job) => ({
-              icon: job.icon,
-              period: job.period,
-              title: job.role,
-              subtitle: job.company,
-              description: job.summary,
-            }))}
-          />
-        </div>
-        <Link href="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
-          Full experience <LuArrowRight size={16} aria-hidden />
-        </Link>
-      </section>
-      <section className="mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <h2 className="text-2xl font-semibold">From people I&apos;ve worked with</h2>
-          <LinkedinRecommendationsLink />
-        </div>
-        <div className="mt-6 grid gap-4">
+      </HomeSection>
+      <HomeSection title="Where I've worked" href="/about" linkLabel="Full experience">
+        <Timeline
+          items={experience.map((job) => ({
+            icon: job.icon,
+            period: job.period,
+            title: job.role,
+            subtitle: job.company,
+            description: job.summary,
+          }))}
+        />
+      </HomeSection>
+      <HomeSection title="From people I've worked with" href="/about#recommendations" linkLabel="All recommendations">
+        <div className="grid gap-4">
           {recommendations.filter((r) => r.quotes).map((r) => (
             <RecommendationCard key={r.name} r={r} note="translated from Polish">
               <div className="space-y-3">
@@ -91,10 +99,10 @@ export default function Home() {
             </RecommendationCard>
           ))}
         </div>
-        <Link href="/about#recommendations" className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline">
-          All recommendations <LuArrowRight size={16} aria-hidden />
-        </Link>
-      </section>
-    </>
+        <div>
+          <LinkedinRecommendationsLink />
+        </div>
+      </HomeSection>
+    </div>
   );
 }
