@@ -11,6 +11,11 @@ export type GalleryItem = { src: StaticImageData; alt: string };
 const TILE_HEIGHT = 192;
 // Mouse movement in px that turns a click into a drag.
 const DRAG_THRESHOLD = 5;
+// Glide after a drag: how fast it slows down (ms), the speed at which it stops (px/ms),
+// and how long the mouse may rest before the release (ms) to still start one.
+const GLIDE_DECAY = 325;
+const GLIDE_MIN_SPEED = 0.03;
+const GLIDE_MAX_REST = 50;
 
 // Round button centered on the edge of the row, half outside it.
 const arrowClass =
@@ -22,7 +27,9 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const row = useRef<HTMLDivElement>(null);
-  const drag = useRef({ startX: 0, startLeft: 0, moved: false });
+  const drag = useRef({ startX: 0, startLeft: 0, moved: false, lastX: 0, lastTime: 0, velocity: 0 });
+  // Animation frame of the running glide, 0 when there is none.
+  const glideFrame = useRef(0);
   const [hasPrevious, setHasPrevious] = useState(false);
   const [hasNext, setHasNext] = useState(false);
   const current = open === null ? null : items[open];
@@ -45,6 +52,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
 
   // Scrolls to the nearest tile that starts before or after the current position; past the last start, to the end.
   function slide(direction: -1 | 1) {
+    stopGlide();
     const { children, scrollLeft, scrollWidth } = row.current!;
     const starts = Array.from(children, (tile) => (tile as HTMLElement).offsetLeft);
     const left =
@@ -54,19 +62,69 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
     row.current!.scrollTo({ left });
   }
 
-  // Mouse only: touch already scrolls the row natively.
-  function onPointerDown(e: React.PointerEvent) {
-    drag.current = { startX: e.clientX, startLeft: row.current!.scrollLeft, moved: false };
+  function stopGlide() {
+    cancelAnimationFrame(glideFrame.current);
+    glideFrame.current = 0;
   }
 
+  // Keeps scrolling at the given speed (px/ms) and slows down until it stops or reaches an end.
+  function glide(velocity: number) {
+    let position = row.current!.scrollLeft;
+    let lastTime: number | null = null;
+
+    function step(time: number) {
+      const elapsed = time - (lastTime ?? time);
+      lastTime = time;
+      position += velocity * elapsed;
+      velocity *= Math.exp(-elapsed / GLIDE_DECAY);
+      glideFrame.current = 0;
+      if (!row.current) return;
+
+      row.current.scrollTo({ left: position, behavior: "instant" });
+      const end = row.current.scrollWidth - row.current.clientWidth;
+      if (Math.abs(velocity) < GLIDE_MIN_SPEED || position < 0 || position > end) return;
+      glideFrame.current = requestAnimationFrame(step);
+    }
+
+    glideFrame.current = requestAnimationFrame(step);
+  }
+
+  // Pressing during a glide only stops it, so it counts as a drag and does not open a screenshot.
+  function onPointerDown(e: React.PointerEvent) {
+    const moved = glideFrame.current !== 0;
+    stopGlide();
+    drag.current = {
+      startX: e.clientX,
+      startLeft: row.current!.scrollLeft,
+      moved,
+      lastX: e.clientX,
+      lastTime: e.timeStamp,
+      velocity: 0,
+    };
+  }
+
+  // Mouse only: touch already scrolls the row natively.
   function onPointerMove(e: React.PointerEvent) {
     if (e.pointerType !== "mouse" || e.buttons !== 1) return;
+    const { lastX, lastTime, velocity } = drag.current;
+    const currentVelocity = (lastX - e.clientX) / Math.max(e.timeStamp - lastTime, 1);
+    drag.current.velocity = (velocity + currentVelocity) / 2;
+    drag.current.lastX = e.clientX;
+    drag.current.lastTime = e.timeStamp;
+
     const distance = e.clientX - drag.current.startX;
     if (!drag.current.moved && Math.abs(distance) < DRAG_THRESHOLD) return;
 
     drag.current.moved = true;
     row.current!.setPointerCapture(e.pointerId);
     row.current!.scrollTo({ left: drag.current.startLeft - distance, behavior: "instant" });
+  }
+
+  function onPointerUp(e: React.PointerEvent) {
+    const { moved, lastTime, velocity } = drag.current;
+    if (!moved || e.timeStamp - lastTime > GLIDE_MAX_REST) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    glide(velocity);
   }
 
   // The click that ends a drag must not open the screenshot.
@@ -97,6 +155,8 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           onScroll={updateArrows}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onWheel={stopGlide}
           onClickCapture={onClickCapture}
           className="flex active:cursor-grabbing gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
         >
