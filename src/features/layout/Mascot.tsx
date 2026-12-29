@@ -16,7 +16,7 @@ const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
 /** Columns of sign.svg: the sign opening out of the hand like an umbrella. */
-const SIGN = { post: 0, folded: 1, halfOpen: 2, open: 3 };
+const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4 };
 
 interface Frame {
   pose: typeof IDLE;
@@ -31,7 +31,8 @@ interface Frame {
 const FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 11, ms: 80 },
-  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 80 },
+  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 50 },
+  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 50 },
   { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 50 },
   { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 50 },
   { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
@@ -83,12 +84,12 @@ export default function Mascot() {
         <Image
           src={sign}
           alt=""
-          width={144}
+          width={180}
           height={72}
           loading="eager"
           draggable={false}
           className="max-w-none"
-          style={{ translate: `${(signColumn ?? SIGN.post) * -12 * SPRITE_PX}px` }}
+          style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SPRITE_PX}px` }}
         />
       </button>
       {/* Arm: over the post, behind the body. */}
