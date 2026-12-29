@@ -15,11 +15,14 @@ const IDLE = { column: 0, faceY: 0 };
 const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
+/** Columns of sign.svg: the sign opening out of the hand like an umbrella. */
+const SIGN = { post: 0, folded: 1, halfOpen: 2, almostOpen: 3, open: 4 };
+
 interface Frame {
   pose: typeof IDLE;
   /** Arm length in sprite pixels, measured from inside the body; the first 9 stay hidden behind it. */
   arm: number;
-  /** Column of sign.svg, from folded at the hand (0) to raised and open (4). No sign: the hand is empty. */
+  /** Column of sign.svg. No sign: the hand is empty. */
   sign?: number;
   ms: number;
 }
@@ -30,11 +33,11 @@ const FRAMES: Frame[] = [
   { pose: SQUASH, arm: 0, ms: 80 },
   { pose: STRETCH, arm: 11, ms: 35 },
   { pose: STRETCH, arm: 14, ms: 70 },
-  { pose: IDLE, arm: 14, sign: 0, ms: 45 },
-  { pose: IDLE, arm: 14, sign: 1, ms: 40 },
-  { pose: IDLE, arm: 14, sign: 2, ms: 40 },
-  { pose: IDLE, arm: 14, sign: 3, ms: 45 },
-  { pose: IDLE, arm: 14, sign: 4, ms: 35 },
+  { pose: IDLE, arm: 14, sign: SIGN.post, ms: 35 },
+  { pose: IDLE, arm: 14, sign: SIGN.folded, ms: 60 },
+  { pose: IDLE, arm: 14, sign: SIGN.halfOpen, ms: 45 },
+  { pose: IDLE, arm: 14, sign: SIGN.almostOpen, ms: 45 },
+  { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
 ];
 
 function subscribeToScroll(onChange: () => void) {
@@ -88,7 +91,7 @@ export default function Mascot() {
           loading="eager"
           draggable={false}
           className="max-w-none"
-          style={{ translate: `${(signColumn ?? 0) * -12 * SPRITE_PX}px` }}
+          style={{ translate: `${(signColumn ?? SIGN.post) * -12 * SPRITE_PX}px` }}
         />
       </button>
       {/* Arm: over the post, behind the body. */}
