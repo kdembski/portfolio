@@ -30,11 +30,11 @@ interface Frame {
 /** The body crouches and springs up while the arm reaches out and the sign opens; played backwards to put it away. */
 const FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 11, ms: 80 },
-  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 50 },
-  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 50 },
-  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 50 },
-  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 50 },
+  { pose: SQUASH, arm: 11, ms: 65 },
+  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 45 },
+  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 45 },
+  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 45 },
+  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 45 },
   { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
 ];
 
