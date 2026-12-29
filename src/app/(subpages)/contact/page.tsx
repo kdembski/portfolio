@@ -9,7 +9,9 @@ export default function Contact() {
   return (
     <>
       <h1 className="text-3xl font-semibold">Contact</h1>
-      <Availability />
+      <div className="mt-6">
+        <Availability />
+      </div>
       <p className="mt-4 text-base">
         I&apos;m looking for a Frontend, Fullstack or Design System Engineer role, preferably on a B2B contract.
       </p>

@@ -21,12 +21,12 @@ const skillIcons = {
 export default function Home() {
   return (
     <>
-      <section className="pb-16">
+      <section className="flex flex-col gap-4 pb-16">
         <h1 className="text-4xl font-semibold">Karol Dembski</h1>
-        <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+        <p className="max-w-xl text-lg text-muted-foreground">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
           {primarySkills.map((skill) => {
             const [Icon, color] = skillIcons[skill];
             return (
@@ -38,7 +38,7 @@ export default function Home() {
           })}
         </ul>
         <Availability />
-        <div className="mt-6 flex flex-wrap gap-3 text-sm font-medium">
+        <div className="flex flex-wrap gap-3 text-sm font-medium">
           <Link href="/contact" className="border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-90">
             Get in touch
           </Link>
