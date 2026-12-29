@@ -56,7 +56,7 @@ export default function About() {
           <Chip key={skill}>{skill}</Chip>
         ))}
       </ul>
-      <h3 className="mt-6 font-semibold">Also worked with</h3>
+      <h3 className="mt-2 text-sm text-muted-foreground">Also worked with</h3>
       <ul className="mt-2 flex flex-wrap gap-2">
         {secondarySkills.map((skill) => (
           <Chip key={skill}>{skill}</Chip>
