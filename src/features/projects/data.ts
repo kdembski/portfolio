@@ -20,8 +20,8 @@ export const projects: Project[] = [
     slug: "price-monitor",
     title: "AI Price Monitor",
     summary:
-      "A fully containerized system that tracks product prices and detects price anomalies.",
-    stack: ["TypeScript", "Express", "Prisma", "MySQL", "Angular", "Docker"],
+      "A distributed system that tracks prices of millions of products, detects anomalies and uses AI to judge which are real deals.",
+    stack: ["TypeScript", "Express", "Prisma", "MySQL", "Angular", "Docker", "Claude"],
   },
 ];
 
