@@ -77,7 +77,8 @@ export default function DesignSystem() {
           <code className="font-mono text-sm">global/color/primary/primary70</code>), and the semantic layer,
           which names their purpose (<code className="font-mono text-sm">global/color/onSurface/primaryOnSurface</code>).
           The component layer references semantic tokens per variant, type, size and state, for example{" "}
-          <code className="font-mono text-sm">button / color / solid / primary / enabled / bgColor</code>.
+          <code className="font-mono text-sm">button / color / solid / primary / enabled / bgColor</code>. Tokens are
+          versioned independently of the component library, so styles and component logic can change separately.
         </p>
         <Shots
           items={[
