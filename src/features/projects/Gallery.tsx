@@ -10,9 +10,9 @@ export type GalleryItem = { src: StaticImageData; alt: string };
 
 const TILE_HEIGHT = 192;
 
-// Full-height strip fading into the page background; the whole strip is clickable.
+// Round button centered on the edge of the row, half outside it.
 const arrowClass =
-  "absolute inset-y-0 flex w-14 cursor-pointer items-center from-background via-background/70 to-transparent px-2 focus-visible:-outline-offset-2";
+  "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background p-2 shadow-lg hover:bg-accent";
 
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
@@ -87,13 +87,13 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           ))}
         </div>
         {hasPrevious && (
-          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 justify-start bg-linear-to-r`}>
-            <LuChevronLeft size={24} aria-hidden />
+          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 -translate-x-1/2`}>
+            <LuChevronLeft size={20} aria-hidden />
           </button>
         )}
         {hasNext && (
-          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 justify-end bg-linear-to-l`}>
-            <LuChevronRight size={24} aria-hidden />
+          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 translate-x-1/2`}>
+            <LuChevronRight size={20} aria-hidden />
           </button>
         )}
       </div>
