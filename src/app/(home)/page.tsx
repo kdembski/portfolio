@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       <section className="pb-16">
-        <h1 className="text-4xl font-semibold">Hi, I&apos;m Karol.</h1>
+        <h1 className="text-4xl font-semibold">Karol Dembski</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">
           Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
         </p>
