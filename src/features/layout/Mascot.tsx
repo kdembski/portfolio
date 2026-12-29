@@ -73,8 +73,9 @@ export default function Mascot() {
   const { pose, arm, sign: signColumn } = useSignFrame(scrolled);
 
   return (
-    // Sprite's bottom row of 24 is empty: -bottom-0.75 (3px at 72px) puts the feet on the screen edge.
-    <div className="pointer-events-none fixed -bottom-0.75 right-16 z-50 hidden size-18 md:block">
+    // -bottom-0.75 skips the sprite's empty bottom row (3px at 72px), so the feet touch the screen edge.
+    // left: half of the content (max-w-3xl) plus room for the sign; a narrow window pushes it off screen.
+    <div className="pointer-events-none fixed -bottom-0.75 left-[calc(50%+25.5rem)] z-50 hidden size-18 md:block">
       <button
         type="button"
         onClick={scrollToTop}
