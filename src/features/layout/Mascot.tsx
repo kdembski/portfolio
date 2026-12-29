@@ -32,8 +32,8 @@ const FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 11, ms: 80 },
   { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 80 },
-  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 90 },
-  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 80 },
+  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 50 },
+  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 50 },
   { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
 ];
 
