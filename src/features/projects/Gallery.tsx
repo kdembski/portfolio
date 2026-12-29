@@ -13,7 +13,7 @@ const TILE_HEIGHT = 192;
 const DRAG_THRESHOLD = 5;
 // Glide after a drag: how fast it slows down (ms), the speed at which it stops (px/ms),
 // and how long the mouse may rest before the release (ms) to still start one.
-const GLIDE_DECAY = 325;
+const GLIDE_DECAY = 200;
 const GLIDE_MIN_SPEED = 0.03;
 const GLIDE_MAX_REST = 50;
 
