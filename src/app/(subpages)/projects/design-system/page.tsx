@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
-import Section from "@/features/projects/Section";
 import Gallery, { type GalleryItem } from "@/features/projects/Gallery";
 import tokensPalette from "@/app/(subpages)/projects/design-system/images/tokens-palette.png";
 import tokensButton from "@/app/(subpages)/projects/design-system/images/tokens-button.png";
@@ -23,6 +23,15 @@ import playground from "@/app/(subpages)/projects/design-system/images/playgroun
 const project = getProject("design-system");
 
 export const metadata: Metadata = { title: project.title, description: project.summary };
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 // Screenshot row with a caption; a click on a screenshot opens it full screen.
 function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: string; filled?: boolean }) {
