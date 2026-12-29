@@ -15,10 +15,16 @@ const IDLE = { column: 0, faceY: 0 };
 const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
+/** Columns of sign.svg: the post bent at the hand, the board trailing behind the pull. */
+const BEND = { none: 0, slight: 1, strong: 2 };
+
+/** Size of one sign.svg column in sprite pixels; the top rows are room for the raised board corner. */
+const SIGN_CELL = { width: 20, height: 28, top: 4 };
+
 interface Frame {
   pose: typeof IDLE;
   /** Offset from the held position, in sprite pixels. No sign: it is put away. */
-  sign?: { x: number; y: number };
+  sign?: { x: number; y: number; bend: number };
   ms: number;
 }
 
@@ -26,10 +32,11 @@ interface Frame {
 const FRAMES: Frame[] = [
   { pose: IDLE, ms: 50 },
   { pose: SQUASH, ms: 120 },
-  { pose: STRETCH, sign: { x: 11, y: 7 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 7, y: 4 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 3, y: 1 }, ms: 50 },
-  { pose: IDLE, sign: { x: 0, y: 0 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 11, y: 7, bend: BEND.slight }, ms: 50 },
+  { pose: STRETCH, sign: { x: 7, y: 4, bend: BEND.strong }, ms: 50 },
+  { pose: STRETCH, sign: { x: 3, y: 1, bend: BEND.strong }, ms: 50 },
+  { pose: STRETCH, sign: { x: 0, y: 0, bend: BEND.slight }, ms: 60 },
+  { pose: IDLE, sign: { x: 0, y: 0, bend: BEND.none }, ms: 50 },
 ];
 
 /** Arm length with the sign held, in sprite pixels. */
@@ -79,7 +86,25 @@ export default function Mascot() {
         className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer hover:brightness-110 ${signOffset ? "" : "invisible"}`}
         style={signOffset && { translate: `${signOffset.x * SPRITE_PX}px ${signOffset.y * SPRITE_PX}px` }}
       >
-        <Image src={sign} alt="" width={36} height={72} loading="eager" draggable={false} />
+        <div
+          className="absolute left-0 overflow-hidden"
+          style={{
+            top: -SIGN_CELL.top * SPRITE_PX,
+            width: SIGN_CELL.width * SPRITE_PX,
+            height: SIGN_CELL.height * SPRITE_PX,
+          }}
+        >
+          <Image
+            src={sign}
+            alt=""
+            width={180}
+            height={84}
+            loading="eager"
+            draggable={false}
+            className="max-w-none"
+            style={{ translate: `${(signOffset?.bend ?? BEND.none) * -SIGN_CELL.width * SPRITE_PX}px` }}
+          />
+        </div>
       </button>
       {/* Arm: starts inside the body and always ends at the post. */}
       {signOffset && (
