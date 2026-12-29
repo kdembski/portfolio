@@ -124,7 +124,7 @@ export default function DesignSystem() {
         />
       </Section>
 
-      <Section title="Token API and CLI">
+      <Section title="API and CLI">
         <p>
           An Express API stores every version of every component&apos;s tokens in object storage, validates them
           and serves them per mode. A CLI published to the company registry connects frontend apps to it.
