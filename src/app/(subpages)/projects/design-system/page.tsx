@@ -113,14 +113,14 @@ export default function DesignSystem() {
         <p>
           A React Figma plugin exports tokens from Figma, validates them and publishes them as a new version.
           Before publishing it shows a diff against the last version, so designers see exactly which tokens
-          change. It also imports tokens back into Figma and manages the icon set.
+          change.
         </p>
         <Shots
           items={[
             { src: figmaPluginTokens, alt: "Figma plugin showing the exported Button tokens as a JSON tree" },
             { src: figmaPlugin, alt: "Figma plugin showing a side-by-side diff of changed button tokens" },
           ]}
-          caption="The plugin's token view, with the exported tokens as a JSON tree, and its change view, with values before and after, ready to validate and publish."
+          caption="The plugin's token view, with the exported tokens as a JSON tree, and its change view, with values before and after, ready to publish."
         />
       </Section>
 
