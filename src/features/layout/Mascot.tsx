@@ -19,7 +19,7 @@ const STRETCH = { column: 2, faceY: -2 };
 const BEND = { none: 0, slight: 1, strong: 2 };
 
 /** Size of one sign.svg column in sprite pixels; the top rows are room for the raised board corner. */
-const SIGN_CELL = { width: 20, height: 28, top: 4 };
+const SIGN_CELL = { width: 24, height: 28, top: 4 };
 
 interface Frame {
   pose: typeof IDLE;
@@ -30,13 +30,13 @@ interface Frame {
 
 /** Pulling the sign out; played backwards to put it away. */
 const FRAMES: Frame[] = [
-  { pose: IDLE, ms: 50 },
-  { pose: SQUASH, ms: 120 },
-  { pose: STRETCH, sign: { x: 11, y: 7, bend: BEND.slight }, ms: 50 },
-  { pose: STRETCH, sign: { x: 7, y: 4, bend: BEND.strong }, ms: 50 },
-  { pose: STRETCH, sign: { x: 3, y: 1, bend: BEND.strong }, ms: 50 },
-  { pose: STRETCH, sign: { x: 0, y: 0, bend: BEND.slight }, ms: 60 },
-  { pose: IDLE, sign: { x: 0, y: 0, bend: BEND.none }, ms: 50 },
+  { pose: IDLE, ms: 20 },
+  { pose: SQUASH, ms: 80 },
+  { pose: STRETCH, sign: { x: 11, y: 7, bend: BEND.slight }, ms: 35 },
+  { pose: STRETCH, sign: { x: 7, y: 4, bend: BEND.strong }, ms: 35 },
+  { pose: STRETCH, sign: { x: 3, y: 1, bend: BEND.strong }, ms: 35 },
+  { pose: STRETCH, sign: { x: 0, y: 0, bend: BEND.slight }, ms: 40 },
+  { pose: IDLE, sign: { x: 0, y: 0, bend: BEND.none }, ms: 35 },
 ];
 
 /** Arm length with the sign held, in sprite pixels. */
@@ -97,7 +97,7 @@ export default function Mascot() {
           <Image
             src={sign}
             alt=""
-            width={180}
+            width={216}
             height={84}
             loading="eager"
             draggable={false}
