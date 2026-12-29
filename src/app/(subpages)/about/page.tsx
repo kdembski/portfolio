@@ -64,9 +64,11 @@ export default function About() {
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold">Education</h2>
-      <p className="mt-2">
-        Automation and Robotics, Wrocław University of Science and Technology (2015 - 2020)
-      </p>
+      <div className="mt-2">
+        <p className="text-xs text-muted-foreground">2015 - 2020</p>
+        <p className="font-semibold">Automation and Robotics</p>
+        <p className="text-sm text-muted-foreground">Wrocław University of Science and Technology</p>
+      </div>
 
       <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 id="recommendations" className="scroll-mt-8 text-xl font-semibold">Recommendations</h2>
