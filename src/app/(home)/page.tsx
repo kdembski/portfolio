@@ -42,7 +42,7 @@ function HomeSection({ title, href, linkLabel, children }: HomeSectionProps) {
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-16">
       <section className="flex flex-col gap-4">
         <h1 className="text-4xl font-semibold">Karol Dembski</h1>
         <p className="max-w-xl font-mono text-base text-muted-foreground">
