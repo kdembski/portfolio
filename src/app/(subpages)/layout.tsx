@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { LuContact, LuFolderOpen, LuHouse, LuMail } from "react-icons/lu";
+import { LuContact, LuFolderOpen, LuMail } from "react-icons/lu";
 import ThemeToggle from "@/features/layout/ThemeToggle";
 
 const nav = [
-  ["/", "Home", LuHouse],
   ["/projects", "Projects", LuFolderOpen],
   ["/about", "About", LuContact],
   ["/contact", "Contact", LuMail],
