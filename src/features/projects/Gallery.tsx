@@ -3,9 +3,11 @@
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
 
-// One image per tile, tiles side by side in one row at equal height; a click opens an item full screen,
-// where the arrow keys move through the gallery's items.
+// One image per tile, tiles side by side at a fixed height; a row wider than the page scrolls sideways.
+// A click opens an item full screen, where the arrow keys move through the gallery's items.
 export type GalleryItem = { src: StaticImageData; alt: string };
+
+const TILE_HEIGHT = 224;
 
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
@@ -29,21 +31,20 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
 
   return (
     <>
-      <div className="flex items-start gap-3">
+      <div className="flex snap-x gap-3 overflow-x-auto pb-3 [scrollbar-width:thin]">
         {items.map((item, i) => (
           <button
             key={item.src.src}
             type="button"
             onClick={() => show(i)}
-            className="min-w-0 cursor-zoom-in rounded-lg focus-visible:outline-offset-2"
-            // Grow by aspect ratio so every tile in the row ends up the same height.
-            style={{ flex: `${item.src.width / item.src.height} 1 0` }}
+            className="shrink-0 cursor-zoom-in snap-start rounded-lg focus-visible:-outline-offset-2"
           >
             <Image
               src={item.src}
               alt={item.alt}
-              sizes="(min-width: 768px) 540px, 75vw"
-              className={`w-full rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
+              sizes={`${Math.round((TILE_HEIGHT * item.src.width) / item.src.height)}px`}
+              style={{ height: TILE_HEIGHT }}
+              className={`w-auto max-w-none rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
             />
           </button>
         ))}
