@@ -4,11 +4,13 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
-// One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows.
+// One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows and drag.
 // A click opens an item full screen, where the arrow keys move through the gallery's items.
 export type GalleryItem = { src: StaticImageData; alt: string };
 
 const TILE_HEIGHT = 192;
+// Mouse movement in px that turns a click into a drag.
+const DRAG_THRESHOLD = 5;
 
 // Round button centered on the edge of the row, half outside it.
 const arrowClass =
@@ -20,6 +22,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState<number | null>(null);
   const row = useRef<HTMLDivElement>(null);
+  const drag = useRef({ startX: 0, startLeft: 0, moved: false });
   const [hasPrevious, setHasPrevious] = useState(false);
   const [hasNext, setHasNext] = useState(false);
   const current = open === null ? null : items[open];
@@ -48,6 +51,28 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
     row.current!.scrollTo({ left });
   }
 
+  // Mouse only: touch already scrolls the row natively.
+  function onPointerDown(e: React.PointerEvent) {
+    drag.current = { startX: e.clientX, startLeft: row.current!.scrollLeft, moved: false };
+  }
+
+  function onPointerMove(e: React.PointerEvent) {
+    if (e.pointerType !== "mouse" || e.buttons !== 1) return;
+    const distance = e.clientX - drag.current.startX;
+    if (!drag.current.moved && Math.abs(distance) < DRAG_THRESHOLD) return;
+
+    drag.current.moved = true;
+    row.current!.setPointerCapture(e.pointerId);
+    row.current!.scrollTo({ left: drag.current.startLeft - distance, behavior: "instant" });
+  }
+
+  // The click that ends a drag must not open the screenshot.
+  function onClickCapture(e: React.MouseEvent) {
+    if (!drag.current.moved) return;
+    e.stopPropagation();
+    drag.current.moved = false;
+  }
+
   function show(index: number) {
     setOpen(index);
     dialog.current?.showModal();
@@ -67,7 +92,10 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         <div
           ref={row}
           onScroll={updateArrows}
-          className="flex gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onClickCapture={onClickCapture}
+          className="flex active:cursor-grabbing gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
         >
           {items.map((item, i) => (
             <button
@@ -79,6 +107,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
               <Image
                 src={item.src}
                 alt={item.alt}
+                draggable={false}
                 sizes={`${Math.round((TILE_HEIGHT * item.src.width) / item.src.height)}px`}
                 style={{ height: TILE_HEIGHT }}
                 className={`w-auto max-w-none rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
