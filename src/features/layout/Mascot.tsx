@@ -16,7 +16,7 @@ const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
 /** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back. */
-const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6 };
+const SIGN = { shortPost: 0, folded: 1, halfOpen: 2, open: 3, leaningFolded: 4, leaningPost: 5 };
 
 /** Arm length with the hand fully out, in sprite pixels. */
 const ARM_LENGTH = 14;
@@ -27,17 +27,19 @@ interface Frame {
   arm: number;
   /** Column of sign.svg. No sign: the hand is empty. */
   sign?: number;
+  /** How far the sign is above its held position, in sprite pixels. */
+  lift?: number;
   ms: number;
 }
 
-/** The body crouches and springs up while the arm reaches out and the sign opens. */
+/** A still crouch, then the arm and the sign shoot out one pixel too far and settle back. */
 const OPENING_FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 11, ms: 65 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 38 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 38 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 38 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 38 },
+  { pose: SQUASH, arm: 0, ms: 80 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 30 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.folded, ms: 30 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, lift: 1, ms: 35 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.open, lift: 1, ms: 60 },
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
@@ -85,7 +87,7 @@ function useSignFrame(shown: boolean): Frame {
 
 export default function Mascot() {
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
-  const { pose, arm, sign: signColumn } = useSignFrame(scrolled);
+  const { pose, arm, sign: signColumn, lift = 0 } = useSignFrame(scrolled);
 
   return (
     // -bottom-0.75 skips the sprite's empty bottom row (3px at 72px), so the feet touch the screen edge.
@@ -96,12 +98,12 @@ export default function Mascot() {
         onClick={scrollToTop}
         aria-label="Back to top"
         className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden hover:brightness-110 ${signColumn === undefined ? "invisible" : ""}`}
-        style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px` }}
+        style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px ${-lift * SPRITE_PX}px` }}
       >
         <Image
           src={sign}
           alt=""
-          width={252}
+          width={216}
           height={72}
           loading="eager"
           draggable={false}
