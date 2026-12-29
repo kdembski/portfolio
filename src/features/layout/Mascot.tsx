@@ -30,14 +30,14 @@ interface Frame {
   ms: number;
 }
 
-/** The body crouches and springs up while the arm reaches out and the sign opens. */
+/** The body crouches and springs up while the arm reaches out and the sign opens: slow start, fast middle, short hold. */
 const OPENING_FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 11, ms: 65 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 38 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 38 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 38 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 38 },
+  { pose: SQUASH, arm: 11, ms: 90 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 45 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 25 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 25 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 55 },
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
