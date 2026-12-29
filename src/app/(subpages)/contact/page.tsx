@@ -11,7 +11,7 @@ export default function Contact() {
       <h1 className="text-3xl font-semibold">Contact</h1>
       <Availability />
       <p className="mt-4 text-base">
-        I&apos;m looking for a Frontend, Full-stack or Design System Engineer role, preferably on a B2B contract.
+        I&apos;m looking for a Frontend, Fullstack or Design System Engineer role, preferably on a B2B contract.
       </p>
       <ul className="mt-6 space-y-3">
         {contacts.map(({ href, label, icon: Icon }) => (
