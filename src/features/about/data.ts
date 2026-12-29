@@ -3,7 +3,7 @@ import { LuAppWindow, LuComponent } from "react-icons/lu";
 // Shared by the About page and the home page.
 export const primarySkills = ["TypeScript", "React", "Vue 3", "Node.js"] as const;
 export const secondarySkills = [
-  "Redux", "Nuxt.js", "Pinia", "Vuetify", "Vite", "Angular", "Express", "Prisma", "MySQL",
+  "Angular", "Nuxt.js", "Next.js", "Pinia", "Redux", "Vuetify", "Vite", "Express", "Prisma", "MySQL",
   "SCSS", "Tailwind CSS", "Vitest", "Jest", "Playwright", "Storybook", "Figma",
   "Docker", "GitHub Actions",
 ];
