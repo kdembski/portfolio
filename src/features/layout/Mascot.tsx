@@ -74,8 +74,8 @@ export default function Mascot() {
 
   return (
     // -bottom-0.75 skips the sprite's empty bottom row (3px at 72px), so the feet touch the screen edge.
-    // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 16px off the screen edge.
-    <div className="pointer-events-none fixed -bottom-0.75 left-[min(50%+508px,100%-88px)] z-50 size-18">
+    // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge.
+    <div className="pointer-events-none fixed -bottom-0.75 left-[min(50%+508px,100%-76px)] z-50 size-18">
       <button
         type="button"
         onClick={scrollToTop}
