@@ -15,8 +15,11 @@ const IDLE = { column: 0, faceY: 0 };
 const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
-/** Columns of sign.svg: the sign opening out of the hand like an umbrella. */
-const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4 };
+/** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back. */
+const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningHalfOpen: 5, leaningFolded: 6, leaningPost: 7 };
+
+/** Arm length with the hand fully out, in sprite pixels. */
+const ARM_LENGTH = 14;
 
 interface Frame {
   pose: typeof IDLE;
@@ -27,15 +30,26 @@ interface Frame {
   ms: number;
 }
 
-/** The body crouches and springs up while the arm reaches out and the sign opens; played backwards to put it away. */
-const FRAMES: Frame[] = [
+/** The body crouches and springs up while the arm reaches out and the sign opens. */
+const OPENING_FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 11, ms: 65 },
-  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 38 },
-  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 38 },
-  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 38 },
-  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 38 },
-  { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 38 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 38 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 38 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 38 },
+  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
+];
+
+/** Played from last to first, one per opening frame: the arm pulls back while the sign folds. */
+const CLOSING_FRAMES: Frame[] = [
+  { pose: IDLE, arm: 0, ms: 20 },
+  { pose: SQUASH, arm: 0, ms: 65 },
+  { pose: SQUASH, arm: 10, sign: SIGN.shortPost, ms: 38 },
+  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 38 },
+  { pose: STRETCH, arm: 12, sign: SIGN.leaningFolded, ms: 38 },
+  { pose: STRETCH, arm: 13, sign: SIGN.leaningHalfOpen, ms: 38 },
+  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
 function subscribeToScroll(onChange: () => void) {
@@ -54,18 +68,19 @@ function scrollToTop() {
 /** Steps one frame at a time towards the shown or put away end, also when interrupted midway. */
 function useSignFrame(shown: boolean): Frame {
   const [index, setIndex] = useState(0);
-  const target = shown ? FRAMES.length - 1 : 0;
+  const frames = shown ? OPENING_FRAMES : CLOSING_FRAMES;
+  const target = shown ? frames.length - 1 : 0;
 
   useEffect(() => {
     if (index === target) return;
 
     const next = prefersReducedMotion() ? target : index + Math.sign(target - index);
-    const timer = setTimeout(() => setIndex(next), FRAMES[index].ms);
+    const timer = setTimeout(() => setIndex(next), frames[index].ms);
 
     return () => clearTimeout(timer);
-  }, [index, target]);
+  }, [index, target, frames]);
 
-  return FRAMES[index];
+  return frames[index];
 }
 
 export default function Mascot() {
@@ -81,11 +96,12 @@ export default function Mascot() {
         onClick={scrollToTop}
         aria-label="Back to top"
         className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden hover:brightness-110 ${signColumn === undefined ? "invisible" : ""}`}
+        style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px` }}
       >
         <Image
           src={sign}
           alt=""
-          width={180}
+          width={288}
           height={72}
           loading="eager"
           draggable={false}
