@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Chip from "@/shared/Chip";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
 import Recommendation from "@/features/recommendations/Recommendation";
@@ -40,12 +41,9 @@ export default function About() {
               <ul className="list-disc space-y-1 pl-6">
                 {job.parts && (
                   <li>
-                    {job.intro}
-                    <ul className="mt-1 list-[circle] space-y-1 pl-6">
-                      {job.parts.map((part) => (
-                        <li key={part}>{part}</li>
-                      ))}
-                    </ul>
+                    Built the company&apos;s{" "}
+                    <Link href="/projects/design-system" className="underline">design system</Link>{" "}
+                    from scratch: {job.parts.join(", ")}.
                   </li>
                 )}
                 {job.points.map((p) => (

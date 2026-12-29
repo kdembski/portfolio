@@ -15,15 +15,7 @@ export const experience = [
     icon: LuComponent,
     period: "10.2023 - present",
     summary: "Built the company's design system from scratch.",
-    intro: "Built the company's design system from scratch. It consists of:",
-    parts: [
-      "a set of design tokens,",
-      "a component library with documentation in Storybook,",
-      "a set of components in Figma with a plugin for handling tokens,",
-      "an API connecting the system's elements,",
-      "a CLI for managing the system from the frontend app,",
-      "an MCP server providing tools and guidelines for applications that use the design system via AI agents.",
-    ],
+    parts: ["design tokens", "component library", "Figma components", "API", "CLI", "MCP server"],
     points: [
       "Automated development and release processes via MCP servers integrating Jira, Bitbucket, and Figma.",
     ],
