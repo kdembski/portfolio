@@ -5,6 +5,7 @@
 
 @theme {
   --color-primary-500: oklch(75.5% 0.1 166);
+  --color-primary-700: oklch(54% 0.12 160);
 
   --color-text-50: oklch(92.5% 0 0);
   --color-text-300: oklch(72% 0.015 286.067);

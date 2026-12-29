@@ -23,8 +23,8 @@ export default function Home() {
     <>
       <section className="flex flex-col gap-4 pb-16">
         <h1 className="text-4xl font-semibold">Karol Dembski</h1>
-        <p className="max-w-xl text-lg text-muted-foreground">
-          Software Engineer with 5+ years of building web applications, design systems and the tooling around them.
+        <p className="max-w-xl font-mono text-base text-muted-foreground">
+          Software Engineer with <span className="text-primary-700 dark:text-primary">5+ years</span> of building web applications, design systems and the tooling around them.
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
           {primarySkills.map((skill) => {
