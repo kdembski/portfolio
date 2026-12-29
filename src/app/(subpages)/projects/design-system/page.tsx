@@ -165,12 +165,12 @@ export default function DesignSystem() {
         />
       </Section>
 
-      <Section title="AI and testing">
+      <Section title="Testing, validation and AI governance">
         <p>
-          An MCP server gives AI agents the components, their APIs and usage guidelines, so they build
-          prototypes with real components instead of guessing. Unit and integration tests in Vitest cover the
-          library, the token pipeline is tested against recorded snapshots, and visual regression tests compare
-          screenshots of every component state.
+          The design system has a whole set of tools that enforce standards and validate changes, from token
+          validation (naming, contrast and more), through ESLint rules and typed props, to unit, integration and
+          visual regression tests. Combined with the guidelines served by the MCP server, they keep AI-generated
+          frontend code within tight boundaries.
         </p>
       </Section>
 
