@@ -12,7 +12,7 @@ const TILE_HEIGHT = 192;
 
 // Full-height strip fading into the page background; the whole strip is clickable.
 const arrowClass =
-  "absolute inset-y-0 flex w-20 cursor-pointer items-center from-background via-background/70 to-transparent px-2 focus-visible:-outline-offset-2";
+  "absolute inset-y-0 flex w-14 cursor-pointer items-center from-background via-background/70 to-transparent px-2 focus-visible:-outline-offset-2";
 
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
