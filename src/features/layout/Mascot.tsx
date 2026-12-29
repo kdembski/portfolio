@@ -15,17 +15,10 @@ const IDLE = { column: 0, faceY: 0 };
 const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
-/** Columns of sign.svg: the sign tilted around the hand, as if the board lagged behind the pull. */
-const TILT = { left2: 0, left1: 1, none: 2, right1: 3, right2: 4 };
-
-/** Size of one sign.svg column in sprite pixels; the upright sign starts at SIGN_INSET in it. */
-const SIGN_CELL = 28;
-const SIGN_INSET = { x: 8, y: 4 };
-
 interface Frame {
   pose: typeof IDLE;
   /** Offset from the held position, in sprite pixels. No sign: it is put away. */
-  sign?: { x: number; y: number; tilt: number };
+  sign?: { x: number; y: number };
   ms: number;
 }
 
@@ -33,15 +26,10 @@ interface Frame {
 const FRAMES: Frame[] = [
   { pose: IDLE, ms: 50 },
   { pose: SQUASH, ms: 120 },
-  { pose: STRETCH, sign: { x: 11, y: 7, tilt: TILT.right1 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 7, y: 3, tilt: TILT.right2 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 3, y: 0, tilt: TILT.right2 }, ms: 60 },
-  { pose: STRETCH, sign: { x: 0, y: -2, tilt: TILT.right1 }, ms: 50 },
-  { pose: STRETCH, sign: { x: 0, y: -1, tilt: TILT.left1 }, ms: 50 },
-  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.left2 }, ms: 110 },
-  { pose: SQUASH, sign: { x: 0, y: 1, tilt: TILT.left1 }, ms: 60 },
-  { pose: IDLE, sign: { x: 0, y: 0, tilt: TILT.right1 }, ms: 110 },
-  { pose: IDLE, sign: { x: 0, y: 0, tilt: TILT.none }, ms: 50 },
+  { pose: STRETCH, sign: { x: 11, y: 7 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 7, y: 4 }, ms: 50 },
+  { pose: STRETCH, sign: { x: 3, y: 1 }, ms: 50 },
+  { pose: IDLE, sign: { x: 0, y: 0 }, ms: 50 },
 ];
 
 /** Arm length with the sign held, in sprite pixels. */
@@ -91,26 +79,7 @@ export default function Mascot() {
         className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer hover:brightness-110 ${signOffset ? "" : "invisible"}`}
         style={signOffset && { translate: `${signOffset.x * SPRITE_PX}px ${signOffset.y * SPRITE_PX}px` }}
       >
-        <div
-          className="absolute overflow-hidden"
-          style={{
-            left: -SIGN_INSET.x * SPRITE_PX,
-            top: -SIGN_INSET.y * SPRITE_PX,
-            width: SIGN_CELL * SPRITE_PX,
-            height: SIGN_CELL * SPRITE_PX,
-          }}
-        >
-          <Image
-            src={sign}
-            alt=""
-            width={420}
-            height={84}
-            loading="eager"
-            draggable={false}
-            className="max-w-none"
-            style={{ translate: `${(signOffset?.tilt ?? TILT.none) * -SIGN_CELL * SPRITE_PX}px` }}
-          />
-        </div>
+        <Image src={sign} alt="" width={36} height={72} loading="eager" draggable={false} />
       </button>
       {/* Arm: starts inside the body and always ends at the post. */}
       {signOffset && (
