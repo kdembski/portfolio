@@ -31,10 +31,10 @@ interface Frame {
 const FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 11, ms: 65 },
-  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 45 },
-  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 45 },
-  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 45 },
-  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 45 },
+  { pose: SQUASH, arm: 14, sign: SIGN.shortPost, ms: 38 },
+  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 38 },
+  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 38 },
+  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 38 },
   { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
 ];
 
