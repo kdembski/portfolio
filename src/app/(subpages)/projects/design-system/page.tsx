@@ -52,21 +52,21 @@ export default function DesignSystem() {
     <>
       <ProjectHeader project={project} />
 
-      <Section title="My role">
-        <p>
-          Built the whole system from scratch at Currenda (2023 - present): a set of design tokens, component library,
-          Figma components and plugin, API, CLI and MCP server. Since the first release in March
-          2024 the library has shipped 165 versions and grown to over 50 components used across the
-          company&apos;s products.
-        </p>
-      </Section>
-
       <Section title="Problem">
         <p>
           Every project in the company had its own component library, built and maintained separately, so the
           same button or table was written again in each product. Design and frontend drifted apart. Components in Figma and in code had to be kept consistent by hand,
           and every product needed its own styling variant, so a single change to a button meant edits in many
           places and small differences crept in everywhere.
+        </p>
+      </Section>
+
+      <Section title="My role">
+        <p>
+          Built the whole system from scratch at Currenda (2023 - present): a set of design tokens, component library,
+          Figma components and plugin, API, CLI and MCP server. Since the first release in March
+          2024 the library has shipped 165 versions and grown to over 50 components used across the
+          company&apos;s products.
         </p>
       </Section>
 
