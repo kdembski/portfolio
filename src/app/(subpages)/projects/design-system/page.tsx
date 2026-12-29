@@ -151,9 +151,10 @@ export default function DesignSystem() {
       <Section title="Playground">
         <p>
           A Vue 3 playground app lets anyone write a component in the browser against any released version of
-          the library and any mode, and see it render live. The team uses it to test use cases and present
-          layouts. The API can also compile a playground file into a single self-contained HTML prototype that
-          opens without a server.
+          the library and any mode, and see it render live. Developers use it to reproduce bugs found in
+          their apps, designers check how a specific component variant looks on the frontend, and AI models test
+          edge cases with it during development and before releases. There is also a non-UI version that compiles
+          design system code into a single self-contained HTML file, designed for AI models to build prototypes.
         </p>
         <Shots
           items={[
