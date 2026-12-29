@@ -28,7 +28,10 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   const current = open === null ? null : items[open];
 
   function updateArrows() {
-    const { scrollLeft, scrollWidth, clientWidth } = row.current!;
+    // The observer can still fire after unmount, when the ref is already cleared.
+    if (!row.current) return;
+
+    const { scrollLeft, scrollWidth, clientWidth } = row.current;
     setHasPrevious(scrollLeft > 1);
     setHasNext(scrollLeft + clientWidth < scrollWidth - 1);
   }
