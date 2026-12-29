@@ -16,7 +16,7 @@ const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
 
 /** Columns of sign.svg: the sign opening out of the hand like an umbrella. */
-const SIGN = { post: 0, folded: 1, halfOpen: 2, almostOpen: 3, open: 4 };
+const SIGN = { post: 0, folded: 1, halfOpen: 2, open: 3 };
 
 interface Frame {
   pose: typeof IDLE;
@@ -30,11 +30,10 @@ interface Frame {
 /** The body crouches and springs up while the arm reaches out and the sign opens; played backwards to put it away. */
 const FRAMES: Frame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 11, ms: 50 },
-  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 50 },
-  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 60 },
-  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 50 },
-  { pose: STRETCH, arm: 14, sign: SIGN.almostOpen, ms: 50 },
+  { pose: SQUASH, arm: 11, ms: 80 },
+  { pose: SQUASH, arm: 14, sign: SIGN.post, ms: 80 },
+  { pose: STRETCH, arm: 14, sign: SIGN.folded, ms: 90 },
+  { pose: STRETCH, arm: 14, sign: SIGN.halfOpen, ms: 80 },
   { pose: IDLE, arm: 14, sign: SIGN.open, ms: 35 },
 ];
 
@@ -84,7 +83,7 @@ export default function Mascot() {
         <Image
           src={sign}
           alt=""
-          width={180}
+          width={144}
           height={72}
           loading="eager"
           draggable={false}
