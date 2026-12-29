@@ -12,14 +12,21 @@ export default function About() {
   return (
     <>
       <h1 className="text-3xl font-semibold">About</h1>
-      <p className="mt-6 text-base">
-        I&apos;m a Software Engineer from Wrocław with over 5 years of experience building web
-        applications in TypeScript. I built a design system
-        that keeps frontend and design in sync, and introduced AI into
-        development and release processes. I have experience building business applications and
-        e-commerce stores. I want to keep deepening my frontend and design skills while growing toward
-        backend development and AI.
-      </p>
+      <div className="mt-6 flex flex-col gap-4 text-base">
+        <p>
+          I&apos;m a Software Engineer from Wrocław with over 5 years of experience building web
+          applications in TypeScript.
+        </p>
+        <p>
+          I built a design system that keeps frontend and design in sync, and introduced AI into
+          development and release processes. I have experience building business applications and
+          e-commerce stores.
+        </p>
+        <p>
+          I want to keep deepening my frontend and design skills while growing toward backend
+          development and AI.
+        </p>
+      </div>
 
       <h2 className="mt-10 text-xl font-semibold">Experience</h2>
       <div className="mt-4">
