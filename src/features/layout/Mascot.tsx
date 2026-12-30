@@ -7,11 +7,8 @@ import sign from "@/features/layout/sign.svg";
 
 const SIGN_SCROLL_PX = 300;
 
-/** Screen pixels per mascot sprite pixel; all movement stays on this grid. */
-const SPRITE_PX = 2.5;
-
-/** Screen pixels per sign sprite pixel. */
-const SIGN_SPRITE_PX = 3;
+/** Screen pixels per sprite pixel; all movement stays on this grid. */
+const SPRITE_PX = 3;
 
 /** Poses in mascot.svg, left to right; faceY is how far the face sits from its idle row. */
 const IDLE = { column: 0, faceY: 0 };
@@ -91,14 +88,14 @@ export default function Mascot() {
   const { pose, arm, sign: signColumn } = useSignFrame(scrolled);
 
   return (
-    // -bottom-0.75 skips the sprite's empty bottom row (2.5px at 60px), so the feet touch the screen edge.
+    // -bottom-0.75 skips the sprite's empty bottom row (3px at 72px), so the feet touch the screen edge.
     // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge.
-    <div className="pointer-events-none fixed -bottom-[2.5px] left-[min(50%+506.5px,100%-64px)] z-50 size-15">
+    <div className="pointer-events-none fixed -bottom-0.75 left-[min(50%+508px,100%-76px)] z-50 size-18">
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute -bottom-[0.5px] -left-[22.5px] h-18 w-9 cursor-pointer overflow-hidden ${signColumn === undefined ? "invisible" : ""}`}
+        className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${signColumn === undefined ? "invisible" : ""}`}
         style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px` }}
       >
         <Image
@@ -109,17 +106,17 @@ export default function Mascot() {
           loading="eager"
           draggable={false}
           className="max-w-none"
-          style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SIGN_SPRITE_PX}px` }}
+          style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SPRITE_PX}px` }}
         />
       </button>
       {/* Arm: over the post, behind the body. */}
-      <div className="absolute top-10 right-[32.5px] h-1.25 bg-primary" style={{ width: arm * SPRITE_PX }} />
-      <div className="relative size-15 overflow-hidden">
+      <div className="absolute top-12 right-9.75 h-1.5 bg-primary" style={{ width: arm * SPRITE_PX }} />
+      <div className="relative size-18 overflow-hidden">
         <Image
           src={mascot}
           alt=""
-          width={180}
-          height={60}
+          width={216}
+          height={72}
           loading="eager"
           draggable={false}
           className="max-w-none"
