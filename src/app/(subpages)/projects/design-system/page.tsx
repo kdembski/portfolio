@@ -6,11 +6,14 @@ import Gallery, { type GalleryItem } from "@/features/projects/Gallery";
 import tokensPalette from "@/app/(subpages)/projects/design-system/images/tokens-palette.png";
 import tokensButton from "@/app/(subpages)/projects/design-system/images/tokens-button.png";
 import tokensInput from "@/app/(subpages)/projects/design-system/images/tokens-input.png";
+import figmaList from "@/app/(subpages)/projects/design-system/images/figma-list.png";
 import figmaButton from "@/app/(subpages)/projects/design-system/images/figma-button.png";
 import figmaButtonIcon from "@/app/(subpages)/projects/design-system/images/figma-button-icon.png";
 import figmaPopup from "@/app/(subpages)/projects/design-system/images/figma-popup.png";
 import figmaNotification from "@/app/(subpages)/projects/design-system/images/figma-notification.png";
 import figmaChip from "@/app/(subpages)/projects/design-system/images/figma-chip.png";
+import figmaTextField from "@/app/(subpages)/projects/design-system/images/figma-text-field.png";
+import figmaDatePicker from "@/app/(subpages)/projects/design-system/images/figma-date-picker.png";
 import figmaPlugin from "@/app/(subpages)/projects/design-system/images/figma-plugin.png";
 import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/figma-plugin-tokens.png";
 import storybook from "@/app/(subpages)/projects/design-system/images/storybook.png";
@@ -101,13 +104,16 @@ export default function DesignSystem() {
         <Shots
           filled
           items={[
+            { src: figmaList, alt: "Figma project with the published component files, one file per component" },
             { src: figmaButton, alt: "Figma Button variants: solid, outlined and text in each type and state" },
             { src: figmaButtonIcon, alt: "Figma icon-only Button variants in each type and state" },
             { src: figmaPopup, alt: "Figma Popup variants, plain and with a danger accent" },
             { src: figmaNotification, alt: "Figma Notification variants for every status" },
             { src: figmaChip, alt: "Figma Chip variants in each state" },
+            { src: figmaTextField, alt: "Figma Text Field variants in each state" },
+            { src: figmaDatePicker, alt: "Figma Date Picker with a selected day, today and disabled days" },
           ]}
-          caption="Button, icon-only Button, Notification, Popup and Chip in Figma: every type, variant and state, built from the same tokens as the code."
+          caption="The published component files in Figma, then Button, icon-only Button, Popup, Notification, Chip, Text Field and Date Picker, built from the same tokens as the code."
         />
       </Section>
 
