@@ -41,8 +41,8 @@ export interface BodyFrame {
 }
 
 export type Trigger =
-  /** A routine, picked at random when nothing else runs. */
-  | { type: "idle"; weight: number; cooldownMs: number }
+  /** A routine, picked at random when nothing else runs. With a path: only on that page, and also right on arrival. */
+  | { type: "idle"; weight: number; cooldownMs: number; path?: string }
   | { type: "event"; name: string };
 
 export interface Behavior {

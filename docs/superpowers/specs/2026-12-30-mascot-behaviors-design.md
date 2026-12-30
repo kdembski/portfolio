@@ -71,6 +71,7 @@ A behavior has:
 - `trigger`, one of:
   - `event`: starts on a named event (grab).
   - `idle`: a routine, picked at random by `weight` when nothing else runs, with a `cooldownMs`.
+    With a `path` it runs only on that page, starts on arrival and ends when the visitor leaves (the phone call on `/contact`).
 - `enter`, `loop` and `exit` frames. `loop` lasts until the ending event arrives, or, for a routine, it has played once.
 
 Rules:

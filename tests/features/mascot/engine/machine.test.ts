@@ -209,11 +209,11 @@ test("pickRoutine respects cooldown and weights", () => {
   const heavy: Behavior = { ...routine, name: "heavy", trigger: { type: "idle", weight: 3, cooldownMs: 1000 } };
   const all = [routine, wave, heavy];
 
-  assert.equal(pickRoutine(all, {}, 5000, 0.24), routine);
-  assert.equal(pickRoutine(all, {}, 5000, 0.26), heavy);
-  assert.equal(pickRoutine(all, { routine: 4500 }, 5000, 0), heavy);
-  assert.equal(pickRoutine(all, { routine: 4500, heavy: 4500 }, 5000, 0), null);
-  assert.equal(pickRoutine(all, { routine: 4000, heavy: 4500 }, 5000, 0.9), routine);
+  assert.equal(pickRoutine(all, "/", {}, 5000, 0.24), routine);
+  assert.equal(pickRoutine(all, "/", {}, 5000, 0.26), heavy);
+  assert.equal(pickRoutine(all, "/", { routine: 4500 }, 5000, 0), heavy);
+  assert.equal(pickRoutine(all, "/", { routine: 4500, heavy: 4500 }, 5000, 0), null);
+  assert.equal(pickRoutine(all, "/", { routine: 4000, heavy: 4500 }, 5000, 0.9), routine);
 });
 
 test("the planted sign stays in place with no arm", () => {

@@ -1,3 +1,4 @@
+import { usePathname } from "next/navigation";
 import { useEffect, useReducer, useSyncExternalStore } from "react";
 import { behaviors } from "@/features/mascot/behaviors/all";
 import {
@@ -30,13 +31,18 @@ interface Mascot {
   release: () => void;
 }
 
-/** Connects the engine to the page: scroll, timers and the pointer. */
+/** Connects the engine to the page: route, scroll, timers and the pointer. */
 export function useMascot(): Mascot {
   const [state, dispatch] = useReducer(reduce, initialState);
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
+  const path = usePathname();
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const free = !state.active && !state.pending;
+
+  useEffect(() => {
+    dispatch({ type: "page", path, now: Date.now(), reducedMotion: prefersReducedMotion() });
+  }, [path]);
 
   useEffect(() => dispatch({ type: "scroll", scrolled }), [scrolled]);
 

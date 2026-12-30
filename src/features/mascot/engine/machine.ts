@@ -13,6 +13,7 @@ interface ActiveBehavior {
 }
 
 export interface MascotState {
+  path: string;
   scrolled: boolean;
   /** Place of the sign on the line from AWAY through HELD to PLANTED. */
   signStep: number;
@@ -30,6 +31,7 @@ export interface MascotState {
 }
 
 export type Action =
+  | { type: "page"; path: string; now: number; reducedMotion: boolean }
   | { type: "scroll"; scrolled: boolean }
   | { type: "signTick"; reducedMotion: boolean }
   | { type: "bodyTick"; reducedMotion: boolean }
@@ -43,6 +45,7 @@ export type Action =
 const HOME: Point = { x: 0, y: 0 };
 
 export const initialState: MascotState = {
+  path: "",
   scrolled: false,
   signStep: AWAY,
   signGoal: AWAY,
@@ -90,13 +93,15 @@ export function getView(state: MascotState): View {
 
 export function pickRoutine(
   behaviors: Behavior[],
+  path: string,
   lastRunAt: Record<string, number>,
   now: number,
   random: number,
 ): Behavior | null {
   const ready = behaviors.flatMap((behavior) => {
     const { name, trigger } = behavior;
-    if (trigger.type !== "idle" || now - (lastRunAt[name] ?? -Infinity) < trigger.cooldownMs) return [];
+    if (trigger.type !== "idle" || belongsElsewhere(behavior, path)) return [];
+    if (now - (lastRunAt[name] ?? -Infinity) < trigger.cooldownMs) return [];
 
     return [{ behavior, weight: trigger.weight }];
   });
@@ -151,7 +156,25 @@ function travel(state: MascotState): MascotState {
   return typeof homeward === "number" ? { ...state, offset: getPointHomeward(state.releasedFrom, homeward) } : state;
 }
 
+function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
+  return behavior?.trigger.type === "idle" && (behavior.trigger.path ?? path) !== path;
+}
+
 export function createReducer(behaviors: Behavior[]) {
+  /** Ends what belongs to the previous page, then starts the routine of the new one. */
+  function changePage(state: MascotState, path: string, now: number, reducedMotion: boolean): MascotState {
+    const pending = belongsElsewhere(state.pending, path) ? null : state.pending;
+    const moved = { ...state, path, pending };
+    const next = belongsElsewhere(state.active?.behavior, path) ? cut(moved) : startPending(moved);
+
+    const arrival = behaviors.find(({ trigger }) => trigger.type === "idle" && trigger.path === path);
+    if (!arrival || reducedMotion || (next.pending && next.pending.priority >= arrival.priority)) return next;
+
+    const waiting = { ...next, pending: arrival, lastRunAt: { ...next.lastRunAt, [arrival.name]: now } };
+
+    return startPending(next.active?.behavior.trigger.type === "idle" ? cut(waiting) : waiting);
+  }
+
   function handleEvent(state: MascotState, name: string): MascotState {
     if (state.active?.behavior.until === name) return cut(state);
 
@@ -167,6 +190,8 @@ export function createReducer(behaviors: Behavior[]) {
 
   return function reduce(state: MascotState, action: Action): MascotState {
     switch (action.type) {
+      case "page":
+        return action.path === state.path ? state : changePage(state, action.path, action.now, action.reducedMotion);
       case "scroll": {
         if (action.scrolled === state.scrolled) return state;
 
@@ -190,7 +215,7 @@ export function createReducer(behaviors: Behavior[]) {
       case "idle": {
         if (state.active || state.pending) return state;
 
-        const pending = pickRoutine(behaviors, state.lastRunAt, action.now, action.random);
+        const pending = pickRoutine(behaviors, state.path, state.lastRunAt, action.now, action.random);
         if (!pending) return state;
 
         return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: action.now } });

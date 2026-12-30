@@ -11,3 +11,6 @@ export const LOOK_LEFT: Pose = { column: 3, faceX: -1, faceY: 0 };
 export const LOOK_RIGHT: Pose = { column: 4, faceX: 1, faceY: 0 };
 export const DANGLE_LEFT: Pose = { column: 5, faceX: 0, faceY: -2 };
 export const DANGLE_RIGHT: Pose = { column: 6, faceX: 0, faceY: -2 };
+export const CALL_LISTEN: Pose = { column: 7, faceX: 0, faceY: 0 };
+export const CALL_TALK: Pose = { column: 8, faceX: 0, faceY: 0 };
+export const CALL_NOD: Pose = { column: 9, faceX: 0, faceY: 1 };
