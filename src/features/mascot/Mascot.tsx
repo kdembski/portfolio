@@ -16,10 +16,11 @@ const HIDDEN_ARM = 9;
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
-/** Sprite pixels of the arm: level behind the body, then a step down per pixel until the hand's depth. */
+/** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
 function getArmPath(arm: number, drop: number) {
   return Array.from({ length: arm }, (_, index) => {
-    const fall = Math.min(drop, Math.max(0, index - HIDDEN_ARM));
+    const reach = Math.max(0, index - HIDDEN_ARM);
+    const fall = Math.max(-reach, Math.min(drop, reach));
 
     return `M${10 - index} ${13 + fall}h1v2h-1z`;
   }).join("");

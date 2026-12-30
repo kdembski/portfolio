@@ -227,21 +227,38 @@ test("a waiting routine starts when scrolling back leaves the sign at rest", () 
   assert.equal(run(scrolled, PICK_ROUTINE, TO_TOP).active?.behavior, routine);
 });
 
-test("the sign goes all the way down before the hand lets go", () => {
-  let state = reduce(play(scrolled).state, PICK_ROUTINE);
-  const places = [];
+/** Like play, but lists [pose column, arm, drop, ms]: how deep the sign sits. */
+function playDepth(start: MascotState, end: number) {
+  const frames = [];
+  let state = start;
 
-  while (state.signStep < PLANTED) {
-    const { arm, sign } = getView(state);
-    places.push([arm, sign?.drop]);
+  while (state.signStep !== end) {
+    const { pose, arm, sign } = getView(state);
+    frames.push([pose.column, arm, sign?.drop, getSignDelay(state)]);
     state = reduce(state, TICK);
   }
 
-  assert.deepEqual(places, [
-    [14, 0],
-    [14, 1],
-    [14, 2],
-    [14, 3],
-    [11, 3],
+  return frames;
+}
+
+test("planting winds up, slams the sign down and rests on the impact before letting go", () => {
+  assert.deepEqual(playDepth(reduce(play(scrolled).state, PICK_ROUTINE), PLANTED), [
+    [0, 14, 0, 35],
+    [2, 14, -1, 90],
+    [0, 14, 1, 20],
+    [1, 14, 3, 110],
+    [0, 11, 3, 35],
+  ]);
+});
+
+test("taking the sign strains, then pulls it out with a short overshoot", () => {
+  const routineOver = run(reduce(play(scrolled).state, PICK_ROUTINE), ...Array(PLANTED - HELD).fill(TICK), BODY_TICK, BODY_TICK);
+
+  assert.deepEqual(playDepth(routineOver, HELD), [
+    [0, 0, 3, 20],
+    [1, 11, 3, 30],
+    [1, 14, 3, 100],
+    [2, 14, 1, 20],
+    [2, 14, -1, 75],
   ]);
 });

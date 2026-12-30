@@ -34,17 +34,26 @@ const CLOSING_FRAMES: SignFrame[] = [
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
-/** Steps after HELD: the hand pushes the post down into the ground, then the arm pulls back. Played backwards to take the sign. */
+/** Steps after HELD: a wind-up, a fast slam into the ground, a rest on the impact, then the arm pulls back. */
 const PLANTING_FRAMES: SignFrame[] = [
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, drop: 1, ms: 45 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 2, ms: 45 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 3, ms: 60 },
-  { pose: IDLE, arm: 11, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 40 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: -1, ms: 90 },
+  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, drop: 1, ms: 20 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 3, ms: 110 },
+  { pose: IDLE, arm: 11, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 35 },
+  { pose: IDLE, arm: 0, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 20 },
+];
+
+/** Played from last to first, one per planting frame: the body crouches and strains, then the sign pops out a bit too high. */
+const TAKING_FRAMES: SignFrame[] = [
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: -1, ms: 75 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: 1, ms: 20 },
+  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 3, ms: 100 },
+  { pose: SQUASH, arm: 11, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 30 },
   { pose: IDLE, arm: 0, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 20 },
 ];
 
 export function getSignFrame(step: number, target: number): SignFrame {
-  if (step > HELD) return PLANTING_FRAMES[step - HELD - 1];
+  if (step > HELD) return (target === PLANTED ? PLANTING_FRAMES : TAKING_FRAMES)[step - HELD - 1];
 
   return target === AWAY ? CLOSING_FRAMES[step] : OPENING_FRAMES[step];
 }
