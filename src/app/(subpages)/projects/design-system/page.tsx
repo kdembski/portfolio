@@ -129,8 +129,9 @@ export default function DesignSystem() {
         <p>
           The API and the CLI live in one monorepo, together with a core package they share. The Express API
           stores every version of every component&apos;s tokens in object storage, validates them and serves
-          them per mode. The CLI, published to the company registry, connects frontend apps to it. Apps pin
-          token versions per component, so a design change rolls out on purpose, never by accident.
+          them per mode. The CLI provides commands to initialize the design system, update token versions and
+          build component styles. Apps pin token versions per component, so a design change rolls out on
+          purpose, never by accident.
         </p>
         <p>
           The monorepo also contains a set of mappers that turn tokens into component styles.
