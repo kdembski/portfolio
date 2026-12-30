@@ -195,7 +195,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
               key={item.src.src}
               type="button"
               onClick={() => show(i)}
-              className="shrink-0 cursor-zoom-in rounded-lg focus-visible:-outline-offset-2"
+              className="shrink-0 cursor-zoom-in rounded-lg -outline-offset-2"
             >
               <Image
                 src={item.src}
