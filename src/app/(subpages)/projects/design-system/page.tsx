@@ -78,7 +78,8 @@ export default function DesignSystem() {
           which names their purpose (<Token>global/color/onSurface/primaryOnSurface</Token>).
           The component layer references semantic tokens per variant, type, size and state, for example{" "}
           <Token>button/color/solid/primary/enabled/bgColor</Token>. Tokens are
-          versioned independently of the component library, so styles and component logic can change separately.
+          stored in object storage in a custom JSON-based format and versioned independently of the component
+          library, so styles and component logic can change separately.
         </p>
         <Shots
           items={[
