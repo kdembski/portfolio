@@ -183,7 +183,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
                 draggable={false}
                 sizes={`${Math.round((TILE_HEIGHT * item.src.width) / item.src.height)}px`}
                 style={{ height: TILE_HEIGHT }}
-                className={`w-auto max-w-none rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
+                className={`w-auto max-w-none select-none rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
               />
             </button>
           ))}
@@ -208,7 +208,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         onKeyDown={onKeyDown}
         className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/85 sm:p-10"
       >
-        {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-lg ${surface}`} />}
+        {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full select-none rounded-lg ${surface}`} />}
         {current && items.length > 1 && (
           <>
             <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-2 sm:p-3`}>
