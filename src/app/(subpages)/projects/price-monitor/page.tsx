@@ -5,6 +5,10 @@ import Section from "@/features/projects/Section";
 
 const project = getProject("price-monitor");
 
+const SCRAPER_REPO_URL = "https://github.com/kdembski/amazon-scraper";
+const SERVER_REPO_URL = "https://github.com/kdembski/amazon-server";
+const ADMIN_REPO_URL = "https://github.com/kdembski/amazon-admin";
+
 export const metadata: Metadata = { title: project.title, description: project.summary };
 
 export default function PriceMonitor() {
@@ -32,7 +36,9 @@ export default function PriceMonitor() {
 
       <Section title="Architecture">
         <p>
-          The system is split into three applications: a scraper, a server and an admin panel. Scrapers are
+          The system is split into three applications: a <a href={SCRAPER_REPO_URL} className="underline">scraper</a>,
+          a <a href={SERVER_REPO_URL} className="underline">server</a> and
+          an <a href={ADMIN_REPO_URL} className="underline">admin panel</a>. Scrapers are
           stateless. They pull work from the server, send results back and keep nothing locally, so adding capacity
           means starting another container. The server is a modular Express API with Prisma and MySQL, and a separate
           worker process runs the scheduled jobs, so reports, cleanups and backups stay out of the process that
@@ -42,7 +48,7 @@ export default function PriceMonitor() {
 
       <Section title="Scraping">
         <p>
-          One TypeScript codebase covers four sites and several modes. Two run continuously: one crawls category
+          <a href={SCRAPER_REPO_URL} className="underline">One TypeScript codebase</a> covers four sites and several modes. Two run continuously: one crawls category
           listings to discover new products, the other checks the price of every known product in every country. The
           rest work on demand and fetch product details or search Polish shops when the server asks for it.
         </p>
@@ -107,7 +113,7 @@ export default function PriceMonitor() {
 
       <Section title="Admin panel">
         <p>
-          An Angular panel built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
+          An <a href={ADMIN_REPO_URL} className="underline">Angular panel</a> built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
           The overview covers scraped products, new and deleted ones and sent anomalies. The scrapers view shows the
           status and load of each scraper, along with attempts per item, captcha and error rates, wasted requests and
           transfer.
