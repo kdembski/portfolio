@@ -26,7 +26,7 @@ export default function Mascot() {
         onClick={scrollToTop}
         aria-label="Back to top"
         className={`pointer-events-auto absolute bottom-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
-        style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px` }}
+        style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
       >
         {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
         <svg aria-hidden width={252} height={72} viewBox="0 0 84 24" style={{ translate: `${(sign?.column ?? 0) * -12 * SPRITE_PX}px` }}>
@@ -36,7 +36,7 @@ export default function Mascot() {
       {/* Arm: over the post, behind the body. */}
       <div className="absolute top-9.75 right-6.75 h-1.5 bg-(--mascot-body)" style={{ width: arm * SPRITE_PX }} />
       <div className="relative size-15 overflow-hidden">
-        <svg aria-hidden width={180} height={60} viewBox="0 0 60 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
+        <svg aria-hidden width={300} height={60} viewBox="0 0 100 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
           <use href={`${mascot.src}#mascot`} />
         </svg>
       </div>
