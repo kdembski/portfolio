@@ -12,12 +12,13 @@ export default function PriceMonitor() {
     <>
       <ProjectHeader project={project} />
 
-      <Section title="Problem">
+      <Section title="Idea">
         <p>
           The same product can cost far less in one Amazon store than in the others, or drop well below its usual
-          price for a short time. Catching that means checking tens of millions of products in many countries over
-          and over. Finding a low price is also only half of the work: most of them are not worth buying, and
-          checking each one by hand against local shops takes longer than the deal lasts.
+          price for a short time. The idea is to catch those moments automatically: watch tens of millions of
+          products in many countries around the clock and pick out the prices that stand out. Since most low prices
+          are still not worth buying, AI then compares each promising one with offers from Polish shops, so only
+          deals with a real chance of profit reach me while they still last.
         </p>
       </Section>
 
