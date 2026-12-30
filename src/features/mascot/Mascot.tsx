@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type PointerEvent } from "react";
+import { getAirBodyRows } from "@/features/mascot/engine/air-body";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
@@ -12,9 +13,6 @@ import "@/features/mascot/mascot.css";
 
 /** Arm pixels covered by the body. */
 const HIDDEN_ARM = 9;
-
-/** Leg hanging straight down, in sprite pixels. */
-const LEG_LENGTH = 4;
 
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
@@ -29,15 +27,10 @@ function getArmPath(arm: number, drop: number) {
   }).join("");
 }
 
-/** Sprite pixels of both legs in the air, from the hips down; the feet are the furthest from the middle. */
-function getLegsPath({ x, y }: Point) {
-  const length = LEG_LENGTH + Math.round(y);
-
-  return Array.from({ length }, (_, index) => {
-    const shift = Math.round((x * index) / (length - 1));
-
-    return `M${4 + shift} ${16 + index}h3v1h-3zM${13 + shift} ${16 + index}h3v1h-3z`;
-  }).join("");
+function getAirBodyPath(legs: Point) {
+  return getAirBodyRows(legs)
+    .map(({ x, y, width }) => `M${x} ${y}h${width}v1h-${width}z`)
+    .join("");
 }
 
 function scrollToTop() {
@@ -117,7 +110,7 @@ export default function Mascot() {
         </svg>
         {legs && (
           <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-            <path className="fill-(--mascot-body)" d={getLegsPath(legs)} />
+            <path className="fill-(--mascot-body)" d={getAirBodyPath(legs)} />
           </svg>
         )}
         <div className="relative size-15 overflow-hidden">

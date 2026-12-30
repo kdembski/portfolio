@@ -45,7 +45,7 @@ test("the legs stretch on the way up and shorten on the way down", () => {
 test("the legs stay attached however fast the movement or slow the frames", () => {
   const legs = swingLegs(LEGS_AT_REST, { x: 900, y: -900 }, 5000);
 
-  assert.ok(Math.abs(legs.x) <= 3 && legs.y <= 2);
+  assert.ok(Math.abs(legs.x) <= 4 && legs.y <= 2);
 
   const falling = drag(LEGS_AT_REST, 0, 60, 30);
   assert.ok(falling.y >= -1, `${falling.y}`);

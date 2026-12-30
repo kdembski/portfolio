@@ -22,12 +22,12 @@ const PULL = 180;
 const DAMPING = 5;
 
 /** How far the feet trail per unit of the body's speed. */
-const TRAIL = 1 / 80;
+const TRAIL = 1 / 60;
 
 /** Pointer moves come in uneven steps; their speed is evened out over about this time. */
 const SMOOTHING_MS = 50;
 
-const X_RANGE = { min: -3, max: 3 };
+const X_RANGE = { min: -4, max: 4 };
 /** Shorter legs than this would come off the body when they swing sideways. */
 const Y_RANGE = { min: -1, max: 2 };
 
