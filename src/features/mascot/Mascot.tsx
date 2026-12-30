@@ -83,16 +83,16 @@ export default function Mascot() {
   return (
     // -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
     // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge.
-    <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+508px,100%-64px)] z-50 size-15">
+    <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute bottom-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
+        className={`pointer-events-auto absolute bottom-0 -left-6.75 h-20.25 w-10.5 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
         style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
       >
         {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-        <svg aria-hidden width={252} height={72} viewBox="0 0 84 24" style={{ translate: `${(sign?.column ?? 0) * -12 * SPRITE_PX}px` }}>
+        <svg aria-hidden width={294} height={81} viewBox="0 0 98 27" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
           <use href={`${signSprite.src}#sign`} />
         </svg>
       </button>
@@ -121,7 +121,7 @@ export default function Mascot() {
         </svg>
         {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button. */}
         <div
-          className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3 cursor-grab touch-none select-none active:cursor-grabbing"
+          className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3.75 cursor-grab touch-none select-none active:cursor-grabbing"
           onPointerDown={press}
           onPointerMove={pull}
           onLostPointerCapture={letGo}
