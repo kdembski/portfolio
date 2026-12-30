@@ -58,8 +58,8 @@
   --muted-foreground: var(--color-text-600);
   --accent: var(--color-surface-100);
   --accent-foreground: var(--color-text-900);
-  --primary: var(--color-primary-500);
-  --primary-foreground: var(--color-text-900);
+  --primary: var(--color-primary-700);
+  --primary-foreground: var(--color-surface-0);
   --border: var(--color-surface-200);
   --border-strong: var(--color-surface-300);
 }
@@ -98,6 +98,8 @@
   --muted-foreground: var(--color-text-300);
   --accent: var(--color-surface-800);
   --accent-foreground: var(--color-text-50);
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-text-900);
   --border: var(--color-surface-700);
   --border-strong: var(--color-surface-600);
   color-scheme: dark;
