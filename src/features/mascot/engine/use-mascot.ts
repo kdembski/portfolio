@@ -8,7 +8,7 @@ import {
   initialState,
 } from "@/features/mascot/engine/machine";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
-import type { View } from "@/features/mascot/engine/types";
+import type { Bounds, Point, View } from "@/features/mascot/engine/types";
 
 const SIGN_SCROLL_PX = 300;
 
@@ -23,8 +23,15 @@ function subscribeToScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-/** Connects the engine to the page: scroll and timers. */
-export function useMascot(): { view: View } {
+interface Mascot {
+  view: View;
+  grab: (pointer: Point) => void;
+  move: (pointer: Point, bounds: Bounds) => void;
+  release: () => void;
+}
+
+/** Connects the engine to the page: scroll, timers and the pointer. */
+export function useMascot(): Mascot {
   const [state, dispatch] = useReducer(reduce, initialState);
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
   const signDelay = getSignDelay(state);
@@ -66,5 +73,10 @@ export function useMascot(): { view: View } {
     return () => clearTimeout(timer);
   }, [free]);
 
-  return { view: getView(state) };
+  return {
+    view: getView(state),
+    grab: (pointer) => dispatch({ type: "grab", pointer }),
+    move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
+    release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),
+  };
 }

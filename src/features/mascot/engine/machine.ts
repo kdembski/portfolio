@@ -1,4 +1,5 @@
-import type { Behavior, BodyFrame, View } from "@/features/mascot/engine/types";
+import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
+import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 const PHASES = ["enter", "loop", "exit"] as const;
@@ -22,6 +23,10 @@ export interface MascotState {
   pending: Behavior | null;
   /** Time of the last pick of each routine, by name. */
   lastRunAt: Record<string, number>;
+  offset: Point;
+  /** What to add to the pointer to get the offset while the mascot is held. */
+  grip: Point;
+  releasedFrom: Point;
 }
 
 export type Action =
@@ -30,7 +35,12 @@ export type Action =
   | { type: "bodyTick" }
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
-  | { type: "idle"; now: number; random: number };
+  | { type: "idle"; now: number; random: number }
+  | { type: "grab"; pointer: Point }
+  | { type: "move"; pointer: Point; bounds: Bounds }
+  | { type: "release"; reducedMotion: boolean };
+
+const HOME: Point = { x: 0, y: 0 };
 
 export const initialState: MascotState = {
   scrolled: false,
@@ -39,6 +49,9 @@ export const initialState: MascotState = {
   active: null,
   pending: null,
   lastRunAt: {},
+  offset: HOME,
+  grip: HOME,
+  releasedFrom: HOME,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -69,6 +82,7 @@ export function getView(state: MascotState): View {
 
   return {
     pose: state.active ? getBodyFrame(state.active).pose : pose,
+    offset: state.offset,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
   };
@@ -126,13 +140,27 @@ function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | n
   return phase === "exit" ? null : enterPhase(behavior, phase === "enter" ? "loop" : "exit");
 }
 
+function isHeld({ active }: MascotState) {
+  return active?.behavior.until === "release" && active.phase !== "exit";
+}
+
+/** Moves the mascot to where the active behavior's frame wants it on the way home. */
+function travel(state: MascotState): MascotState {
+  const homeward = state.active && getBodyFrame(state.active).homeward;
+
+  return typeof homeward === "number" ? { ...state, offset: getPointHomeward(state.releasedFrom, homeward) } : state;
+}
+
 export function createReducer(behaviors: Behavior[]) {
   function handleEvent(state: MascotState, name: string): MascotState {
     if (state.active?.behavior.until === name) return cut(state);
 
     const behavior = behaviors.find(({ trigger }) => trigger.type === "event" && trigger.name === name);
     const current = state.pending ?? state.active?.behavior;
-    if (!behavior || (current && behavior.priority <= current.priority)) return state;
+    const again = behavior?.immediate && state.active?.behavior === behavior && state.active.phase === "exit";
+    if (!behavior || (current && behavior.priority <= current.priority && !again)) return state;
+
+    if (behavior.immediate) return start(state, behavior);
 
     return startPending(cut({ ...state, pending: behavior }));
   }
@@ -153,7 +181,7 @@ export function createReducer(behaviors: Behavior[]) {
         return startPending({ ...state, signStep });
       }
       case "bodyTick":
-        return state.active ? startPending({ ...state, active: advance(state.active) }) : state;
+        return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
       case "event":
         return handleEvent(state, action.name);
       case "idle": {
@@ -163,6 +191,27 @@ export function createReducer(behaviors: Behavior[]) {
         if (!pending) return state;
 
         return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: action.now } });
+      }
+      case "grab": {
+        const next = handleEvent(state, "grab");
+        if (next === state) return state;
+
+        const { offset } = state;
+
+        return { ...next, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
+      }
+      case "move": {
+        if (!isHeld(state)) return state;
+
+        const { pointer, bounds } = action;
+
+        return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, bounds) };
+      }
+      case "release": {
+        if (!isHeld(state)) return state;
+        if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
+
+        return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
       }
     }
   };

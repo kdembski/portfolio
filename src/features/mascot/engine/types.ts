@@ -1,3 +1,17 @@
+/** In screen pixels; an offset is measured from the mascot's corner. */
+export interface Point {
+  x: number;
+  y: number;
+}
+
+/** Offsets that keep the mascot inside the window. */
+export interface Bounds {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
 export interface Pose {
   /** Column of mascot.svg. */
   column: number;
@@ -21,6 +35,8 @@ export interface SignFrame {
 
 export interface BodyFrame {
   pose: Pose;
+  /** How far along the way back to the corner the mascot is, from 0 to 1. */
+  homeward?: number;
   ms: number;
 }
 
@@ -34,6 +50,8 @@ export interface Behavior {
   /** The higher one wins; an equal one does not interrupt. */
   priority: number;
   trigger: Trigger;
+  /** Starts at once, without waiting for the sign or for another behavior's exit. */
+  immediate?: true;
   enter: BodyFrame[];
   loop: BodyFrame[];
   exit: BodyFrame[];
@@ -44,6 +62,7 @@ export interface Behavior {
 /** What to draw right now. */
 export interface View {
   pose: Pose;
+  offset: Point;
   arm: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;

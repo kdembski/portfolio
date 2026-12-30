@@ -1,0 +1,139 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { drag } from "@/features/mascot/behaviors/drag";
+import { lookAround } from "@/features/mascot/behaviors/look-around";
+import {
+  createReducer,
+  getBodyDelay,
+  getSignDelay,
+  getView,
+  initialState,
+  type Action,
+  type MascotState,
+} from "@/features/mascot/engine/machine";
+import { AWAY, HELD, PLANTED } from "@/features/mascot/sign/frames";
+
+const reduce = createReducer([drag, lookAround]);
+
+const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
+const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
+const BODY_TICK: Action = { type: "bodyTick" };
+const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 } };
+const RELEASE: Action = { type: "release", reducedMotion: false };
+const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
+const TO_TOP: Action = { type: "scroll", scrolled: false };
+
+function moveTo(x: number, y: number): Action {
+  return { type: "move", pointer: { x, y }, bounds: BOUNDS };
+}
+
+function run(state: MascotState, ...actions: Action[]) {
+  return actions.reduce((current, action) => reduce(current, action), state);
+}
+
+function settleSign(start: MascotState) {
+  let state = start;
+  while (getSignDelay(state) !== null) state = reduce(state, SIGN_TICK);
+
+  return state;
+}
+
+function settleBody(start: MascotState) {
+  let state = start;
+  while (getBodyDelay(state) !== null) state = reduce(state, BODY_TICK);
+
+  return state;
+}
+
+const held = settleSign(reduce(initialState, SCROLL_DOWN));
+const dragged = run(initialState, GRAB, moveTo(700, 400));
+
+test("a grab starts at once and plants a held sign", () => {
+  const state = reduce(held, GRAB);
+
+  assert.equal(state.active?.behavior, drag);
+  assert.equal(settleSign(state).signStep, PLANTED);
+});
+
+test("a grab interrupts a routine without its exit", () => {
+  const state = run(initialState, { type: "idle", now: 0, random: 0 }, GRAB);
+
+  assert.equal(state.active?.behavior, drag);
+  assert.equal(state.pending, null);
+});
+
+test("a grab replaces a routine that waits for the sign", () => {
+  const state = run(held, { type: "idle", now: 0, random: 0 }, GRAB);
+
+  assert.equal(state.active?.behavior, drag);
+  assert.equal(state.pending, null);
+});
+
+test("a half open sign finishes in place", () => {
+  const opening = run(initialState, SCROLL_DOWN, SIGN_TICK, SIGN_TICK, SIGN_TICK);
+
+  assert.equal(settleSign(run(opening, GRAB)).signStep, PLANTED);
+  assert.equal(settleSign(run(opening, TO_TOP, GRAB)).signStep, AWAY);
+});
+
+test("scrolling does not end a drag or bring out a sign", () => {
+  const state = settleSign(reduce(dragged, SCROLL_DOWN));
+  assert.equal(state.active?.behavior, drag);
+  assert.equal(state.signStep, AWAY);
+
+  assert.equal(settleSign(settleBody(reduce(state, RELEASE))).signStep, HELD);
+});
+
+test("a planted sign folds only after the mascot is home", () => {
+  const flying = settleSign(run(held, GRAB, TO_TOP, RELEASE));
+  assert.equal(flying.signStep, PLANTED);
+
+  assert.equal(settleSign(settleBody(flying)).signStep, AWAY);
+});
+
+test("the mascot follows the pointer from where it was grabbed", () => {
+  assert.deepEqual(getView(dragged).offset, { x: -300, y: -300 });
+  assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -900, y: -300 });
+});
+
+test("a grab in flight continues from the current offset", () => {
+  const flying = run(dragged, RELEASE, ...Array(6).fill(BODY_TICK));
+  const { x, y } = flying.offset;
+  assert.ok(x > -300 && x < 0);
+
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 } });
+  assert.equal(caught.active?.phase, "enter");
+  assert.deepEqual(caught.offset, { x, y });
+  assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
+});
+
+test("release goes home, lands squashed and ends idle", () => {
+  let state = reduce(dragged, RELEASE);
+  let last = getView(state);
+
+  while (state.active) {
+    last = getView(state);
+    state = reduce(state, BODY_TICK);
+  }
+
+  assert.equal(last.pose.column, 1);
+  assert.deepEqual(last.offset, { x: 0, y: 0 });
+  assert.deepEqual(state.offset, { x: 0, y: 0 });
+});
+
+test("reduced motion release is home immediately", () => {
+  const state = reduce(dragged, { type: "release", reducedMotion: true });
+
+  assert.equal(state.active, null);
+  assert.deepEqual(state.offset, { x: 0, y: 0 });
+});
+
+test("a second grab while held and a release or move with nothing held change nothing", () => {
+  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 } }), dragged);
+  assert.equal(reduce(initialState, RELEASE), initialState);
+  assert.equal(reduce(initialState, moveTo(0, 0)), initialState);
+
+  const flying = reduce(dragged, RELEASE);
+  assert.equal(reduce(flying, RELEASE), flying);
+  assert.equal(reduce(flying, moveTo(0, 0)), flying);
+});
