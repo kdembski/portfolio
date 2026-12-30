@@ -8,6 +8,7 @@ import ProjectCard from "@/features/projects/ProjectCard";
 import { recommendations } from "@/features/recommendations/data";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
 import RecommendationCard from "@/features/recommendations/RecommendationCard";
+import RecommendationHighlight from "@/features/recommendations/RecommendationHighlight";
 import Timeline from "@/features/about/Timeline";
 import { experience, primarySkills } from "@/features/about/data";
 
@@ -67,6 +68,9 @@ export default function Home() {
           <Link href="/about" className="border border-border-strong px-4 py-2 hover:bg-accent hover:text-accent-foreground">
             About me
           </Link>
+        </div>
+        <div className="pt-4">
+          <RecommendationHighlight />
         </div>
       </section>
       <HomeSection title="Things I've built" href="/projects" linkLabel="All projects">

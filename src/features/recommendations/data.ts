@@ -1,5 +1,6 @@
 // From LinkedIn, quoted in the original Polish. Line breaks are kept (whitespace-pre-line).
 // `quotes`: short English translations shown on the home page; passages that are apart in the original are separate quotes.
+// `highlight`: a translated quote shown in the home page header instead of in `quotes`.
 export const recommendations = [
   {
     name: "Yevhen Shershen",
@@ -16,12 +17,10 @@ To osoba, która łączy solidne kompetencje techniczne z odpowiedzialnością, 
   },
   {
     name: "Michał Sipiński",
-    headline: "Front-end Developer",
+    headline: "Frontend Developer",
     context: "Currenda, different team",
-    quotes: [
-      "Karol came to Currenda and built a modern component library the way it should be done…",
-      "The time from a request to delivery is usually shorter than the meetings with the business about naming the services.",
-    ],
+    quotes: ["Karol came to Currenda and built a modern component library the way it should be done…"],
+    highlight: "The time from a request to delivery is usually shorter than the meetings with the business about naming the services.",
     text: `Karol przyszedł do Currendy i stworzył nowoczesną bibliotekę komponentów tak jak to powinno się robić - zintegrowaną z Design System firmy, przyjemną w używaniu, rozszerzalną o niekiedy zbyt oryginalne pomysły projektantów i świetnie udokumentowaną.
 
 Technicznie to magik w Typescript i Vue, a do tego mocno skupiony na tym, żeby interfejs był przyjazny użytkownikowi w praktyce, a nie tylko ładnie wyglądał na makiecie.
