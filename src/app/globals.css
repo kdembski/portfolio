@@ -5,6 +5,7 @@
 
 @theme {
   --color-primary-500: oklch(75.5% 0.1 166);
+  --color-primary-600: oklch(65% 0.115 163);
   --color-primary-700: oklch(54% 0.12 160);
 
   --color-text-50: oklch(92.5% 0 0);
@@ -58,8 +59,9 @@
   --muted-foreground: var(--color-text-600);
   --accent: var(--color-surface-100);
   --accent-foreground: var(--color-text-900);
-  --primary: var(--color-primary-700);
-  --primary-foreground: var(--color-surface-0);
+  --primary: var(--color-primary-600);
+  --primary-foreground: var(--color-text-900);
+  --primary-text: var(--color-primary-700);
   --border: var(--color-surface-200);
   --border-strong: var(--color-surface-300);
 }
@@ -73,6 +75,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --font-sans: var(--font-geist-sans);
@@ -99,7 +102,7 @@
   --accent: var(--color-surface-800);
   --accent-foreground: var(--color-text-50);
   --primary: var(--color-primary-500);
-  --primary-foreground: var(--color-text-900);
+  --primary-text: var(--color-primary-500);
   --border: var(--color-surface-700);
   --border-strong: var(--color-surface-600);
   color-scheme: dark;
