@@ -13,9 +13,9 @@ import type { Bounds, Point, View } from "@/features/mascot/engine/types";
 
 const SIGN_SCROLL_PX = 300;
 
-/** Quiet time before a routine, picked at random between the two. */
-const ROUTINE_MIN_MS = 8_000;
-const ROUTINE_MAX_MS = 20_000;
+/** Quiet time before a routine, picked at random between the two; shorter on a page with a routine of its own. */
+const QUIET_MS = { min: 8_000, max: 20_000 };
+const PAGE_QUIET_MS = { min: 3_000, max: 7_000 };
 
 const reduce = createReducer(behaviors);
 
@@ -65,19 +65,21 @@ export function useMascot(): Mascot {
   useEffect(() => {
     if (!free) return;
 
+    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
+    const { min, max } = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
     let timer: ReturnType<typeof setTimeout>;
 
     function schedule() {
       timer = setTimeout(() => {
         if (!prefersReducedMotion()) dispatch({ type: "idle", now: Date.now(), random: Math.random() });
         schedule();
-      }, ROUTINE_MIN_MS + Math.random() * (ROUTINE_MAX_MS - ROUTINE_MIN_MS));
+      }, min + Math.random() * (max - min));
     }
 
     schedule();
 
     return () => clearTimeout(timer);
-  }, [free]);
+  }, [free, path]);
 
   return {
     view: getView(state),

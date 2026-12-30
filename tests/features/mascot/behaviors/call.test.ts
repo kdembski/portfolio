@@ -84,3 +84,11 @@ function settleBodyUntilCall(start: MascotState) {
 
   return state.active?.behavior === call;
 }
+
+test("a call lasts 10 to 14 seconds and may repeat soon after it ends", () => {
+  const length = [...call.enter, ...call.loop, ...call.exit].reduce((sum, { ms }) => sum + ms, 0);
+  assert.ok(length >= 10_000 && length <= 14_000, `${length}ms`);
+
+  const over = settleBody(calling);
+  assert.equal(pickRoutine([call], "/contact", over.lastRunAt, 1000 + length, 0), call);
+});
