@@ -227,25 +227,21 @@ test("a waiting routine starts when scrolling back leaves the sign at rest", () 
   assert.equal(run(scrolled, PICK_ROUTINE, TO_TOP).active?.behavior, routine);
 });
 
-test("the hand is raised while holding the sign and goes down with it before the arm hides", () => {
-  let state = play(scrolled).state;
-  assert.equal(getView(state).lift, 3);
-  assert.equal(getView(state).sign?.drop, 0);
-
-  state = reduce(state, PICK_ROUTINE);
+test("the sign goes all the way down before the hand lets go", () => {
+  let state = reduce(play(scrolled).state, PICK_ROUTINE);
   const places = [];
 
   while (state.signStep < PLANTED) {
-    const { arm, lift, sign } = getView(state);
-    places.push([arm, lift, sign?.drop]);
+    const { arm, sign } = getView(state);
+    places.push([arm, sign?.drop]);
     state = reduce(state, TICK);
   }
 
   assert.deepEqual(places, [
-    [14, 3, 0],
-    [14, 2, 1],
-    [14, 1, 2],
-    [14, 0, 3],
-    [11, 0, 3],
+    [14, 0],
+    [14, 1],
+    [14, 2],
+    [14, 3],
+    [11, 3],
   ]);
 });

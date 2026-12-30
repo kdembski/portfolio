@@ -16,12 +16,12 @@ const HIDDEN_ARM = 9;
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
-/** Sprite pixels of the arm: level behind the body, then a step up per pixel until the hand's height. */
-function getArmPath(arm: number, lift: number) {
+/** Sprite pixels of the arm: level behind the body, then a step down per pixel until the hand's depth. */
+function getArmPath(arm: number, drop: number) {
   return Array.from({ length: arm }, (_, index) => {
-    const rise = Math.min(lift, Math.max(0, index - HIDDEN_ARM));
+    const fall = Math.min(drop, Math.max(0, index - HIDDEN_ARM));
 
-    return `M${10 - index} ${13 - rise}h1v2h-1z`;
+    return `M${10 - index} ${13 + fall}h1v2h-1z`;
   }).join("");
 }
 
@@ -38,7 +38,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
-  const { pose, offset, arm, lift, sign } = view;
+  const { pose, offset, arm, sign } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean } | null>(null);
@@ -98,7 +98,7 @@ export default function Mascot() {
       <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
         {/* Arm: over the post, behind the body. */}
         <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-          <path className="fill-(--mascot-body)" d={getArmPath(arm, lift)} />
+          <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
         </svg>
         <div className="relative size-15 overflow-hidden">
           <svg aria-hidden width={420} height={60} viewBox="0 0 140 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>

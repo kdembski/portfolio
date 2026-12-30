@@ -78,13 +78,12 @@ export function getBodyDelay(state: MascotState): number | null {
 }
 
 export function getView(state: MascotState): View {
-  const { pose, arm, lift = 0, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
+  const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
 
   return {
     pose: state.active ? getBodyFrame(state.active).pose : pose,
     offset: state.offset,
     arm: state.active ? 0 : arm,
-    lift,
     sign: sign === undefined ? null : { column: sign, at, drop },
   };
 }
