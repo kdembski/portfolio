@@ -37,7 +37,7 @@ function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: stri
 // Token path shown as inline code.
 function Token({ children }: { children: string }) {
   return (
-    <code className="rounded-md bg-muted box-decoration-clone px-1 py-0.5 font-mono text-sm wrap-anywhere text-primary-700 dark:text-primary">
+    <code className="rounded-md bg-muted box-decoration-clone px-1 py-0.5 font-mono text-sm wrap-anywhere">
       {children}
     </code>
   );
