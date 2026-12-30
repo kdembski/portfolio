@@ -211,11 +211,11 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-lg ${surface}`} />}
         {current && items.length > 1 && (
           <>
-            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-3`}>
-              <LuChevronLeft size={32} aria-hidden />
+            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-2 sm:p-3`}>
+              <LuChevronLeft className="size-5 sm:size-8" aria-hidden />
             </button>
-            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4 p-3`}>
-              <LuChevronRight size={32} aria-hidden />
+            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4 p-2 sm:p-3`}>
+              <LuChevronRight className="size-5 sm:size-8" aria-hidden />
             </button>
           </>
         )}
