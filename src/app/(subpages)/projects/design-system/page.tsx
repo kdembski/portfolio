@@ -34,6 +34,15 @@ function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: stri
   );
 }
 
+// Token path shown as inline code.
+function Token({ children }: { children: string }) {
+  return (
+    <code className="rounded-md bg-muted box-decoration-clone px-1 py-0.5 font-mono text-sm wrap-anywhere text-primary-700 dark:text-primary">
+      {children}
+    </code>
+  );
+}
+
 export default function DesignSystem() {
   return (
     <>
@@ -65,10 +74,10 @@ export default function DesignSystem() {
         <p>
           Every visual decision lives in a design token, organized in three layers. The two global layers are
           the brand layer, with raw values such as the palette, spacing and typography (
-          <code className="font-mono text-sm">global/color/primary/primary70</code>), and the semantic layer,
-          which names their purpose (<code className="font-mono text-sm wrap-anywhere">global/color/onSurface/primaryOnSurface</code>).
+          <Token>global/color/primary/primary70</Token>), and the semantic layer,
+          which names their purpose (<Token>global/color/onSurface/primaryOnSurface</Token>).
           The component layer references semantic tokens per variant, type, size and state, for example{" "}
-          <code className="font-mono text-sm">button / color / solid / primary / enabled / bgColor</code>. Tokens are
+          <Token>button/color/solid/primary/enabled/bgColor</Token>. Tokens are
           versioned independently of the component library, so styles and component logic can change separately.
         </p>
         <Shots
