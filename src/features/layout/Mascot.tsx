@@ -95,7 +95,7 @@ export default function Mascot() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden hover:brightness-110 ${signColumn === undefined ? "invisible" : ""}`}
+        className={`pointer-events-auto absolute top-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${signColumn === undefined ? "invisible" : ""}`}
         style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px` }}
       >
         <Image
