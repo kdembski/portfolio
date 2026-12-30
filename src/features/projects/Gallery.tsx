@@ -17,9 +17,9 @@ const GLIDE_DECAY = 200;
 const GLIDE_MIN_SPEED = 0.03;
 const GLIDE_MAX_REST = 50;
 
-// Round, vertically centered button; the horizontal position is set where it is used.
+// Round, vertically centered button; the position on the x axis and the padding are set where it is used.
 const arrowClass =
-  "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background p-2 shadow-lg hover:bg-accent";
+  "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background shadow-lg hover:bg-accent";
 
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
@@ -189,12 +189,12 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           ))}
         </div>
         {hasPrevious && (
-          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 -translate-x-1/2`}>
+          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 p-2 -translate-x-1/2`}>
             <LuChevronLeft size={20} aria-hidden />
           </button>
         )}
         {hasNext && (
-          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 translate-x-1/2`}>
+          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 p-2 translate-x-1/2`}>
             <LuChevronRight size={20} aria-hidden />
           </button>
         )}
@@ -211,11 +211,11 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-lg ${surface}`} />}
         {current && items.length > 1 && (
           <>
-            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4`}>
-              <LuChevronLeft size={20} aria-hidden />
+            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-3`}>
+              <LuChevronLeft size={32} aria-hidden />
             </button>
-            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4`}>
-              <LuChevronRight size={20} aria-hidden />
+            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4 p-3`}>
+              <LuChevronRight size={32} aria-hidden />
             </button>
           </>
         )}
