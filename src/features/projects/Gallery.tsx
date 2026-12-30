@@ -9,6 +9,9 @@ import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 export type GalleryItem = { src: StaticImageData; alt: string };
 
 const TILE_HEIGHT = 192;
+// How far the tiles may shrink to avoid a short last step of the slider.
+const MIN_TILE_HEIGHT = TILE_HEIGHT * 0.9;
+const TILE_GAP = 12;
 // Mouse movement in px that turns a click into a drag.
 const DRAG_THRESHOLD = 5;
 // Glide after a drag: how fast it slows down (ms), the speed at which it stops (px/ms),
@@ -16,6 +19,18 @@ const DRAG_THRESHOLD = 5;
 const GLIDE_DECAY = 200;
 const GLIDE_MIN_SPEED = 0.03;
 const GLIDE_MAX_REST = 50;
+
+// The largest height at which the last tiles fill the row exactly, so the slider ends at the start of a tile;
+// the full height when that would shrink the tiles too much.
+function getTileHeight(items: GalleryItem[], rowWidth: number) {
+  const heights = items.map((_, i) => {
+    const lastTiles = items.slice(i);
+    const widthPerHeight = lastTiles.reduce((sum, { src }) => sum + src.width / src.height, 0);
+    return (rowWidth - TILE_GAP * (lastTiles.length - 1)) / widthPerHeight;
+  });
+  const height = Math.max(...heights.filter((height) => height <= TILE_HEIGHT));
+  return height >= MIN_TILE_HEIGHT ? height : TILE_HEIGHT;
+}
 
 // Round, vertically centered button; the position on the x axis and the padding are set where it is used.
 const arrowClass =
@@ -30,6 +45,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   const drag = useRef({ startX: 0, startLeft: 0, moved: false, lastX: 0, lastTime: 0, velocity: 0 });
   // Animation frame of the running glide, 0 when there is none.
   const glideFrame = useRef(0);
+  const [tileHeight, setTileHeight] = useState(TILE_HEIGHT);
   const [hasPrevious, setHasPrevious] = useState(false);
   const [hasNext, setHasNext] = useState(false);
   const current = open === null ? null : items[open];
@@ -43,12 +59,15 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
     setHasNext(scrollLeft + clientWidth < scrollWidth - 1);
   }
 
-  // The observer also reports the initial size, so this sets the arrows on mount too.
+  // The observer also reports the initial size, so this sets the tile height and the arrows on mount too.
   useEffect(() => {
-    const observer = new ResizeObserver(updateArrows);
+    const observer = new ResizeObserver(() => {
+      if (row.current) setTileHeight(getTileHeight(items, row.current.clientWidth));
+      updateArrows();
+    });
     observer.observe(row.current!);
     return () => observer.disconnect();
-  }, []);
+  }, [items]);
 
   // Scrolls to the nearest tile that starts before or after the current position; past the last start, to the end.
   function slide(direction: -1 | 1) {
@@ -168,7 +187,8 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           onPointerUp={onPointerUp}
           onWheel={stopGlide}
           onClickCapture={onClickCapture}
-          className="flex active:cursor-grabbing gap-3 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
+          style={{ gap: TILE_GAP }}
+          className="flex active:cursor-grabbing overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
         >
           {items.map((item, i) => (
             <button
@@ -182,7 +202,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
                 alt={item.alt}
                 draggable={false}
                 sizes={`${Math.round((TILE_HEIGHT * item.src.width) / item.src.height)}px`}
-                style={{ height: TILE_HEIGHT }}
+                style={{ height: tileHeight }}
                 className={`w-auto max-w-none select-none rounded-lg ${surface} outline -outline-offset-1 outline-black/10 dark:outline-white/10`}
               />
             </button>
