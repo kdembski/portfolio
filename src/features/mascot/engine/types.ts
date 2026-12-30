@@ -12,13 +12,39 @@ export interface SignFrame {
   arm: number;
   /** Column of sign.svg. No sign: the hand is empty. */
   sign?: number;
+  /** Distance of the sign from the body when the hand does not hold it, in sprite pixels. */
+  at?: number;
+  /** How deep the sign sits below its held place, in sprite pixels. */
+  drop?: number;
   ms: number;
+}
+
+export interface BodyFrame {
+  pose: Pose;
+  ms: number;
+}
+
+export type Trigger =
+  /** A routine, picked at random when nothing else runs. */
+  | { type: "idle"; weight: number; cooldownMs: number }
+  | { type: "event"; name: string };
+
+export interface Behavior {
+  name: string;
+  /** The higher one wins; an equal one does not interrupt. */
+  priority: number;
+  trigger: Trigger;
+  enter: BodyFrame[];
+  loop: BodyFrame[];
+  exit: BodyFrame[];
+  /** Event that ends the loop. Without it the loop plays once. */
+  until?: string;
 }
 
 /** What to draw right now. */
 export interface View {
   pose: Pose;
   arm: number;
-  /** `at` is the distance from the body, in sprite pixels like the arm. */
-  sign: { column: number; at: number } | null;
+  /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
+  sign: { column: number; at: number; drop: number } | null;
 }

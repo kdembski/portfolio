@@ -1,0 +1,4 @@
+import type { Behavior } from "@/features/mascot/engine/types";
+
+/** Everything the mascot can do; a new behavior only needs its own file and a place here. */
+export const behaviors: Behavior[] = [];
