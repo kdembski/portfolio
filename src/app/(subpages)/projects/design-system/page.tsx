@@ -86,7 +86,7 @@ export default function DesignSystem() {
         </p>
         <Shots
           items={[
-            { src: tokensPalette, alt: "Brand layer: primary color palette with a different value in each mode" },
+            { src: tokensPalette, alt: "Brand layer: primary, secondary and surface color palettes with different values in each mode" },
             { src: tokensButton, alt: "Component layer: Button color tokens referencing semantic tokens in each mode" },
             { src: tokensInput, alt: "Component layer: Text Field color tokens referencing semantic tokens in each mode" },
           ]}
