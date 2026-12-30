@@ -91,7 +91,7 @@ Details:
 - Drag takes the body at once. A held sign is planted at the same moment and stays in the corner while the mascot is away. A sign caught half open or half folded finishes in place: planted if the page is scrolled, away if not.
 - Position is an offset from the corner. The corner itself stays in CSS, so resizing the window keeps working.
 - Only the body can be dragged. The sign stays the "Back to top" button.
-- `touch-action: none` applies to the 60x60px body only, so a finger there does not scroll the page.
+- `touch-action: none` applies to the body only, so a finger there does not scroll the page. Its left 12px stay with the sign's button, which overlaps them.
 
 ## Reduced motion
 
