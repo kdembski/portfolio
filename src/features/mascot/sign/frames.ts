@@ -7,6 +7,9 @@ const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFo
 /** Arm length with the hand fully out, in sprite pixels. */
 export const ARM_LENGTH = 14;
 
+/** Where the sign stands in the ground: a bit further than the hand holds it. */
+const PLANT_DISTANCE = 17;
+
 /** Steps where the sign can rest; the ones between are played on the way. */
 export const AWAY = 0;
 export const HELD = 6;
@@ -37,19 +40,19 @@ const CLOSING_FRAMES: SignFrame[] = [
 /** Steps after HELD: a wind-up, a fast slam into the ground, a rest on the impact, then the arm pulls back. */
 const PLANTING_FRAMES: SignFrame[] = [
   { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: -1, ms: 90 },
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, drop: 1, ms: 20 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 3, ms: 110 },
-  { pose: IDLE, arm: 11, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 35 },
-  { pose: IDLE, arm: 0, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 20 },
+  { pose: IDLE, arm: PLANT_DISTANCE - 1, sign: SIGN.open, drop: 1, ms: 20 },
+  { pose: SQUASH, arm: PLANT_DISTANCE, sign: SIGN.open, drop: 3, ms: 110 },
+  { pose: IDLE, arm: 11, sign: SIGN.open, at: PLANT_DISTANCE, drop: 3, ms: 35 },
+  { pose: IDLE, arm: 0, sign: SIGN.open, at: PLANT_DISTANCE, drop: 3, ms: 20 },
 ];
 
 /** Played from last to first, one per planting frame: the body crouches and strains, then the sign pops out a bit too high. */
 const TAKING_FRAMES: SignFrame[] = [
   { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: -1, ms: 75 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.open, drop: 1, ms: 20 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.open, drop: 3, ms: 100 },
-  { pose: SQUASH, arm: 11, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 30 },
-  { pose: IDLE, arm: 0, sign: SIGN.open, at: ARM_LENGTH, drop: 3, ms: 20 },
+  { pose: STRETCH, arm: PLANT_DISTANCE - 1, sign: SIGN.open, drop: 1, ms: 20 },
+  { pose: SQUASH, arm: PLANT_DISTANCE, sign: SIGN.open, drop: 3, ms: 100 },
+  { pose: SQUASH, arm: 12, sign: SIGN.open, at: PLANT_DISTANCE, drop: 3, ms: 30 },
+  { pose: IDLE, arm: 0, sign: SIGN.open, at: PLANT_DISTANCE, drop: 3, ms: 20 },
 ];
 
 export function getSignFrame(step: number, target: number): SignFrame {

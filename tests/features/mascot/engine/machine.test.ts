@@ -220,21 +220,21 @@ test("the planted sign stays in place with no arm", () => {
   const view = getView(play(reduce(play(scrolled).state, PICK_ROUTINE)).state);
 
   assert.equal(view.arm, 0);
-  assert.deepEqual(view.sign, { column: 4, at: 14, drop: 3 });
+  assert.deepEqual(view.sign, { column: 4, at: 17, drop: 3 });
 });
 
 test("a waiting routine starts when scrolling back leaves the sign at rest", () => {
   assert.equal(run(scrolled, PICK_ROUTINE, TO_TOP).active?.behavior, routine);
 });
 
-/** Like play, but lists [pose column, arm, drop, ms]: how deep the sign sits. */
+/** Like play, but lists [pose column, arm, sign distance, drop, ms]. */
 function playDepth(start: MascotState, end: number) {
   const frames = [];
   let state = start;
 
   while (state.signStep !== end) {
     const { pose, arm, sign } = getView(state);
-    frames.push([pose.column, arm, sign?.drop, getSignDelay(state)]);
+    frames.push([pose.column, arm, sign?.at, sign?.drop, getSignDelay(state)]);
     state = reduce(state, TICK);
   }
 
@@ -243,11 +243,11 @@ function playDepth(start: MascotState, end: number) {
 
 test("planting winds up, slams the sign down and rests on the impact before letting go", () => {
   assert.deepEqual(playDepth(reduce(play(scrolled).state, PICK_ROUTINE), PLANTED), [
-    [0, 14, 0, 35],
-    [2, 14, -1, 90],
-    [0, 14, 1, 20],
-    [1, 14, 3, 110],
-    [0, 11, 3, 35],
+    [0, 14, 14, 0, 35],
+    [2, 14, 14, -1, 90],
+    [0, 16, 16, 1, 20],
+    [1, 17, 17, 3, 110],
+    [0, 11, 17, 3, 35],
   ]);
 });
 
@@ -255,10 +255,10 @@ test("taking the sign strains, then pulls it out with a short overshoot", () => 
   const routineOver = run(reduce(play(scrolled).state, PICK_ROUTINE), ...Array(PLANTED - HELD).fill(TICK), BODY_TICK, BODY_TICK);
 
   assert.deepEqual(playDepth(routineOver, HELD), [
-    [0, 0, 3, 20],
-    [1, 11, 3, 30],
-    [1, 14, 3, 100],
-    [2, 14, 1, 20],
-    [2, 14, -1, 75],
+    [0, 0, 17, 3, 20],
+    [1, 12, 17, 3, 30],
+    [1, 17, 17, 3, 100],
+    [2, 16, 16, 1, 20],
+    [2, 14, 14, -1, 75],
   ]);
 });
