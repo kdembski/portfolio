@@ -7,7 +7,8 @@ The mascot should keep gaining activities, routines and interactions. Today `use
 ## Goals
 
 - A small engine that picks and plays behaviors.
-- The sign moved onto the engine, looking and timed exactly as today.
+- The sign as a state above the behaviors: while it is out, the mascot can plant it in the ground and do other things.
+- Opening and closing the sign look and are timed exactly as today.
 - One interaction: dragging the mascot, which then returns to its corner.
 - One idle routine: looking around.
 
@@ -39,27 +40,44 @@ src/features/mascot/
   Mascot.tsx     draws the current frame, passes pointer events to the engine
   mascot.css
   engine/        picking a behavior, playing its frames
-  behaviors/     sign.ts, drag.ts, look-around.ts, and the list of all of them
+  sign/          the sign's state and frames
+  behaviors/     drag.ts, look-around.ts, and the list of all of them
   sprites/       mascot.svg, sign.svg
 ```
+
+## The sign
+
+The sign is not a behavior. It is a state of its own, running alongside them:
+
+| State | When | Looks like |
+|---|---|---|
+| Away | page scrolled 300px or less | no sign |
+| Held | scrolled further, mascot not busy | hand holds the sign, as today |
+| Planted | scrolled further, mascot busy with a behavior | sign stands in the ground, hands free |
+
+- A behavior starting while the sign is held plants it first: the post goes down into the ground and the arm pulls back. Then the behavior plays.
+- When the behavior ends, the mascot reaches out and holds the sign again.
+- Back near the top while the sign is planted: a routine is cut short through its `exit`, a drag runs until the mascot is home. Then the mascot takes the sign and folds it as today.
+- A behavior asked for while the sign is opening or closing waits for it to finish. Drag does not wait, see below.
+- Opening and closing can turn back midway, as today: their frame lists have matching steps, and reversing continues from the same step.
+- The sign is the "Back to top" button both held and planted, and does not move with the mascot.
+- Blinking alone does not plant the sign.
 
 ## Behaviors
 
 A behavior has:
 
-- `priority`: the highest one that wants to run wins. Drag, then sign, then other interactions, then routines.
+- `priority`: the highest one that wants to run wins. Drag, then other interactions, then routines.
 - `trigger`, one of:
-  - `condition`: runs while true (scrolled past 300px).
   - `event`: starts on a named event (grab).
   - `idle`: a routine, picked at random by `weight` when nothing else runs, with a `cooldownMs`.
-- `enter`, `loop` and `exit` frames. `loop` lasts until the condition ends, the ending event arrives, or, for a routine, it has played once.
+- `enter`, `loop` and `exit` frames. `loop` lasts until the ending event arrives, or, for a routine, it has played once.
 
 Rules:
 
 - An interrupted behavior plays its `exit` before the next one starts. Drag is the exception, see below.
-- The sign can turn back midway, as today: `enter` and `exit` have matching steps, and reversing continues from the same step.
 - Frames are drawn in three layers: body, hand with its prop, eyes. Blinking runs during every behavior.
-- No routines while the sign is out.
+- Routines run with the sign away and with it out; then it is planted.
 - Random picks happen only in the browser after mounting, so the static HTML stays the same.
 
 ## Dragging
@@ -70,7 +88,7 @@ Rules:
 
 Details:
 
-- Drag takes the body at once. If the sign is out, the hand layer folds it at the same time. Once home, the sign opens again if the page is still scrolled.
+- Drag takes the body at once. A held sign is planted at the same moment and stays in the corner while the mascot is away. A sign caught half open or half folded finishes in place: planted if the page is scrolled, away if not.
 - Position is an offset from the corner. The corner itself stays in CSS, so resizing the window keeps working.
 - Only the body can be dragged. The sign stays the "Back to top" button.
 - `touch-action: none` applies to the 60x60px body only, so a finger there does not scroll the page.
@@ -82,15 +100,15 @@ Handled once, in the engine: behaviors jump to their final frame, routines are o
 ## Checking it
 
 - Picking a behavior is a pure function (state and random number in, behavior out) with a unit test for priority, cooldown and weights. The repo has no test runner; use Node's built-in one.
-- By eye, in light and dark mode, on a wide and a narrow screen: sign opening, closing and reversing midway match the current version; drag with mouse and touch; drag with the sign out; reduced motion.
+- By eye, in light and dark mode, on a wide and a narrow screen: sign opening, closing and reversing midway match the current version; planting and taking the sign back; drag with mouse and touch; drag with the sign held, planted and half open; scrolling to the top during a routine and during a drag; reduced motion.
 - Lint and build pass.
 
 ## Order of work
 
-1. Engine, with the sign moved onto it and no visible change.
-2. Dragging.
-3. Looking around.
+1. Engine and the sign's state, with no visible change.
+2. Planting the sign and taking it back, with looking around as the first routine.
+3. Dragging.
 
 ## Left to the builder
 
-Exact type and function names, the length and height of the return arc, the timing and weight of the routine, and the pixels of the new frames.
+Exact type and function names, the length and height of the return arc, the timing and weight of the routine, the frames of planting the sign, and the pixels of the new frames.
