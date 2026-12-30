@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 // One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows and drag.
-// A click opens an item full screen, where the arrow keys move through the gallery's items.
+// A click opens an item full screen, where arrows and the arrow keys move through the gallery's items.
 export type GalleryItem = { src: StaticImageData; alt: string };
 
 const TILE_HEIGHT = 192;
@@ -17,7 +17,7 @@ const GLIDE_DECAY = 200;
 const GLIDE_MIN_SPEED = 0.03;
 const GLIDE_MAX_REST = 50;
 
-// Round button centered on the edge of the row, half outside it.
+// Round, vertically centered button; the horizontal position is set where it is used.
 const arrowClass =
   "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background p-2 shadow-lg hover:bg-accent";
 
@@ -139,12 +139,22 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
     dialog.current?.showModal();
   }
 
+  // Moves the full screen view by the given number of items, wrapping around at the ends.
+  function move(step: number) {
+    setOpen((index) => (index === null ? null : (index + step + items.length) % items.length));
+  }
+
+  // The click must not reach the dialog, which would close it.
+  function onMoveClick(e: React.MouseEvent, step: -1 | 1) {
+    e.stopPropagation();
+    move(step);
+  }
+
   function onKeyDown(e: React.KeyboardEvent) {
-    if (open === null) return;
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!step) return;
     e.preventDefault();
-    setOpen((open + step + items.length) % items.length);
+    move(step);
   }
 
   return (
@@ -190,7 +200,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         )}
       </div>
 
-      {/* Native modal: Esc closes it and focus stays inside; a click anywhere closes it too. */}
+      {/* Native modal: Esc closes it and focus stays inside; a click outside the arrows closes it too. */}
       <dialog
         ref={dialog}
         onClick={() => dialog.current?.close()}
@@ -199,6 +209,16 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/85 sm:p-10"
       >
         {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full rounded-lg ${surface}`} />}
+        {current && items.length > 1 && (
+          <>
+            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4`}>
+              <LuChevronLeft size={20} aria-hidden />
+            </button>
+            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4`}>
+              <LuChevronRight size={20} aria-hidden />
+            </button>
+          </>
+        )}
       </dialog>
     </>
   );
