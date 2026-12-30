@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import mascot from "@/features/layout/mascot.svg";
 import sign from "@/features/layout/sign.svg";
+import "@/features/layout/mascot.css";
 
 const SIGN_SCROLL_PX = 300;
 

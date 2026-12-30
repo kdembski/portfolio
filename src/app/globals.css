@@ -62,16 +62,6 @@
   --primary-foreground: var(--color-surface-0);
   --border: var(--color-surface-200);
   --border-strong: var(--color-surface-300);
-
-  /* Fills of mascot.svg and sign.svg. */
-  --mascot-body: var(--primary);
-  --mascot-eye: oklch(100% 0 0);
-  --mascot-line: oklch(22.2% 0 0);
-  --mascot-blush: oklch(78.2% 0.107 4.1);
-  --sign-outline: oklch(46.6% 0.076 56.4);
-  --sign-board: oklch(68.5% 0.099 65.4);
-  --sign-grain: oklch(60.2% 0.093 63.3);
-  --sign-arrow: oklch(96.8% 0.033 83.7);
 }
 
 @theme inline {
@@ -112,10 +102,6 @@
   --primary-foreground: var(--color-text-900);
   --border: var(--color-surface-700);
   --border-strong: var(--color-surface-600);
-  --sign-outline: oklch(56.8% 0.08 59.2);
-  --sign-board: oklch(77.8% 0.092 68);
-  --sign-grain: oklch(68.2% 0.092 65.7);
-  --sign-arrow: oklch(98.1% 0.02 84.6);
   color-scheme: dark;
 }
 
