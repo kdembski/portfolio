@@ -82,7 +82,7 @@ export default function PriceMonitor() {
 
       <Section title="AI deal check">
         <p>
-          The deal check answers the question a person would ask next: what is this product really worth in Poland?
+          The deal check estimates what a product is really worth in Poland and whether it can be resold at a profit.
           It runs as a pipeline of three Claude models, each chosen for its task:
         </p>
         <ul className="flex list-disc flex-col gap-2 pl-6">
