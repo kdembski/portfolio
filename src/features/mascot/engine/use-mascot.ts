@@ -1,0 +1,105 @@
+import { usePathname } from "next/navigation";
+import { useEffect, useReducer, useSyncExternalStore } from "react";
+import { behaviors } from "@/features/mascot/behaviors/all";
+import {
+  createReducer,
+  getBodyDelay,
+  getSignDelay,
+  getView,
+  initialState,
+} from "@/features/mascot/engine/machine";
+import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import type { Bounds, Point, View } from "@/features/mascot/engine/types";
+
+const SIGN_SCROLL_PX = 300;
+
+/** Quiet time before a routine, picked at random between the two; shorter on a page with a routine of its own. */
+const QUIET_MS = { min: 8_000, max: 20_000 };
+const PAGE_QUIET_MS = { min: 3_000, max: 7_000 };
+
+const reduce = createReducer(behaviors);
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+
+interface Mascot {
+  view: View;
+  grab: (pointer: Point) => void;
+  move: (pointer: Point, bounds: Bounds) => void;
+  release: () => void;
+}
+
+/** Connects the engine to the page: route, scroll, timers and the pointer. */
+export function useMascot(): Mascot {
+  const [state, dispatch] = useReducer(reduce, initialState);
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
+  const path = usePathname();
+  const signDelay = getSignDelay(state);
+  const bodyDelay = getBodyDelay(state);
+  const view = getView(state);
+  const looseLegs = view.legs !== null;
+  const free = !state.active && !state.pending;
+
+  useEffect(() => {
+    dispatch({ type: "page", path, now: Date.now(), reducedMotion: prefersReducedMotion() });
+  }, [path]);
+
+  useEffect(() => dispatch({ type: "scroll", scrolled }), [scrolled]);
+
+  useEffect(() => {
+    if (signDelay === null) return;
+
+    const timer = setTimeout(() => dispatch({ type: "signTick", reducedMotion: prefersReducedMotion() }), signDelay);
+
+    return () => clearTimeout(timer);
+  }, [state.signStep, signDelay]);
+
+  useEffect(() => {
+    if (bodyDelay === null) return;
+
+    const timer = setTimeout(() => dispatch({ type: "bodyTick", reducedMotion: prefersReducedMotion() }), bodyDelay);
+
+    return () => clearTimeout(timer);
+  }, [state.active, bodyDelay]);
+
+  useEffect(() => {
+    if (!looseLegs || prefersReducedMotion()) return;
+
+    let last = performance.now();
+    let frame = requestAnimationFrame(function swing(now) {
+      dispatch({ type: "swing", elapsedMs: Math.max(0, now - last) });
+      last = now;
+      frame = requestAnimationFrame(swing);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [looseLegs]);
+
+  useEffect(() => {
+    if (!free) return;
+
+    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
+    const { min, max } = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
+    let timer: ReturnType<typeof setTimeout>;
+
+    function schedule() {
+      timer = setTimeout(() => {
+        if (!prefersReducedMotion()) dispatch({ type: "idle", now: Date.now(), random: Math.random() });
+        schedule();
+      }, min + Math.random() * (max - min));
+    }
+
+    schedule();
+
+    return () => clearTimeout(timer);
+  }, [free, path]);
+
+  return {
+    view,
+    grab: (pointer) => dispatch({ type: "grab", pointer }),
+    move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
+    release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),
+  };
+}

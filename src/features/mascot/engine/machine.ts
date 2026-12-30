@@ -1,0 +1,268 @@
+import { LEGS_AT_REST, swingLegs, type Legs } from "@/features/mascot/engine/legs";
+import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
+import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
+import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
+
+const PHASES = ["enter", "loop", "exit"] as const;
+
+type Phase = (typeof PHASES)[number];
+
+interface ActiveBehavior {
+  behavior: Behavior;
+  phase: Phase;
+  index: number;
+}
+
+export interface MascotState {
+  path: string;
+  scrolled: boolean;
+  /** Place of the sign on the line from AWAY through HELD to PLANTED. */
+  signStep: number;
+  /** Where the sign rests while a behavior is active. */
+  signGoal: number;
+  active: ActiveBehavior | null;
+  /** Waits for the sign or for the active behavior's exit. */
+  pending: Behavior | null;
+  /** Time of the last pick of each routine, by name. */
+  lastRunAt: Record<string, number>;
+  offset: Point;
+  /** What to add to the pointer to get the offset while the mascot is held. */
+  grip: Point;
+  releasedFrom: Point;
+  legs: Legs;
+}
+
+export type Action =
+  | { type: "page"; path: string; now: number; reducedMotion: boolean }
+  | { type: "scroll"; scrolled: boolean }
+  | { type: "signTick"; reducedMotion: boolean }
+  | { type: "bodyTick"; reducedMotion: boolean }
+  | { type: "event"; name: string }
+  /** `random` is in [0, 1). */
+  | { type: "idle"; now: number; random: number }
+  | { type: "grab"; pointer: Point }
+  | { type: "move"; pointer: Point; bounds: Bounds }
+  | { type: "release"; reducedMotion: boolean }
+  | { type: "swing"; elapsedMs: number };
+
+const HOME: Point = { x: 0, y: 0 };
+
+export const initialState: MascotState = {
+  path: "",
+  scrolled: false,
+  signStep: AWAY,
+  signGoal: AWAY,
+  active: null,
+  pending: null,
+  lastRunAt: {},
+  offset: HOME,
+  grip: HOME,
+  releasedFrom: HOME,
+  legs: LEGS_AT_REST,
+};
+
+export function getSignTarget(state: MascotState): number {
+  if (state.active) return state.signGoal;
+  if (!state.scrolled) return AWAY;
+
+  return state.pending ? PLANTED : HELD;
+}
+
+/** How long the sign's current frame lasts; null when the sign rests. */
+export function getSignDelay(state: MascotState): number | null {
+  const target = getSignTarget(state);
+
+  return state.signStep === target ? null : getSignFrame(state.signStep, target).ms;
+}
+
+function getBodyFrame({ behavior, phase, index }: ActiveBehavior): BodyFrame {
+  return behavior[phase][index];
+}
+
+/** How long the active behavior's current frame lasts; null when there is none. */
+export function getBodyDelay(state: MascotState): number | null {
+  return state.active && getBodyFrame(state.active).ms;
+}
+
+function hasLooseLegs({ active }: MascotState) {
+  return active !== null && getBodyFrame(active).pose.looseLegs === true;
+}
+
+export function getView(state: MascotState): View {
+  const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
+
+  return {
+    pose: state.active ? getBodyFrame(state.active).pose : pose,
+    offset: state.offset,
+    legs: hasLooseLegs(state) ? { x: state.legs.x, y: state.legs.y } : null,
+    arm: state.active ? 0 : arm,
+    sign: sign === undefined ? null : { column: sign, at, drop },
+  };
+}
+
+export function pickRoutine(
+  behaviors: Behavior[],
+  path: string,
+  lastRunAt: Record<string, number>,
+  now: number,
+  random: number,
+): Behavior | null {
+  const ready = behaviors.flatMap((behavior) => {
+    const { name, trigger } = behavior;
+    if (trigger.type !== "idle" || belongsElsewhere(behavior, path)) return [];
+    if (now - (lastRunAt[name] ?? -Infinity) < trigger.cooldownMs) return [];
+
+    return [{ behavior, weight: trigger.weight }];
+  });
+
+  let left = random * ready.reduce((sum, { weight }) => sum + weight, 0);
+
+  return ready.find(({ weight }) => (left -= weight) < 0)?.behavior ?? null;
+}
+
+/** The first frame of the given phase, or of the next one that has any. */
+function enterPhase(behavior: Behavior, from: Phase): ActiveBehavior | null {
+  const phase = PHASES.slice(PHASES.indexOf(from)).find((candidate) => behavior[candidate].length > 0);
+
+  return phase ? { behavior, phase, index: 0 } : null;
+}
+
+function start(state: MascotState, behavior: Behavior): MascotState {
+  const staysAway = state.signStep === AWAY || (state.signStep < HELD && !state.scrolled);
+
+  return {
+    ...state,
+    active: enterPhase(behavior, "enter"),
+    pending: null,
+    signGoal: staysAway ? AWAY : PLANTED,
+    legs: hasLooseLegs(state) ? state.legs : LEGS_AT_REST,
+  };
+}
+
+/** Starts the pending behavior once the previous one is over and the sign is out of the hand. */
+function startPending(state: MascotState): MascotState {
+  if (!state.pending || state.active || state.signStep !== getSignTarget(state)) return state;
+
+  return start(state, state.pending);
+}
+
+/** Ends the active behavior through its exit. */
+function cut(state: MascotState): MascotState {
+  if (!state.active || state.active.phase === "exit") return state;
+
+  return startPending({ ...state, active: enterPhase(state.active.behavior, "exit") });
+}
+
+function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | null {
+  if (index + 1 < behavior[phase].length) return { behavior, phase, index: index + 1 };
+  if (phase === "loop" && behavior.until) return { behavior, phase, index: 0 };
+
+  return phase === "exit" ? null : enterPhase(behavior, phase === "enter" ? "loop" : "exit");
+}
+
+function isHeld({ active }: MascotState) {
+  return active?.behavior.until === "release" && active.phase !== "exit";
+}
+
+/** Moves the mascot to where the active behavior's frame wants it on the way home. */
+function travel(state: MascotState): MascotState {
+  const homeward = state.active && getBodyFrame(state.active).homeward;
+
+  return typeof homeward === "number" ? { ...state, offset: getPointHomeward(state.releasedFrom, homeward) } : state;
+}
+
+function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
+  return behavior?.trigger.type === "idle" && (behavior.trigger.path ?? path) !== path;
+}
+
+export function createReducer(behaviors: Behavior[]) {
+  /** Ends what belongs to the previous page, then starts the routine of the new one. */
+  function changePage(state: MascotState, path: string, now: number, reducedMotion: boolean): MascotState {
+    const pending = belongsElsewhere(state.pending, path) ? null : state.pending;
+    const moved = { ...state, path, pending };
+    const next = belongsElsewhere(state.active?.behavior, path) ? cut(moved) : startPending(moved);
+
+    const arrival = behaviors.find(({ trigger }) => trigger.type === "idle" && trigger.path === path);
+    if (!arrival || reducedMotion || (next.pending && next.pending.priority >= arrival.priority)) return next;
+
+    const waiting = { ...next, pending: arrival, lastRunAt: { ...next.lastRunAt, [arrival.name]: now } };
+
+    return startPending(next.active?.behavior.trigger.type === "idle" ? cut(waiting) : waiting);
+  }
+
+  function handleEvent(state: MascotState, name: string): MascotState {
+    if (state.active?.behavior.until === name) return cut(state);
+
+    const behavior = behaviors.find(({ trigger }) => trigger.type === "event" && trigger.name === name);
+    const current = state.pending ?? state.active?.behavior;
+    const again = behavior?.immediate && state.active?.behavior === behavior && state.active.phase === "exit";
+    if (!behavior || (current && behavior.priority <= current.priority && !again)) return state;
+
+    if (behavior.immediate) return start(state, behavior);
+
+    return startPending(cut({ ...state, pending: behavior }));
+  }
+
+  return function reduce(state: MascotState, action: Action): MascotState {
+    switch (action.type) {
+      case "page":
+        return action.path === state.path ? state : changePage(state, action.path, action.now, action.reducedMotion);
+      case "scroll": {
+        if (action.scrolled === state.scrolled) return state;
+
+        const next = { ...state, scrolled: action.scrolled };
+
+        return state.active?.behavior.trigger.type === "idle" ? cut(next) : startPending(next);
+      }
+      case "signTick": {
+        const target = getSignTarget(state);
+        const signStep = action.reducedMotion ? target : state.signStep + Math.sign(target - state.signStep);
+
+        return startPending({ ...state, signStep });
+      }
+      case "bodyTick":
+        // With reduced motion the first loop frame stays until the event that ends the loop.
+        if (action.reducedMotion && state.active?.phase === "loop" && state.active.behavior.until) return state;
+
+        return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
+      case "event":
+        return handleEvent(state, action.name);
+      case "idle": {
+        if (state.active || state.pending) return state;
+
+        const pending = pickRoutine(behaviors, state.path, state.lastRunAt, action.now, action.random);
+        if (!pending) return state;
+
+        return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: action.now } });
+      }
+      case "grab": {
+        const next = handleEvent(state, "grab");
+        if (next === state) return state;
+
+        const { offset } = state;
+
+        return { ...next, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
+      }
+      case "move": {
+        if (!isHeld(state)) return state;
+
+        const { pointer, bounds } = action;
+
+        return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, bounds) };
+      }
+      case "swing": {
+        if (!hasLooseLegs(state)) return state;
+
+        const legs = swingLegs(state.legs, state.offset, action.elapsedMs);
+
+        return legs === state.legs ? state : { ...state, legs };
+      }
+      case "release": {
+        if (!isHeld(state)) return state;
+        if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
+
+        return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
+      }
+    }
+  };
+}
