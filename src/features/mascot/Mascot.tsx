@@ -1,91 +1,21 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import mascot from "@/features/mascot/mascot.svg";
-import sign from "@/features/mascot/sign.svg";
+import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { useMascot } from "@/features/mascot/engine/use-mascot";
+import { ARM_LENGTH } from "@/features/mascot/sign/frames";
+import mascot from "@/features/mascot/sprites/mascot.svg";
+import signSprite from "@/features/mascot/sprites/sign.svg";
 import "@/features/mascot/mascot.css";
-
-const SIGN_SCROLL_PX = 300;
 
 /** Screen pixels per sprite pixel; all movement stays on this grid. */
 const SPRITE_PX = 3;
-
-/** Poses in mascot.svg, left to right; faceY is how far the face sits from its idle row. */
-const IDLE = { column: 0, faceY: 0 };
-const SQUASH = { column: 1, faceY: 2 };
-const STRETCH = { column: 2, faceY: -2 };
-
-/** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back. */
-const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6 };
-
-/** Arm length with the hand fully out, in sprite pixels. */
-const ARM_LENGTH = 14;
-
-interface Frame {
-  pose: typeof IDLE;
-  /** Arm length in sprite pixels, measured from inside the body; the first 9 stay hidden behind it. */
-  arm: number;
-  /** Column of sign.svg. No sign: the hand is empty. */
-  sign?: number;
-  ms: number;
-}
-
-/** The body crouches and springs up while the arm reaches out and the sign opens: slow start, fast middle, short hold. */
-const OPENING_FRAMES: Frame[] = [
-  { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 11, ms: 90 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 45 },
-  { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 25 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 25 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 55 },
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
-];
-
-/** Played from last to first, one per opening frame: the hand swings out a little, then snaps back faster and faster. */
-const CLOSING_FRAMES: Frame[] = [
-  { pose: IDLE, arm: 0, ms: 20 },
-  { pose: SQUASH, arm: 0, ms: 50 },
-  { pose: SQUASH, arm: 0, ms: 40 },
-  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 30 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.leaningFolded, ms: 35 },
-  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, ms: 70 },
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
-];
-
-function subscribeToScroll(onChange: () => void) {
-  window.addEventListener("scroll", onChange, { passive: true });
-  return () => window.removeEventListener("scroll", onChange);
-}
-
-function prefersReducedMotion() {
-  return matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
 }
 
-/** Steps one frame at a time towards the shown or put away end, also when interrupted midway. */
-function useSignFrame(shown: boolean): Frame {
-  const [index, setIndex] = useState(0);
-  const frames = shown ? OPENING_FRAMES : CLOSING_FRAMES;
-  const target = shown ? frames.length - 1 : 0;
-
-  useEffect(() => {
-    if (index === target) return;
-
-    const next = prefersReducedMotion() ? target : index + Math.sign(target - index);
-    const timer = setTimeout(() => setIndex(next), frames[index].ms);
-
-    return () => clearTimeout(timer);
-  }, [index, target, frames]);
-
-  return frames[index];
-}
-
 export default function Mascot() {
-  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
-  const { pose, arm, sign: signColumn } = useSignFrame(scrolled);
+  const { pose, arm, sign } = useMascot().view;
 
   return (
     // -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
@@ -95,12 +25,12 @@ export default function Mascot() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className={`pointer-events-auto absolute bottom-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${signColumn === undefined ? "invisible" : ""}`}
-        style={{ translate: `${(ARM_LENGTH - arm) * SPRITE_PX}px` }}
+        className={`pointer-events-auto absolute bottom-0 -left-6 h-18 w-9 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
+        style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px` }}
       >
         {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-        <svg aria-hidden width={252} height={72} viewBox="0 0 84 24" style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SPRITE_PX}px` }}>
-          <use href={`${sign.src}#sign`} />
+        <svg aria-hidden width={252} height={72} viewBox="0 0 84 24" style={{ translate: `${(sign?.column ?? 0) * -12 * SPRITE_PX}px` }}>
+          <use href={`${signSprite.src}#sign`} />
         </svg>
       </button>
       {/* Arm: over the post, behind the body. */}
@@ -116,7 +46,7 @@ export default function Mascot() {
         viewBox="0 0 20 20"
         shapeRendering="crispEdges"
         className="absolute inset-0 size-full"
-        style={{ translate: `0 ${pose.faceY * SPRITE_PX}px` }}
+        style={{ translate: `${pose.faceX * SPRITE_PX}px ${pose.faceY * SPRITE_PX}px` }}
       >
         <g className="fill-(--mascot-body) motion-safe:animate-[blink_4.5s_infinite]" style={{ transformBox: "fill-box", transformOrigin: "top" }}>
           <rect x="5" y="10" width="2" height="2" />
