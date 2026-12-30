@@ -50,10 +50,14 @@ export default function DesignSystem() {
 
       <Section title="My role">
         <p>
-          Built the whole system from scratch at Currenda (2023 - present): a set of design tokens, component library,
-          Figma components and plugin, API, CLI and MCP server. Since the first release in March
-          2024 the library has shipped 165 versions and grown to over 50 components in 5 visual modes, used across
-          6 company applications.
+          I built the design system at Currenda from scratch (2023 - present): design tokens, the component
+          library, Figma components and plugin, API, CLI and MCP server. I work closely with designers and
+          frontend developers and make the key decisions, such as what becomes a new component, how features are
+          implemented and when a new version ships.
+        </p>
+        <p>
+          Since the first release in March 2024, the library has shipped 165 versions and grown to over 50
+          components in 5 visual modes, used across 6 company applications.
         </p>
       </Section>
 
