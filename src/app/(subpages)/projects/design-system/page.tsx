@@ -66,7 +66,7 @@ export default function DesignSystem() {
         </p>
         <p>
           Since the first release in March 2024, the library has shipped 165 versions and grown to over 50
-          components in 5 visual modes, used across 6 company applications.
+          components in 5 visual modes, used across 7 company applications.
         </p>
       </Section>
 
