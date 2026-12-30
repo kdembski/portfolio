@@ -11,8 +11,8 @@
 }
 
 :root.dark {
-  --sign-outline: oklch(56.8% 0.08 59.2);
-  --sign-board: oklch(77.8% 0.092 68);
-  --sign-grain: oklch(68.2% 0.092 65.7);
-  --sign-arrow: oklch(98.1% 0.02 84.6);
+  --sign-outline: oklch(49% 0.08 57);
+  --sign-board: oklch(73% 0.098 67);
+  --sign-grain: oklch(64% 0.094 65);
+  --sign-arrow: oklch(99.5% 0.012 85);
 }
