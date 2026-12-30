@@ -133,9 +133,6 @@ export default function DesignSystem() {
           build component styles. Apps pin token versions per component, so a design change rolls out on
           purpose, never by accident.
         </p>
-        <p>
-          The monorepo also contains a set of mappers that turn tokens into component styles.
-        </p>
       </Section>
 
       <Section title="Component library and Storybook">
