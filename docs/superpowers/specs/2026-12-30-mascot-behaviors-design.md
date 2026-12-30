@@ -52,10 +52,10 @@ The sign is not a behavior. It is a state of its own, running alongside them:
 | State | When | Looks like |
 |---|---|---|
 | Away | page scrolled 300px or less | no sign |
-| Held | scrolled further, mascot not busy | hand holds the sign, as today |
+| Held | scrolled further, mascot not busy | raised hand holds the sign, arm at an angle |
 | Planted | scrolled further, mascot busy with a behavior | sign stands in the ground, hands free |
 
-- A behavior starting while the sign is held plants it first: the post goes down into the ground and the arm pulls back. Then the behavior plays.
+- A behavior starting while the sign is held plants it first: the hand goes down together with the post, into the ground, and then the arm pulls back. Then the behavior plays.
 - When the behavior ends, the mascot reaches out and holds the sign again.
 - Back near the top while the sign is planted: a routine is cut short through its `exit`, a drag runs until the mascot is home. Then the mascot takes the sign and folds it as today.
 - A behavior asked for while the sign is opening or closing waits for it to finish. Drag does not wait, see below.

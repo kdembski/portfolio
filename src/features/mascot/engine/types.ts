@@ -24,6 +24,8 @@ export interface SignFrame {
   pose: Pose;
   /** Arm length in sprite pixels, measured from inside the body; the first 9 stay hidden behind it. */
   arm: number;
+  /** How high the hand is above the shoulder, in sprite pixels. */
+  lift?: number;
   /** Column of sign.svg. No sign: the hand is empty. */
   sign?: number;
   /** Distance of the sign from the body when the hand does not hold it, in sprite pixels. */
@@ -64,6 +66,7 @@ export interface View {
   pose: Pose;
   offset: Point;
   arm: number;
+  lift: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;
 }
