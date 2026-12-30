@@ -110,7 +110,7 @@ export default function PriceMonitor() {
           An Angular panel built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
           The overview covers scraped products, new and deleted ones and sent anomalies. The scrapers view shows the
           status and load of each scraper, along with attempts per item, captcha and error rates, wasted requests and
-          transfer. Data refreshes every minute, and each chart has its own time range.
+          transfer.
         </p>
       </Section>
 
