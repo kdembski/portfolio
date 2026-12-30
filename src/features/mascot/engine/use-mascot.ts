@@ -38,6 +38,8 @@ export function useMascot(): Mascot {
   const path = usePathname();
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
+  const view = getView(state);
+  const looseLegs = view.legs !== null;
   const free = !state.active && !state.pending;
 
   useEffect(() => {
@@ -63,6 +65,19 @@ export function useMascot(): Mascot {
   }, [state.active, bodyDelay]);
 
   useEffect(() => {
+    if (!looseLegs || prefersReducedMotion()) return;
+
+    let last = performance.now();
+    let frame = requestAnimationFrame(function swing(now) {
+      dispatch({ type: "swing", elapsedMs: Math.max(0, now - last) });
+      last = now;
+      frame = requestAnimationFrame(swing);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [looseLegs]);
+
+  useEffect(() => {
     if (!free) return;
 
     const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
@@ -82,7 +97,7 @@ export function useMascot(): Mascot {
   }, [free, path]);
 
   return {
-    view: getView(state),
+    view,
     grab: (pointer) => dispatch({ type: "grab", pointer }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
     release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),

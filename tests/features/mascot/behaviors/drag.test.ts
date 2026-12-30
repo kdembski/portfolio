@@ -102,7 +102,7 @@ test("a grab in flight continues from the current offset", () => {
   assert.ok(x > -300 && x < 0);
 
   const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 } });
-  assert.equal(caught.active?.phase, "enter");
+  assert.equal(caught.active?.phase, "loop");
   assert.deepEqual(caught.offset, { x, y });
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
 });
@@ -143,4 +143,21 @@ test("with reduced motion the legs of a held mascot hang still", () => {
 
   assert.equal(getView(hanging).pose.column, 5);
   assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);
+});
+
+test("the legs swing with the drag and the flight, and are part of the sprite otherwise", () => {
+  const swing: Action = { type: "swing", elapsedMs: 16 };
+
+  assert.equal(getView(initialState).legs, null);
+  assert.equal(reduce(initialState, swing), initialState);
+
+  const swung = reduce(dragged, swing);
+  assert.ok((getView(swung).legs?.x ?? 0) > 0);
+
+  const flying = run(swung, RELEASE, ...Array(6).fill([BODY_TICK, swing]).flat());
+  assert.ok(getView(flying).legs);
+
+  const home = settleBody(flying);
+  assert.equal(getView(home).legs, null);
+  assert.equal(getView(reduce(home, GRAB)).legs?.x, 0);
 });

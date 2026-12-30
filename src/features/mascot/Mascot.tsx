@@ -13,6 +13,9 @@ import "@/features/mascot/mascot.css";
 /** Arm pixels covered by the body. */
 const HIDDEN_ARM = 9;
 
+/** Leg hanging straight down, in sprite pixels. */
+const LEG_LENGTH = 4;
+
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
@@ -23,6 +26,17 @@ function getArmPath(arm: number, drop: number) {
     const fall = Math.max(-reach, Math.min(drop, reach));
 
     return `M${10 - index} ${13 + fall}h1v2h-1z`;
+  }).join("");
+}
+
+/** Sprite pixels of both legs in the air, from the hips down; the feet are the furthest from the middle. */
+function getLegsPath({ x, y }: Point) {
+  const length = LEG_LENGTH + Math.round(y);
+
+  return Array.from({ length }, (_, index) => {
+    const shift = Math.round((x * index) / (length - 1));
+
+    return `M${4 + shift} ${16 + index}h3v1h-3zM${13 + shift} ${16 + index}h3v1h-3z`;
   }).join("");
 }
 
@@ -39,7 +53,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
-  const { pose, offset, arm, sign } = view;
+  const { pose, offset, legs, arm, sign } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean } | null>(null);
@@ -101,6 +115,11 @@ export default function Mascot() {
         <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
           <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
         </svg>
+        {legs && (
+          <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
+            <path className="fill-(--mascot-body)" d={getLegsPath(legs)} />
+          </svg>
+        )}
         <div className="relative size-15 overflow-hidden">
           <svg aria-hidden width={600} height={60} viewBox="0 0 200 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
             <use href={`${mascot.src}#mascot`} />
