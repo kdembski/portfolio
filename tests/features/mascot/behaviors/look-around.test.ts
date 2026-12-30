@@ -10,7 +10,7 @@ test("looks left, ahead, right and ahead again, once", () => {
 
   while (state.active) {
     columns.push(getView(state).pose.column);
-    state = reduce(state, { type: "bodyTick" });
+    state = reduce(state, { type: "bodyTick", reducedMotion: false });
   }
 
   assert.deepEqual(columns, [3, 0, 4, 0]);

@@ -74,7 +74,7 @@ function settle(start: MascotState) {
   throw new Error("The mascot never settled");
 }
 
-const BODY_TICK = { type: "bodyTick" } as const;
+const BODY_TICK = { type: "bodyTick", reducedMotion: false } as const;
 const PICK_ROUTINE = { type: "idle", now: 5000, random: 0 } as const;
 const TO_TOP = { type: "scroll", scrolled: false } as const;
 

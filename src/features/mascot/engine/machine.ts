@@ -32,7 +32,7 @@ export interface MascotState {
 export type Action =
   | { type: "scroll"; scrolled: boolean }
   | { type: "signTick"; reducedMotion: boolean }
-  | { type: "bodyTick" }
+  | { type: "bodyTick"; reducedMotion: boolean }
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
   | { type: "idle"; now: number; random: number }
@@ -181,6 +181,9 @@ export function createReducer(behaviors: Behavior[]) {
         return startPending({ ...state, signStep });
       }
       case "bodyTick":
+        // With reduced motion the first loop frame stays until the event that ends the loop.
+        if (action.reducedMotion && state.active?.phase === "loop" && state.active.behavior.until) return state;
+
         return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
       case "event":
         return handleEvent(state, action.name);

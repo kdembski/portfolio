@@ -51,7 +51,7 @@ export function useMascot(): Mascot {
   useEffect(() => {
     if (bodyDelay === null) return;
 
-    const timer = setTimeout(() => dispatch({ type: "bodyTick" }), bodyDelay);
+    const timer = setTimeout(() => dispatch({ type: "bodyTick", reducedMotion: prefersReducedMotion() }), bodyDelay);
 
     return () => clearTimeout(timer);
   }, [state.active, bodyDelay]);

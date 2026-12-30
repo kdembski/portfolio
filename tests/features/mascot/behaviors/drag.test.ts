@@ -17,7 +17,7 @@ const reduce = createReducer([drag, lookAround]);
 
 const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
-const BODY_TICK: Action = { type: "bodyTick" };
+const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
 const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 } };
 const RELEASE: Action = { type: "release", reducedMotion: false };
 const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
@@ -136,4 +136,11 @@ test("a second grab while held and a release or move with nothing held change no
   const flying = reduce(dragged, RELEASE);
   assert.equal(reduce(flying, RELEASE), flying);
   assert.equal(reduce(flying, moveTo(0, 0)), flying);
+});
+
+test("with reduced motion the legs of a held mascot hang still", () => {
+  const hanging = reduce(dragged, { type: "bodyTick", reducedMotion: true });
+
+  assert.equal(getView(hanging).pose.column, 5);
+  assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);
 });

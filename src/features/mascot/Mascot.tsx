@@ -29,18 +29,24 @@ export default function Mascot() {
   const { pose, offset, arm, sign } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
-  const pressRef = useRef<{ start: Point; dragging: boolean } | null>(null);
+  const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean } | null>(null);
 
   function press(event: PointerEvent<HTMLElement>) {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (pressRef.current || event.button !== 0) return;
+
+    const start = { x: event.clientX, y: event.clientY };
+    const flying = offset.x !== 0 || offset.y !== 0;
 
     event.currentTarget.setPointerCapture(event.pointerId);
-    pressRef.current = { start: { x: event.clientX, y: event.clientY }, dragging: false };
+    pressRef.current = { pointerId: event.pointerId, start, dragging: flying };
+
+    // In flight there is no click to tell apart from a drag, so the press alone catches the mascot.
+    if (flying) grab(start);
   }
 
   function pull(event: PointerEvent<HTMLElement>) {
     const held = pressRef.current;
-    if (!held || !event.isPrimary || !cornerRef.current) return;
+    if (held?.pointerId !== event.pointerId || !cornerRef.current) return;
 
     const pointer = { x: event.clientX, y: event.clientY };
 
@@ -55,8 +61,8 @@ export default function Mascot() {
   }
 
   function letGo(event: PointerEvent<HTMLElement>) {
-    if (!event.isPrimary) return;
-    if (pressRef.current?.dragging) release();
+    if (pressRef.current?.pointerId !== event.pointerId) return;
+    if (pressRef.current.dragging) release();
 
     pressRef.current = null;
   }
@@ -98,9 +104,9 @@ export default function Mascot() {
             <rect x="13" y="10" width="2" height="2" />
           </g>
         </svg>
-        {/* Drag area: the body without its left edge, which overlaps the sign's button. */}
+        {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button. */}
         <div
-          className="pointer-events-auto absolute inset-y-0 right-0 left-3 cursor-grab touch-none select-none active:cursor-grabbing"
+          className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3 cursor-grab touch-none select-none active:cursor-grabbing"
           onPointerDown={press}
           onPointerMove={pull}
           onLostPointerCapture={letGo}
