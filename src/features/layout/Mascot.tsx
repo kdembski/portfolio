@@ -10,7 +10,11 @@ const SIGN_SCROLL_PX = 300;
 /** Screen pixels per sprite pixel; all movement stays on this grid. */
 const SPRITE_PX = 3;
 
-/** Poses in mascot.svg, left to right; faceY is how far the face sits from its idle row. */
+/** Body of every pose, drawn inline so it follows the primary color; mascot.svg holds only the faces. */
+const BODY_PATH =
+  "M5 7h10v1h-10zM4 8h12v1h-12zM3 9h14v1h-14zM3 10h14v1h-14zM2 11h16v1h-16zM2 12h16v1h-16zM2 13h16v1h-16zM2 14h16v1h-16zM3 15h14v1h-14zM3 16h14v1h-14zM4 17h3v2h-3zM13 17h3v2h-3zM24 9h12v1h-12zM23 10h14v1h-14zM22 11h16v1h-16zM21 12h18v1h-18zM21 13h18v1h-18zM21 14h18v1h-18zM22 15h16v1h-16zM23 16h14v1h-14zM24 17h3v2h-3zM33 17h3v2h-3zM46 5h8v1h-8zM45 6h10v1h-10zM44 7h12v1h-12zM43 8h14v1h-14zM43 9h14v1h-14zM43 10h14v1h-14zM43 11h14v1h-14zM43 12h14v1h-14zM43 13h14v1h-14zM43 14h14v1h-14zM43 15h14v1h-14zM44 16h12v1h-12zM44 17h3v2h-3zM53 17h3v2h-3z";
+
+/** Poses in mascot.svg and BODY_PATH, left to right; faceY is how far the face sits from its idle row. */
 const IDLE = { column: 0, faceY: 0 };
 const SQUASH = { column: 1, faceY: 2 };
 const STRETCH = { column: 2, faceY: -2 };
@@ -105,23 +109,19 @@ export default function Mascot() {
           height={72}
           loading="eager"
           draggable={false}
-          className="max-w-none"
+          className="max-w-none dark:brightness-125"
           style={{ translate: `${(signColumn ?? SIGN.shortPost) * -12 * SPRITE_PX}px` }}
         />
       </button>
       {/* Arm: over the post, behind the body. */}
       <div className="absolute top-9.75 right-6.75 h-1.5 bg-primary" style={{ width: arm * SPRITE_PX }} />
       <div className="relative size-15 overflow-hidden">
-        <Image
-          src={mascot}
-          alt=""
-          width={180}
-          height={60}
-          loading="eager"
-          draggable={false}
-          className="max-w-none"
-          style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}
-        />
+        <div className="relative h-15 w-45" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
+          <svg aria-hidden viewBox="0 0 60 20" shapeRendering="crispEdges" className="absolute inset-0 size-full fill-primary">
+            <path d={BODY_PATH} />
+          </svg>
+          <Image src={mascot} alt="" width={180} height={60} loading="eager" draggable={false} className="relative max-w-none" />
+        </div>
       </div>
       {/* Eyelids over the eye pixels (cols 5-6 and 13-14, rows 10-11 of the 20px sprite). */}
       <svg
