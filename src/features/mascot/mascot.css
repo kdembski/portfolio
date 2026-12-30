@@ -16,3 +16,9 @@
   --sign-grain: oklch(62.5% 0.093 63.3);
   --sign-arrow: oklch(98.5% 0.02 83.7);
 }
+
+/* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
+@keyframes blink {
+  0%, 95%, 100% { transform: scaleY(0); }
+  97% { transform: scaleY(1); }
+}

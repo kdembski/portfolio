@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import mascot from "@/features/layout/mascot.svg";
-import sign from "@/features/layout/sign.svg";
-import "@/features/layout/mascot.css";
+import mascot from "@/features/mascot/mascot.svg";
+import sign from "@/features/mascot/sign.svg";
+import "@/features/mascot/mascot.css";
 
 const SIGN_SCROLL_PX = 300;
 
@@ -118,7 +118,7 @@ export default function Mascot() {
         className="absolute inset-0 size-full"
         style={{ translate: `0 ${pose.faceY * SPRITE_PX}px` }}
       >
-        <g className="fill-(--mascot-body) motion-safe:animate-blink" style={{ transformBox: "fill-box", transformOrigin: "top" }}>
+        <g className="fill-(--mascot-body) motion-safe:animate-[blink_4.5s_infinite]" style={{ transformBox: "fill-box", transformOrigin: "top" }}>
           <rect x="5" y="10" width="2" height="2" />
           <rect x="13" y="10" width="2" height="2" />
         </g>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/features/contact/Footer";
-import Mascot from "@/features/layout/Mascot";
+import Mascot from "@/features/mascot/Mascot";
 import "@/app/globals.css";
 
 const geistSans = Geist({
