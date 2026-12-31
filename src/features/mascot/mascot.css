@@ -82,10 +82,10 @@
   100% { transform: translate(var(--spark-x), var(--spark-y)) scale(0.5); opacity: 0; }
 }
 
-/* The neon goes dim twice in a row near the end of each cycle, for ~50ms and ~100ms. */
+/* The neon goes dim twice in a row near the end of each cycle, for ~30ms and ~55ms. */
 @keyframes neon-flicker {
-  0%, 92.75%, 96.25% { filter: var(--sign-glow); }
-  92%, 94.75% { filter: brightness(0.4); }
+  0%, 92.4%, 95.2% { filter: var(--sign-glow); }
+  92%, 94.4% { filter: brightness(0.4); }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
