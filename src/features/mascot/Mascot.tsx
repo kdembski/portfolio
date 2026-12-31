@@ -94,7 +94,7 @@ export default function Mascot() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
+          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden drop-shadow-[0_0_5px_var(--sign-frame)] ${sign ? "" : "invisible"}`}
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}

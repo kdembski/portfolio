@@ -7,18 +7,19 @@
   --phone-case: oklch(48% 0.03 265);
   --phone-screen: oklch(85% 0.09 220);
   --phone-lens: oklch(85% 0.03 250);
-  --sign-outline: oklch(50% 0.076 56.4);
-  --sign-board: oklch(68.5% 0.099 65.4);
-  --sign-grain: oklch(60.2% 0.093 63.3);
-  --sign-arrow: oklch(96.8% 0.033 83.7);
-  --sign-shadow: oklch(36% 0.06 50);
+  --sign-post: oklch(30% 0.02 280);
+  --sign-post-shine: oklch(52% 0.03 280);
+  --sign-panel: oklch(20% 0.04 290);
+  --sign-frame: oklch(68% 0.27 350);
+  --sign-frame-glow: oklch(33% 0.12 345);
+  --sign-arrow: oklch(90% 0.14 200);
+  --sign-arrow-glow: oklch(42% 0.09 215);
 }
 
 :root.dark {
-  --sign-outline: oklch(49% 0.076 56.4);
-  --sign-board: oklch(71% 0.099 65.4);
-  --sign-grain: oklch(62.5% 0.093 63.3);
-  --sign-arrow: oklch(98.5% 0.02 83.7);
+  --sign-post: oklch(44% 0.03 280);
+  --sign-post-shine: oklch(66% 0.03 280);
+  --sign-frame: oklch(74% 0.24 350);
 }
 
 .portal {
