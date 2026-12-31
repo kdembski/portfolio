@@ -56,9 +56,9 @@ const BOUNCE = 0.65;
 
 const IMPACT_MS = 80;
 
-/** Way through the portal until the mascot is out of sight, and its speed there: slow enough to see it sink in. */
+/** Way through the portal until the mascot is out of sight, and the least speed there. */
 export const PORTAL_DEPTH_PX = 60;
-const PORTAL_SPEED = 350;
+const MIN_PORTAL_SPEED = 350;
 
 /** Longest step of the flight, for example after a hidden tab. */
 const MAX_STEP_MS = 50;
@@ -128,8 +128,8 @@ function hitsPortal({ place, bounds, portalY }: Throw, stepX: number, stepY: num
 
 /** Carries the mascot straight through the portal; null once it is out of sight. */
 function passPortal(thrown: Throw, seconds: number): Throw | null {
-  const { place, bounds } = thrown;
-  const x = place.x - PORTAL_SPEED * seconds;
+  const { place, velocity, bounds } = thrown;
+  const x = place.x + Math.min(velocity.x, -MIN_PORTAL_SPEED) * seconds;
 
   return x > bounds.minX - PORTAL_DEPTH_PX ? { ...thrown, place: { x, y: place.y } } : null;
 }

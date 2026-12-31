@@ -2,20 +2,14 @@
 export const WIDTH = 16;
 export const HEIGHT = 38;
 
-/** Frames of one turn of the swirl, next to each other in the paths below. */
+/** Frames of the ring on its way to the middle, next to each other in the paths below. */
 export const FRAMES = 10;
 
 const RIM = 0.22;
-const CORE = 0.3;
-const ARMS = 2;
-/** Turns an arm of the swirl makes on its way to the middle. */
-const TWIST = 1.1;
-/** How much the edge waves, and in how many waves. */
-const WAVE = 0.05;
-const WAVES = 5;
+/** Share of the inside taken by the ring. */
+const RING = 0.3;
 
-/** From the brightest to the darkest. */
-export const SHADES = ["rim", "light", "mid", "deep", "core"] as const;
+const SHADES = ["rim", "ring", "core"] as const;
 
 type Shade = (typeof SHADES)[number];
 
@@ -29,18 +23,10 @@ function getPixel(x: number, y: number, frame: number): Pixel {
   const across = (x + 0.5) / (WIDTH / 2) - 1;
   const down = (y + 0.5) / (HEIGHT / 2) - 1;
   const radius = Math.hypot(across, down);
-  const turn = Math.atan2(down, across) / (2 * Math.PI);
-  const time = frame / FRAMES;
-  const edge = 1 - WAVE + WAVE * Math.sin(2 * Math.PI * (WAVES * turn + time));
+  if (radius > 1) return { shade: null, front: false };
+  if (radius > 1 - RIM) return { shade: "rim", front: across < 0 };
 
-  if (radius > edge) return { shade: null, front: false };
-  if (radius > edge - RIM) return { shade: "rim", front: across < 0 };
-  if (radius < CORE) return { shade: "core", front: false };
-
-  const phase = ARMS * turn + TWIST * radius + time;
-  const shades = ["light", "mid", "deep", "core"] as const;
-
-  return { shade: shades[Math.floor((phase - Math.floor(phase)) * shades.length)], front: false };
+  return { shade: (radius / (1 - RIM) + frame / FRAMES) % 1 < RING ? "ring" : "core", front: false };
 }
 
 function getPath(isDrawn: (pixel: Pixel) => boolean) {
