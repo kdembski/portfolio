@@ -47,7 +47,7 @@ function Frames({ children }: { children: ReactNode }) {
 
 /** A portal at the edge of the window: the left one takes the thrown mascot, the right one lets it out. */
 export default function Portal({ side, height, open }: PortalView) {
-  const place = `pointer-events-none fixed h-28.5 w-12 -translate-y-1/2 ${side === "left" ? "portal left-0" : "portal portal-out right-0 -scale-x-100"}`;
+  const place = `pointer-events-none fixed h-28.5 w-6 -translate-y-1/2 ${side === "left" ? "portal left-0" : "portal portal-out right-0 -scale-x-100"}`;
   // 57px: the mascot's box above the bottom edge; 34.5px: the middle of the ball in that box.
   const style = { top: `calc((100% - 57px) * ${height} + 34.5px)` };
   const shape = `absolute inset-0 ${open ? "animate-[portal-open_0.45s_both]" : "animate-[portal-close_0.45s_both]"}`;

@@ -1,5 +1,5 @@
 /** Size of a portal in sprite pixels. */
-export const WIDTH = 16;
+export const WIDTH = 8;
 export const HEIGHT = 38;
 
 /** Frames of the ring on its way to the middle, next to each other in the paths below. */
