@@ -85,7 +85,8 @@ Rules:
 
 1. **Grab** the body with a mouse or finger. It starts after 6px of movement; less is a click and does nothing.
 2. **Hold:** the mascot follows the pointer on the 3px sprite grid and stays inside the window. It crouches, springs up with its legs tucked in and wobbles into a slightly flattened ball with a surprised face. The cursor is `grabbing`.
-3. **Release:** it returns to the corner along an arc as a ball, gets its legs out just before the ground, lands in `SQUASH`, springs up in `STRETCH`, then `IDLE`. It can be grabbed again in flight. A cancelled pointer counts as a release.
+3. **Throw:** a release in a swing sends the ball flying as fast as the pointer moved, up to a limit. It slows down in the air and bounces off the edges of the window, squashed for a moment. It can be caught in flight. Once slow, it goes home as after a plain release.
+4. **Release:** it returns to the corner along an arc as a ball, gets its legs out just before the ground, lands in `SQUASH`, springs up in `STRETCH`, then `IDLE`. It can be grabbed again in flight. A cancelled pointer counts as a release.
 
 Details:
 

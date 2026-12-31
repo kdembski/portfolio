@@ -1,3 +1,4 @@
+import { flyOn, startThrow, type Throw } from "@/features/mascot/engine/throw";
 import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
 import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
@@ -28,6 +29,8 @@ export interface MascotState {
   /** What to add to the pointer to get the offset while the mascot is held. */
   grip: Point;
   releasedFrom: Point;
+  /** The flight of a thrown mascot, before it heads home. */
+  thrown: Throw | null;
 }
 
 export type Action =
@@ -40,7 +43,8 @@ export type Action =
   | { type: "idle"; now: number; random: number }
   | { type: "grab"; pointer: Point; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
-  | { type: "release"; reducedMotion: boolean };
+  | { type: "release"; velocity: Point; bounds: Bounds; reducedMotion: boolean }
+  | { type: "fly"; elapsedMs: number };
 
 const HOME: Point = { x: 0, y: 0 };
 
@@ -55,6 +59,7 @@ export const initialState: MascotState = {
   offset: HOME,
   grip: HOME,
   releasedFrom: HOME,
+  thrown: null,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -84,7 +89,7 @@ export function getView(state: MascotState): View {
   const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
 
   return {
-    pose: state.active ? getBodyFrame(state.active).pose : pose,
+    pose: state.thrown?.impact?.pose ?? (state.active ? getBodyFrame(state.active).pose : pose),
     offset: state.offset,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
@@ -150,8 +155,8 @@ function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | n
   return phase === "exit" ? null : enterPhase(behavior, phase === "enter" ? "loop" : "exit");
 }
 
-function isHeld({ active }: MascotState) {
-  return active?.behavior.until === "release" && active.phase !== "exit";
+function isHeld({ active, thrown }: MascotState) {
+  return !thrown && active?.behavior.until === "release" && active.phase !== "exit";
 }
 
 /** Moves the mascot to where the active behavior's frame wants it on the way home. */
@@ -193,6 +198,11 @@ export function createReducer(behaviors: Behavior[]) {
     return startPending(cut({ ...state, pending: behavior }));
   }
 
+  /** Ends the drag: the mascot flies back to the corner from where it is. */
+  function goHome(state: MascotState): MascotState {
+    return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
+  }
+
   return function reduce(state: MascotState, action: Action): MascotState {
     switch (action.type) {
       case "page":
@@ -226,15 +236,18 @@ export function createReducer(behaviors: Behavior[]) {
         return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: action.now } });
       }
       case "grab": {
+        const { offset } = state;
+        const grip = { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y };
+        if (state.thrown) return { ...state, thrown: null, grip };
+
         const next = handleEvent(state, "grab");
         if (next === state) return state;
 
-        const { offset } = state;
         const caught = state.active?.behavior === next.active?.behavior;
         // Caught in flight, the mascot is in its held pose already.
         const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
-        return { ...next, active, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
+        return { ...next, active, grip };
       }
       case "move": {
         if (!isHeld(state)) return state;
@@ -247,7 +260,16 @@ export function createReducer(behaviors: Behavior[]) {
         if (!isHeld(state)) return state;
         if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
 
-        return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
+        const thrown = startThrow(state.offset, action.velocity, action.bounds);
+
+        return thrown ? { ...state, thrown } : goHome(state);
+      }
+      case "fly": {
+        if (!state.thrown) return state;
+
+        const thrown = flyOn(state.thrown, action.elapsedMs);
+
+        return thrown ? { ...state, thrown, offset: moveWithin(thrown.place, thrown.bounds) } : goHome({ ...state, thrown });
       }
     }
   };

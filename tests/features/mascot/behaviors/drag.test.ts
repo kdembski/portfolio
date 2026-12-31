@@ -19,7 +19,9 @@ const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
 const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
 const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 }, reducedMotion: false };
-const RELEASE: Action = { type: "release", reducedMotion: false };
+const RELEASE: Action = { type: "release", velocity: { x: 0, y: 0 }, bounds: BOUNDS, reducedMotion: false };
+const THROW: Action = { ...RELEASE, velocity: { x: -3000, y: 0 } };
+const FLY: Action = { type: "fly", elapsedMs: 16 };
 const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
 const TO_TOP: Action = { type: "scroll", scrolled: false };
 
@@ -122,7 +124,7 @@ test("release goes home, lands, springs up and ends idle", () => {
 });
 
 test("reduced motion release is home immediately", () => {
-  const state = reduce(dragged, { type: "release", reducedMotion: true });
+  const state = reduce(dragged, { ...THROW, reducedMotion: true });
 
   assert.equal(state.active, null);
   assert.deepEqual(state.offset, { x: 0, y: 0 });
@@ -150,6 +152,31 @@ test("a grabbed mascot tucks its legs in, and gets them out before landing", () 
   for (let state = reduce(tucked, RELEASE); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
 
   assert.deepEqual(columns.slice(-7), [6, 13, 13, 2, 2, 1, 2]);
+});
+
+test("a thrown mascot flies on, bounces off the edge, then goes home", () => {
+  let state = reduce(dragged, THROW);
+  const places = [];
+
+  while (state.thrown) {
+    state = reduce(state, FLY);
+    places.push(state.offset.x);
+  }
+
+  assert.equal(Math.min(...places), BOUNDS.minX);
+  assert.ok(places[places.length - 1] > BOUNDS.minX);
+  assert.equal(state.active?.phase, "exit");
+  assert.deepEqual(settleBody(state).offset, { x: 0, y: 0 });
+});
+
+test("a thrown mascot can be caught in flight", () => {
+  const flying = run(dragged, THROW, FLY, FLY);
+  assert.equal(reduce(flying, moveTo(0, 0)), flying);
+
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, reducedMotion: false });
+  assert.equal(caught.thrown, null);
+  assert.equal(reduce(caught, FLY), caught);
+  assert.deepEqual(reduce(caught, moveTo(530, 500)).offset, { x: flying.offset.x + 30, y: flying.offset.y });
 });
 
 test("with reduced motion a held mascot keeps its pose", () => {

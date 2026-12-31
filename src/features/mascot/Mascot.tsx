@@ -3,6 +3,7 @@
 import { useRef, type PointerEvent } from "react";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { getSwing, getSwingVelocity, type PointerSample } from "@/features/mascot/engine/throw";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import { ARM_LENGTH } from "@/features/mascot/sign/frames";
@@ -42,7 +43,7 @@ export default function Mascot() {
   const { pose, offset, arm, sign } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
-  const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean } | null>(null);
+  const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
 
   function press(event: PointerEvent<HTMLElement>) {
     if (pressRef.current || event.button !== 0) return;
@@ -51,7 +52,7 @@ export default function Mascot() {
     const flying = offset.x !== 0 || offset.y !== 0;
 
     event.currentTarget.setPointerCapture(event.pointerId);
-    pressRef.current = { pointerId: event.pointerId, start, dragging: flying };
+    pressRef.current = { pointerId: event.pointerId, start, dragging: flying, swing: [] };
 
     // In flight there is no click to tell apart from a drag, so the press alone catches the mascot.
     if (flying) grab(start);
@@ -62,6 +63,7 @@ export default function Mascot() {
     if (held?.pointerId !== event.pointerId || !cornerRef.current) return;
 
     const pointer = { x: event.clientX, y: event.clientY };
+    held.swing = [...getSwing(held.swing, event.timeStamp), { ...pointer, at: event.timeStamp }];
 
     if (!held.dragging) {
       if (Math.hypot(pointer.x - held.start.x, pointer.y - held.start.y) < DRAG_THRESHOLD_PX) return;
@@ -74,8 +76,9 @@ export default function Mascot() {
   }
 
   function letGo(event: PointerEvent<HTMLElement>) {
-    if (pressRef.current?.pointerId !== event.pointerId) return;
-    if (pressRef.current.dragging) release();
+    const held = pressRef.current;
+    if (held?.pointerId !== event.pointerId || !cornerRef.current) return;
+    if (held.dragging) release(getSwingVelocity(held.swing, event.timeStamp), getBounds(cornerRef.current));
 
     pressRef.current = null;
   }

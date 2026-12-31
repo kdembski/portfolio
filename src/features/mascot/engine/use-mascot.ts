@@ -28,7 +28,8 @@ interface Mascot {
   view: View;
   grab: (pointer: Point) => void;
   move: (pointer: Point, bounds: Bounds) => void;
-  release: () => void;
+  /** `velocity` is the pointer's, in screen pixels per second. */
+  release: (velocity: Point, bounds: Bounds) => void;
 }
 
 /** Connects the engine to the page: route, scroll, timers and the pointer. */
@@ -39,6 +40,7 @@ export function useMascot(): Mascot {
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const view = getView(state);
+  const thrown = state.thrown !== null;
   const free = !state.active && !state.pending;
 
   useEffect(() => {
@@ -64,6 +66,19 @@ export function useMascot(): Mascot {
   }, [state.active, bodyDelay]);
 
   useEffect(() => {
+    if (!thrown) return;
+
+    let last = performance.now();
+    let frame = requestAnimationFrame(function fly(now) {
+      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last) });
+      last = now;
+      frame = requestAnimationFrame(fly);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [thrown]);
+
+  useEffect(() => {
     if (!free) return;
 
     const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
@@ -86,6 +101,6 @@ export function useMascot(): Mascot {
     view,
     grab: (pointer) => dispatch({ type: "grab", pointer, reducedMotion: prefersReducedMotion() }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
-    release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),
+    release: (velocity, bounds) => dispatch({ type: "release", velocity, bounds, reducedMotion: prefersReducedMotion() }),
   };
 }
