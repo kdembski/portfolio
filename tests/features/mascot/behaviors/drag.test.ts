@@ -152,12 +152,12 @@ test("the legs swing with the drag and the flight, and are part of the sprite ot
   assert.equal(reduce(initialState, swing), initialState);
 
   const swung = reduce(dragged, swing);
-  assert.ok((getView(swung).legs?.x ?? 0) > 0);
+  assert.ok((getView(swung).legs ?? 0) > 0);
 
   const flying = run(swung, RELEASE, ...Array(6).fill([BODY_TICK, swing]).flat());
-  assert.ok(getView(flying).legs);
+  assert.notEqual(getView(flying).legs, null);
 
   const home = settleBody(flying);
   assert.equal(getView(home).legs, null);
-  assert.equal(getView(reduce(home, GRAB)).legs?.x, 0);
+  assert.equal(getView(reduce(home, GRAB)).legs, 0);
 });

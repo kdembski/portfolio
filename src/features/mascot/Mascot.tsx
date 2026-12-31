@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type PointerEvent } from "react";
-import { getAirBodyRows } from "@/features/mascot/engine/air-body";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
@@ -25,12 +24,6 @@ function getArmPath(arm: number, drop: number) {
 
     return `M${10 - index} ${13 + fall}h1v2h-1z`;
   }).join("");
-}
-
-function getAirBodyPath(legs: Point) {
-  return getAirBodyRows(legs)
-    .map(({ x, y, width }) => `M${x} ${y}h${width}v1h-${width}z`)
-    .join("");
 }
 
 function scrollToTop() {
@@ -108,9 +101,10 @@ export default function Mascot() {
         <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
           <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
         </svg>
-        {legs && (
+        {/* Legs in the air: one stiff block that slides sideways under the body. */}
+        {legs !== null && (
           <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-            <path className="fill-(--mascot-body)" d={getAirBodyPath(legs)} />
+            <path className="fill-(--mascot-body)" d={`M${4 + Math.round(legs)} 16h3v4h-3zm9 0h3v4h-3z`} />
           </svg>
         )}
         <div className="relative size-15 overflow-hidden">

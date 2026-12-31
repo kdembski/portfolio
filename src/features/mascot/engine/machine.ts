@@ -94,7 +94,7 @@ export function getView(state: MascotState): View {
   return {
     pose: state.active ? getBodyFrame(state.active).pose : pose,
     offset: state.offset,
-    legs: hasLooseLegs(state) ? { x: state.legs.x, y: state.legs.y } : null,
+    legs: hasLooseLegs(state) ? state.legs.x : null,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
   };
@@ -253,7 +253,7 @@ export function createReducer(behaviors: Behavior[]) {
       case "swing": {
         if (!hasLooseLegs(state)) return state;
 
-        const legs = swingLegs(state.legs, state.offset, action.elapsedMs);
+        const legs = swingLegs(state.legs, state.offset.x, action.elapsedMs);
 
         return legs === state.legs ? state : { ...state, legs };
       }

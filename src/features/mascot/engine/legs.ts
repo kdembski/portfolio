@@ -1,75 +1,56 @@
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
-import type { Point } from "@/features/mascot/engine/types";
 
-/** Feet of the mascot in the air: how far they are from hanging straight down, in sprite pixels. */
+/** Legs of the mascot in the air: one stiff block that dangles sideways, in sprite pixels. */
 export interface Legs {
+  /** Distance from their place under the body. */
   x: number;
-  y: number;
-  /** Speed of the feet, in sprite pixels per second. */
-  speed: Point;
-  /** Speed of the body evened out over a few frames, in sprite pixels per second. */
-  wind: Point;
-  /** Offset of the mascot at the last swing. */
-  at: Point;
+  /** Speed of the legs, per second. */
+  speed: number;
+  /** Speed of the body evened out over a few frames, per second. */
+  wind: number;
+  /** Horizontal offset of the mascot at the last swing, in screen pixels. */
+  at: number;
 }
 
-const ZERO: Point = { x: 0, y: 0 };
-
-export const LEGS_AT_REST: Legs = { x: 0, y: 0, speed: ZERO, wind: ZERO, at: ZERO };
+export const LEGS_AT_REST: Legs = { x: 0, speed: 0, wind: 0, at: 0 };
 
 /** Pull back to the middle and damping: about two swings per second that fade after a few. */
 const PULL = 180;
 const DAMPING = 5;
 
-/** How far the feet trail per unit of the body's speed. */
+/** How far the legs trail per unit of the body's speed. */
 const TRAIL = 1 / 60;
 
 /** Pointer moves come in uneven steps; their speed is evened out over about this time. */
 const SMOOTHING_MS = 50;
 
-const X_RANGE = { min: -4, max: 4 };
-/** Shorter legs than this would come off the body when they swing sideways. */
-const Y_RANGE = { min: -1, max: 2 };
+/** Further than this the legs would come off the body. */
+const MAX_X = 2;
 
 /** Longest step the simulation stays stable with, for example after a hidden tab. */
 const MAX_STEP_MS = 50;
 
-/** Below this distance and speed the feet hang still. */
+/** Below this distance and speed the legs hang still. */
 const STILL = 0.05;
 
-function clamp(value: number, { min, max }: { min: number; max: number }) {
-  return Math.min(Math.max(value, min), max);
+function clamp(x: number) {
+  return Math.min(Math.max(x, -MAX_X), MAX_X);
 }
 
-function swing(place: number, speed: number, wind: number, range: { min: number; max: number }, seconds: number) {
-  const target = clamp(-wind * TRAIL, range);
-  const nextSpeed = speed + (PULL * (target - place) - DAMPING * speed) * seconds;
-  const next = clamp(place + nextSpeed * seconds, range);
-
-  if (Math.abs(wind) < 1 && Math.abs(next) < STILL && Math.abs(nextSpeed) < STILL * 10) return { place: 0, speed: 0 };
-
-  const stopped = next === range.min || next === range.max;
-
-  return { place: next, speed: stopped ? 0 : nextSpeed };
-}
-
-/** A damped pendulum in the wind of the movement: the feet trail behind the body, then swing past the middle. */
-export function swingLegs(legs: Legs, offset: Point, elapsedMs: number): Legs {
-  const resting = legs.x === 0 && legs.y === 0 && legs.speed.x === 0 && legs.speed.y === 0;
-  const calm = Math.abs(legs.wind.x) < 1 && Math.abs(legs.wind.y) < 1;
-  const moved = offset.x !== legs.at.x || offset.y !== legs.at.y;
-  if (elapsedMs <= 0 || (resting && calm && !moved)) return legs;
+/** A damped pendulum in the wind of the movement: the legs trail behind the body, then swing past the middle. */
+export function swingLegs(legs: Legs, at: number, elapsedMs: number): Legs {
+  const calm = legs.x === 0 && legs.speed === 0 && Math.abs(legs.wind) < 1;
+  if (elapsedMs <= 0 || (calm && at === legs.at)) return legs;
 
   const stepMs = Math.min(elapsedMs, MAX_STEP_MS);
   const seconds = stepMs / 1000;
   const share = 1 - Math.exp(-stepMs / SMOOTHING_MS);
-  const wind = {
-    x: legs.wind.x + ((offset.x - legs.at.x) / SPRITE_PX / seconds - legs.wind.x) * share,
-    y: legs.wind.y + ((offset.y - legs.at.y) / SPRITE_PX / seconds - legs.wind.y) * share,
-  };
+  const wind = legs.wind + ((at - legs.at) / SPRITE_PX / seconds - legs.wind) * share;
 
-  const x = swing(legs.x, legs.speed.x, wind.x, X_RANGE, seconds);
-  const y = swing(legs.y, legs.speed.y, wind.y, Y_RANGE, seconds);
+  const speed = legs.speed + (PULL * (clamp(-wind * TRAIL) - legs.x) - DAMPING * legs.speed) * seconds;
+  const x = clamp(legs.x + speed * seconds);
 
-  return { x: x.place, y: y.place, speed: { x: x.speed, y: y.speed }, wind, at: offset };
+  if (Math.abs(wind) < 1 && Math.abs(x) < STILL && Math.abs(speed) < STILL * 10) return { x: 0, speed: 0, wind, at };
+
+  return { x, speed: Math.abs(x) === MAX_X ? 0 : speed, wind, at };
 }

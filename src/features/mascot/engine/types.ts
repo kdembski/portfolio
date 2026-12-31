@@ -18,7 +18,7 @@ export interface Pose {
   /** How far the face sits from its idle place, in sprite pixels. */
   faceX: number;
   faceY: number;
-  /** In the air: the column has only the face, the body is drawn on its own and swings. */
+  /** In the air: the column has no legs, they are drawn on their own and swing. */
   looseLegs?: true;
 }
 
@@ -65,8 +65,8 @@ export interface Behavior {
 export interface View {
   pose: Pose;
   offset: Point;
-  /** How far the feet are from hanging straight down, in sprite pixels. Null: the whole body is part of the pose. */
-  legs: Point | null;
+  /** How far the legs are to the side of their place, in sprite pixels. Null: they are part of the pose. */
+  legs: number | null;
   arm: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;
