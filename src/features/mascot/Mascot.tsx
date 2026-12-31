@@ -20,8 +20,10 @@ const DRAG_THRESHOLD_PX = 6;
 
 /** Groups of sign.svg, bottom to top: the post covers the glow of the board. */
 const SIGN_LAYERS = [
-  { id: "board", glow: "filter-(--sign-glow) motion-safe:animate-[neon-flicker_7s_step-end_infinite]" },
-  { id: "post", glow: "" },
+  { id: "board", light: "drop-shadow-[0_0_5px_var(--sign-frame)]" },
+  { id: "upper-arrow", light: "motion-safe:animate-[neon-flicker_14s_step-end_infinite]" },
+  { id: "lower-arrow", light: "motion-safe:animate-[neon-flicker_14s_step-end_-7s_infinite]" },
+  { id: "post", light: "" },
 ];
 
 /** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
@@ -104,8 +106,8 @@ export default function Mascot() {
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-          {SIGN_LAYERS.map(({ id, glow }) => (
-            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${glow}`}>
+          {SIGN_LAYERS.map(({ id, light }) => (
+            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${light}`}>
               <svg width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
                 <use href={`${signSprite.src}#${id}`} />
               </svg>

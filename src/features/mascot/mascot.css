@@ -14,7 +14,6 @@
   --sign-frame-glow: oklch(33% 0.12 345);
   --sign-arrow: oklch(90% 0.14 200);
   --sign-arrow-glow: oklch(42% 0.09 215);
-  --sign-glow: drop-shadow(0 0 5px var(--sign-frame));
 }
 
 :root.dark {
@@ -82,10 +81,11 @@
   100% { transform: translate(var(--spark-x), var(--spark-y)) scale(0.5); opacity: 0; }
 }
 
-/* The neon goes dim twice in a row near the end of each cycle, for ~50ms and ~100ms. */
+/* An arrow of the sign goes dim for ~50ms and ~300ms, ~200ms apart, at the end of each cycle.
+   The two arrows run half a cycle apart, so they take turns. */
 @keyframes neon-flicker {
-  0%, 92.75%, 96.25% { filter: var(--sign-glow); }
-  92%, 94.75% { filter: brightness(0.4); }
+  0%, 96.36%, 99.93% { filter: none; }
+  96%, 97.79% { filter: brightness(0.4); }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
