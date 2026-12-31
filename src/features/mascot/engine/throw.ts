@@ -24,13 +24,19 @@ const MIN_SWING_MS = 16;
 /** A slower release just lets the mascot go. */
 const MIN_THROW_SPEED = 500;
 const MAX_THROW_SPEED = 4000;
-/** Below this speed the flight is over. */
+/** A mascot rolling slower than this stops. */
 const END_SPEED = 250;
+/** A weaker bounce off the floor turns into rolling. */
+const MIN_BOUNCE_SPEED = 250;
 
-/** Share of the speed lost to the air per second, as an exponent. */
-const AIR_DRAG = 1.6;
+/** Screen pixels per second squared. */
+const GRAVITY = 3000;
+
+/** Share of the speed lost per second in the air and on the floor, as an exponent. */
+const AIR_DRAG = 0.8;
+const ROLL_DRAG = 3;
 /** Share of the speed kept after hitting an edge. */
-const BOUNCE = 0.75;
+const BOUNCE = 0.65;
 
 const IMPACT_MS = 80;
 
@@ -71,16 +77,23 @@ function flyAlong(place: number, velocity: number, min: number, max: number, sec
   return { place: Math.min(Math.max(next, min), max), velocity: hit ? -velocity * BOUNCE : velocity, hit };
 }
 
-/** Moves the thrown mascot, bouncing it off the edges; null once it is too slow to fly on. */
+/** Moves the thrown mascot: it falls, bounces off the edges and rolls on the floor; null once it stops there. */
 export function flyOn({ place, velocity, bounds, impact }: Throw, elapsedMs: number): Throw | null {
   const seconds = Math.min(elapsedMs, MAX_STEP_MS) / 1000;
-  const kept = Math.exp(-AIR_DRAG * seconds);
+  const rolling = place.y === bounds.maxY && velocity.y === 0;
+  const kept = Math.exp(-(rolling ? ROLL_DRAG : AIR_DRAG) * seconds);
   const x = flyAlong(place.x, velocity.x * kept, bounds.minX, bounds.maxX, seconds);
-  const y = flyAlong(place.y, velocity.y * kept, bounds.minY, bounds.maxY, seconds);
-  if (Math.hypot(x.velocity, y.velocity) < END_SPEED) return null;
+  const y = flyAlong(place.y, velocity.y * kept + GRAVITY * seconds, bounds.minY, bounds.maxY, seconds);
 
-  const next = { place: { x: x.place, y: y.place }, velocity: { x: x.velocity, y: y.velocity }, bounds };
-  if (x.hit || y.hit) return { ...next, impact: { pose: x.hit ? BALL_TALL : BALL_FLAT, leftMs: IMPACT_MS } };
+  const grounded = y.hit && y.velocity < 0 && y.velocity > -MIN_BOUNCE_SPEED;
+  if (grounded && Math.abs(x.velocity) < END_SPEED) return null;
+
+  const next = {
+    place: { x: x.place, y: y.place },
+    velocity: { x: x.velocity, y: grounded ? 0 : y.velocity },
+    bounds,
+  };
+  if (x.hit || (y.hit && !grounded)) return { ...next, impact: { pose: x.hit ? BALL_TALL : BALL_FLAT, leftMs: IMPACT_MS } };
 
   const leftMs = (impact?.leftMs ?? 0) - elapsedMs;
 

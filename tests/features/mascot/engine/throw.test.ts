@@ -37,10 +37,25 @@ test("a weak swing is no throw, a stronger one flies longer", () => {
 test("even the hardest throw ends soon and stays inside the bounds", () => {
   const flight = fly({ x: 60_000, y: -45_000 });
 
-  assert.ok(flight.length < 200, `${flight.length}`);
+  assert.ok(flight.length < 300, `${flight.length}`);
   for (const { place } of flight) {
     assert.ok(place.x >= BOUNDS.minX && place.x <= BOUNDS.maxX && place.y >= BOUNDS.minY && place.y <= BOUNDS.maxY);
   }
+});
+
+test("a thrown mascot falls, bounces lower and lower and stops on the floor", () => {
+  const flight = fly({ x: 1500, y: 0 });
+  const bounces = flight.filter(({ velocity, place }) => place.y === BOUNDS.maxY && velocity.y < 0).map(({ velocity }) => -velocity.y);
+
+  assert.ok(bounces.length >= 2, `${bounces.length}`);
+  assert.deepEqual(bounces, [...bounces].sort((a, b) => b - a));
+  assert.equal(flight[flight.length - 1].place.y, BOUNDS.maxY);
+});
+
+test("a throw straight up does not end at its top", () => {
+  const { place, velocity } = fly({ x: 0, y: -600 }).at(-1)!;
+
+  assert.ok(place.y > BOUNDS.maxY - 20 && velocity.y > 0, `${place.y}, ${velocity.y}`);
 });
 
 test("an edge turns the mascot back slower and squashes it for a moment", () => {
