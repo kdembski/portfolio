@@ -64,9 +64,9 @@ test("arriving cuts looking around, but a drag only delays the call", () => {
   assert.equal(looking.active?.behavior, lookAround);
   assert.equal(settleBodyUntilCall(reduce(looking, visit("/contact"))), true);
 
-  const held = run(initialState, { type: "grab", pointer: { x: 0, y: 0 } }, visit("/contact"));
+  const held = run(initialState, { type: "grab", pointer: { x: 0, y: 0 }, random: 0.5, reducedMotion: false }, visit("/contact"));
   assert.equal(held.active?.behavior, drag);
-  assert.equal(settleBodyUntilCall(reduce(held, { type: "release", reducedMotion: false })), true);
+  assert.equal(settleBodyUntilCall(reduce(held, { type: "release", velocity: { x: 0, y: 0 }, bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 }, reducedMotion: false })), true);
 });
 
 test("later calls are picked only on the contact page", () => {

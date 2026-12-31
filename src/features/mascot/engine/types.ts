@@ -18,8 +18,6 @@ export interface Pose {
   /** How far the face sits from its idle place, in sprite pixels. */
   faceX: number;
   faceY: number;
-  /** In the air: the column has only the face, the body is drawn on its own and swings. */
-  looseLegs?: true;
 }
 
 export interface SignFrame {
@@ -61,13 +59,21 @@ export interface Behavior {
   until?: string;
 }
 
+export interface PortalView {
+  /** The mascot is thrown into the left one and jumps out of the right one. */
+  side: "left" | "right";
+  /** 0 is the top of the window, 1 the bottom. */
+  height: number;
+  /** Closed: it shrinks out of sight. */
+  open: boolean;
+}
+
 /** What to draw right now. */
 export interface View {
   pose: Pose;
   offset: Point;
-  /** How far the feet are from hanging straight down, in sprite pixels. Null: the whole body is part of the pose. */
-  legs: Point | null;
   arm: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;
+  portals: PortalView[];
 }

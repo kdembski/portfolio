@@ -1,6 +1,8 @@
-import { LEGS_AT_REST, swingLegs, type Legs } from "@/features/mascot/engine/legs";
-import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
-import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
+import { flyOn, PORTAL_DEPTH_PX, startThrow, type Throw } from "@/features/mascot/engine/throw";
+import { getPointHomeward, getPointOfLeap, moveWithin } from "@/features/mascot/engine/travel";
+import type { Behavior, BodyFrame, Bounds, Point, PortalView, View } from "@/features/mascot/engine/types";
+import { getPortalOffset, pickPortalHeight } from "@/features/mascot/portal/height";
+import { isExitOpen, startWarp, warpOn, type Warp } from "@/features/mascot/portal/warp";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 const PHASES = ["enter", "loop", "exit"] as const;
@@ -29,7 +31,12 @@ export interface MascotState {
   /** What to add to the pointer to get the offset while the mascot is held. */
   grip: Point;
   releasedFrom: Point;
-  legs: Legs;
+  /** The flight of a thrown mascot, before it heads home. */
+  thrown: Throw | null;
+  /** Height of the portal, kept between the drags; null until the first one. */
+  portalHeight: number | null;
+  /** Set from the fall into the portal until the next drag. */
+  warp: Warp | null;
 }
 
 export type Action =
@@ -40,10 +47,10 @@ export type Action =
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
   | { type: "idle"; now: number; random: number }
-  | { type: "grab"; pointer: Point }
+  | { type: "grab"; pointer: Point; random: number; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
-  | { type: "release"; reducedMotion: boolean }
-  | { type: "swing"; elapsedMs: number };
+  | { type: "release"; velocity: Point; bounds: Bounds; reducedMotion: boolean }
+  | { type: "fly"; elapsedMs: number };
 
 const HOME: Point = { x: 0, y: 0 };
 
@@ -58,7 +65,9 @@ export const initialState: MascotState = {
   offset: HOME,
   grip: HOME,
   releasedFrom: HOME,
-  legs: LEGS_AT_REST,
+  thrown: null,
+  portalHeight: null,
+  warp: null,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -84,19 +93,30 @@ export function getBodyDelay(state: MascotState): number | null {
   return state.active && getBodyFrame(state.active).ms;
 }
 
-function hasLooseLegs({ active }: MascotState) {
-  return active !== null && getBodyFrame(active).pose.looseLegs === true;
+function getPortals({ active, portalHeight, warp }: MascotState): PortalView[] {
+  const dragging = active?.behavior.until === "release";
+  const portals: PortalView[] = [];
+
+  if (portalHeight !== null) portals.push({ side: "left", height: portalHeight, open: dragging && !warp });
+  if (warp && isExitOpen(warp)) portals.push({ side: "right", height: warp.height, open: dragging });
+
+  return portals;
+}
+
+/** Whether the mascot moves on its own, with the "fly" action: thrown or between the portals. */
+export function isFlying({ thrown, warp }: MascotState): boolean {
+  return thrown !== null || (warp !== null && warp.leftMs > 0);
 }
 
 export function getView(state: MascotState): View {
   const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
 
   return {
-    pose: state.active ? getBodyFrame(state.active).pose : pose,
+    pose: state.thrown?.impact?.pose ?? (state.active ? getBodyFrame(state.active).pose : pose),
     offset: state.offset,
-    legs: hasLooseLegs(state) ? { x: state.legs.x, y: state.legs.y } : null,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
+    portals: getPortals(state),
   };
 }
 
@@ -135,7 +155,6 @@ function start(state: MascotState, behavior: Behavior): MascotState {
     active: enterPhase(behavior, "enter"),
     pending: null,
     signGoal: staysAway ? AWAY : PLANTED,
-    legs: hasLooseLegs(state) ? state.legs : LEGS_AT_REST,
   };
 }
 
@@ -160,15 +179,19 @@ function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | n
   return phase === "exit" ? null : enterPhase(behavior, phase === "enter" ? "loop" : "exit");
 }
 
-function isHeld({ active }: MascotState) {
-  return active?.behavior.until === "release" && active.phase !== "exit";
+function isHeld(state: MascotState) {
+  return !isFlying(state) && state.active?.behavior.until === "release" && state.active.phase !== "exit";
 }
 
 /** Moves the mascot to where the active behavior's frame wants it on the way home. */
 function travel(state: MascotState): MascotState {
   const homeward = state.active && getBodyFrame(state.active).homeward;
 
-  return typeof homeward === "number" ? { ...state, offset: getPointHomeward(state.releasedFrom, homeward) } : state;
+  if (typeof homeward !== "number") return state;
+
+  const getPoint = state.warp ? getPointOfLeap : getPointHomeward;
+
+  return { ...state, offset: getPoint(state.releasedFrom, homeward) };
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
@@ -201,6 +224,11 @@ export function createReducer(behaviors: Behavior[]) {
     if (behavior.immediate) return start(state, behavior);
 
     return startPending(cut({ ...state, pending: behavior }));
+  }
+
+  /** Ends the drag: the mascot flies back to the corner from where it is. */
+  function goHome(state: MascotState): MascotState {
+    return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
   }
 
   return function reduce(state: MascotState, action: Action): MascotState {
@@ -236,12 +264,24 @@ export function createReducer(behaviors: Behavior[]) {
         return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: action.now } });
       }
       case "grab": {
+        const { offset } = state;
+        const grip = { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y };
+        if (state.thrown) return { ...state, thrown: null, grip };
+        if (isFlying(state)) return state;
+
         const next = handleEvent(state, "grab");
         if (next === state) return state;
 
-        const { offset } = state;
+        const caught = state.active?.behavior === next.active?.behavior;
+        // Caught in flight, the mascot is in its held pose already.
+        const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
-        return { ...next, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
+        // With reduced motion there are no throws, so nothing to aim at.
+        const moves = state.warp !== null || state.portalHeight === null;
+        const nextHeight = moves ? pickPortalHeight(action.random, state.portalHeight) : state.portalHeight;
+        const portalHeight = action.reducedMotion ? null : nextHeight;
+
+        return { ...next, active, grip, portalHeight, warp: null };
       }
       case "move": {
         if (!isHeld(state)) return state;
@@ -250,18 +290,42 @@ export function createReducer(behaviors: Behavior[]) {
 
         return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, bounds) };
       }
-      case "swing": {
-        if (!hasLooseLegs(state)) return state;
-
-        const legs = swingLegs(state.legs, state.offset, action.elapsedMs);
-
-        return legs === state.legs ? state : { ...state, legs };
-      }
       case "release": {
         if (!isHeld(state)) return state;
         if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
 
-        return travel(handleEvent({ ...state, releasedFrom: state.offset }, "release"));
+        const { velocity, bounds } = action;
+        const portalY = state.portalHeight === null ? null : getPortalOffset(state.portalHeight, bounds);
+        const thrown = startThrow(state.offset, velocity, bounds, portalY);
+
+        return thrown ? { ...state, thrown } : goHome(state);
+      }
+      case "fly": {
+        if (!isFlying(state)) return state;
+
+        if (state.warp) {
+          const warp = warpOn(state.warp, action.elapsedMs);
+
+          return warp.leftMs > 0 ? { ...state, warp } : goHome({ ...state, warp });
+        }
+        if (!state.thrown) return state;
+
+        const thrown = flyOn(state.thrown, action.elapsedMs);
+
+        const { bounds, scored } = state.thrown;
+        const outside = bounds.minX - PORTAL_DEPTH_PX;
+        if (thrown) {
+          const offset = moveWithin(thrown.place, thrown.scored ? { ...bounds, minX: outside } : bounds);
+
+          return { ...state, thrown, offset };
+        }
+        if (!scored) return goHome({ ...state, thrown });
+
+        // Out of sight, the mascot moves over to the other edge.
+        const height = state.portalHeight ?? 0;
+        const offset = { x: bounds.maxX + PORTAL_DEPTH_PX, y: getPortalOffset(height, bounds) };
+
+        return { ...state, thrown, warp: startWarp(height), offset };
       }
     }
   };

@@ -1,4 +1,4 @@
-/* Fills of mascot.svg and sign.svg. */
+/* Fills of mascot.svg, sign.svg and the portals. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -11,6 +11,7 @@
   --sign-board: oklch(68.5% 0.099 65.4);
   --sign-grain: oklch(60.2% 0.093 63.3);
   --sign-arrow: oklch(96.8% 0.033 83.7);
+  --sign-shadow: oklch(36% 0.06 50);
 }
 
 :root.dark {
@@ -18,6 +19,65 @@
   --sign-board: oklch(71% 0.099 65.4);
   --sign-grain: oklch(62.5% 0.093 63.3);
   --sign-arrow: oklch(98.5% 0.02 83.7);
+}
+
+.portal {
+  --portal-hue: 255;
+  --portal-rim: oklch(56% 0.2 var(--portal-hue));
+  --portal-ring: oklch(64% 0.19 var(--portal-hue));
+  --portal-core: oklch(28% 0.1 var(--portal-hue));
+  --portal-slit: oklch(80% 0.13 var(--portal-hue));
+}
+
+.dark .portal {
+  --portal-rim: oklch(92% 0.07 var(--portal-hue));
+  --portal-slit: oklch(97% 0.03 var(--portal-hue));
+}
+
+/* The portal the mascot comes out of: everything flows outwards. */
+.portal-out {
+  --portal-hue: 55;
+
+  .portal-flow { animation-direction: reverse !important; }
+}
+
+/* Steps through the frames of the ring. */
+@keyframes portal-ring {
+  to { transform: translateX(var(--last-frame)); }
+}
+
+@keyframes portal-spark {
+  0% { transform: translate(var(--spark-x), var(--spark-y)) scale(2); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: none; opacity: 0.6; }
+}
+
+/* A slit of light shoots up, then springs open. */
+@keyframes portal-open {
+  0% { scale: 0.08 0; animation-timing-function: ease-out; }
+  40% { scale: 0.08 1.2; animation-timing-function: ease-in; }
+  70% { scale: 1.3 0.9; animation-timing-function: ease-in-out; }
+  85% { scale: 0.92 1.04; }
+  100% { scale: 1; }
+}
+
+/* It swells, snaps into a slit, and the slit goes out. */
+@keyframes portal-close {
+  0% { scale: 1; animation-timing-function: ease-out; }
+  25% { scale: 1.2 0.94; animation-timing-function: ease-in; }
+  60% { scale: 0.08 1.2; animation-timing-function: ease-in; }
+  100% { scale: 0.08 0; }
+}
+
+@keyframes portal-slit {
+  0%, 45% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes portal-burst {
+  0% { transform: none; opacity: 0; }
+  1% { opacity: 1; }
+  100% { transform: translate(var(--spark-x), var(--spark-y)) scale(0.5); opacity: 0; }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */

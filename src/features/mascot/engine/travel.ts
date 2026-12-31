@@ -27,3 +27,18 @@ export function getPointHomeward(from: Point, progress: number): Point {
     y: snap(from.y * (1 - eased) - 4 * hop * eased * (1 - eased)),
   };
 }
+
+/** How far up the push of a leap carries the mascot off a plain fall. */
+const LEAP_UP_PX = 40;
+/** Part of the way sideways done quickly, to clear the portal before the fall; the rest goes evenly. */
+const LEAP_OUT_PX = 120;
+
+/** Point on the leap out of the right edge to the corner: sideways out of the portal first, up a little, then down faster and faster. */
+export function getPointOfLeap(from: Point, progress: number): Point {
+  const out = Math.min(from.x, LEAP_OUT_PX);
+
+  return {
+    x: snap((from.x - out) * (1 - progress) + out * (1 - progress) ** 3),
+    y: snap(from.y * (1 - progress ** 2) - 4 * LEAP_UP_PX * progress * (1 - progress)),
+  };
+}

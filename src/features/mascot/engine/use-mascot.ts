@@ -7,6 +7,7 @@ import {
   getSignDelay,
   getView,
   initialState,
+  isFlying,
 } from "@/features/mascot/engine/machine";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
@@ -28,7 +29,8 @@ interface Mascot {
   view: View;
   grab: (pointer: Point) => void;
   move: (pointer: Point, bounds: Bounds) => void;
-  release: () => void;
+  /** `velocity` is that of the swing, in screen pixels per second. */
+  release: (velocity: Point, bounds: Bounds) => void;
 }
 
 /** Connects the engine to the page: route, scroll, timers and the pointer. */
@@ -39,7 +41,7 @@ export function useMascot(): Mascot {
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const view = getView(state);
-  const looseLegs = view.legs !== null;
+  const flying = isFlying(state);
   const free = !state.active && !state.pending;
 
   useEffect(() => {
@@ -65,17 +67,17 @@ export function useMascot(): Mascot {
   }, [state.active, bodyDelay]);
 
   useEffect(() => {
-    if (!looseLegs || prefersReducedMotion()) return;
+    if (!flying) return;
 
     let last = performance.now();
-    let frame = requestAnimationFrame(function swing(now) {
-      dispatch({ type: "swing", elapsedMs: Math.max(0, now - last) });
+    let frame = requestAnimationFrame(function fly(now) {
+      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last) });
       last = now;
-      frame = requestAnimationFrame(swing);
+      frame = requestAnimationFrame(fly);
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [looseLegs]);
+  }, [flying]);
 
   useEffect(() => {
     if (!free) return;
@@ -98,8 +100,8 @@ export function useMascot(): Mascot {
 
   return {
     view,
-    grab: (pointer) => dispatch({ type: "grab", pointer }),
+    grab: (pointer) => dispatch({ type: "grab", pointer, random: Math.random(), reducedMotion: prefersReducedMotion() }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
-    release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),
+    release: (velocity, bounds) => dispatch({ type: "release", velocity, bounds, reducedMotion: prefersReducedMotion() }),
   };
 }

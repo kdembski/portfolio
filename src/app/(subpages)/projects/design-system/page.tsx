@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
 import Section from "@/features/projects/Section";
-import Gallery, { type GalleryItem } from "@/features/projects/Gallery";
+import Shots from "@/features/projects/Shots";
 import tokensPalette from "@/app/(subpages)/projects/design-system/images/tokens-palette.png";
 import tokensButton from "@/app/(subpages)/projects/design-system/images/tokens-button.png";
 import tokensInput from "@/app/(subpages)/projects/design-system/images/tokens-input.png";
@@ -26,16 +26,6 @@ import playground from "@/app/(subpages)/projects/design-system/images/playgroun
 const project = getProject("design-system");
 
 export const metadata: Metadata = { title: project.title, description: project.summary };
-
-// Screenshot row with a caption; a click on a screenshot opens it full screen.
-function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: string; filled?: boolean }) {
-  return (
-    <figure className="flex flex-col gap-4">
-      <Gallery items={items} filled={filled} />
-      <figcaption className="text-sm text-muted-foreground">{caption}</figcaption>
-    </figure>
-  );
-}
 
 // Token path shown as inline code.
 function Token({ children }: { children: string }) {

@@ -18,8 +18,10 @@ const reduce = createReducer([drag, lookAround]);
 const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
 const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
-const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 } };
-const RELEASE: Action = { type: "release", reducedMotion: false };
+const GRAB: Extract<Action, { type: "grab" }> = { type: "grab", pointer: { x: 1000, y: 700 }, random: 0.5, reducedMotion: false };
+const RELEASE: Extract<Action, { type: "release" }> = { type: "release", velocity: { x: 0, y: 0 }, bounds: BOUNDS, reducedMotion: false };
+const THROW: Action = { ...RELEASE, velocity: { x: -3000, y: 0 } };
+const FLY: Action = { type: "fly", elapsedMs: 16 };
 const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
 const TO_TOP: Action = { type: "scroll", scrolled: false };
 
@@ -101,13 +103,13 @@ test("a grab in flight continues from the current offset", () => {
   const { x, y } = flying.offset;
   assert.ok(x > -300 && x < 0);
 
-  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 } });
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, random: 0.5, reducedMotion: false });
   assert.equal(caught.active?.phase, "loop");
   assert.deepEqual(caught.offset, { x, y });
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
 });
 
-test("release goes home, lands squashed and ends idle", () => {
+test("release goes home, lands, springs up and ends idle", () => {
   let state = reduce(dragged, RELEASE);
   let last = getView(state);
 
@@ -116,20 +118,20 @@ test("release goes home, lands squashed and ends idle", () => {
     state = reduce(state, BODY_TICK);
   }
 
-  assert.equal(last.pose.column, 1);
+  assert.equal(last.pose.column, 2);
   assert.deepEqual(last.offset, { x: 0, y: 0 });
   assert.deepEqual(state.offset, { x: 0, y: 0 });
 });
 
 test("reduced motion release is home immediately", () => {
-  const state = reduce(dragged, { type: "release", reducedMotion: true });
+  const state = reduce(dragged, { ...THROW, reducedMotion: true });
 
   assert.equal(state.active, null);
   assert.deepEqual(state.offset, { x: 0, y: 0 });
 });
 
 test("a second grab while held and a release or move with nothing held change nothing", () => {
-  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 } }), dragged);
+  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 }, random: 0.5, reducedMotion: false }), dragged);
   assert.equal(reduce(initialState, RELEASE), initialState);
   assert.equal(reduce(initialState, moveTo(0, 0)), initialState);
 
@@ -138,26 +140,86 @@ test("a second grab while held and a release or move with nothing held change no
   assert.equal(reduce(flying, moveTo(0, 0)), flying);
 });
 
-test("with reduced motion the legs of a held mascot hang still", () => {
-  const hanging = reduce(dragged, { type: "bodyTick", reducedMotion: true });
+test("a grabbed mascot tucks its legs in, and gets them out before landing", () => {
+  const getColumn = (state: MascotState) => getView(state).pose.column;
+  const columns = [];
+
+  let tucked = dragged;
+  for (; tucked.active?.phase === "enter"; tucked = reduce(tucked, BODY_TICK)) columns.push(getColumn(tucked));
+
+  assert.deepEqual([...columns, getColumn(tucked)], [1, 10, 11, 12, 5]);
+
+  for (let state = reduce(tucked, RELEASE); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
+
+  assert.deepEqual(columns.slice(-7), [6, 13, 13, 2, 2, 1, 2]);
+});
+
+test("a thrown mascot flies on, bounces off the edge, then goes home", () => {
+  // The portal is at the top, out of the way.
+  let state = run(initialState, { ...GRAB, random: 0 }, moveTo(700, 400), THROW);
+  const places = [];
+
+  while (state.thrown) {
+    state = reduce(state, FLY);
+    places.push(state.offset.x);
+  }
+
+  assert.equal(Math.min(...places), BOUNDS.minX);
+  assert.ok(places[places.length - 1] > BOUNDS.minX);
+  assert.equal(state.active?.phase, "exit");
+  assert.deepEqual(settleBody(state).offset, { x: 0, y: 0 });
+});
+
+test("the portal opens for a drag, stays at its height and closes once the mascot is home", () => {
+  assert.deepEqual(getView(initialState).portals, []);
+
+  const opened = getView(dragged).portals;
+  assert.deepEqual(opened.map(({ side, open }) => [side, open]), [["left", true]]);
+
+  const home = settleBody(reduce(dragged, RELEASE));
+  assert.deepEqual(getView(home).portals, [{ ...opened[0], open: false }]);
+  assert.deepEqual(getView(reduce(home, { ...GRAB, random: 0.9 })).portals, opened);
+});
+
+test("a mascot thrown into the portal jumps out of one in the other edge and lands at home", () => {
+  let state = run(initialState, GRAB, moveTo(300, 390), { ...RELEASE, velocity: { x: -4000, y: 0 } });
+  const [{ height }] = getView(state).portals;
+
+  while (state.thrown) state = reduce(state, FLY);
+  assert.deepEqual(getView(state).portals, [{ side: "left", height, open: false }]);
+  assert.ok(state.offset.x > BOUNDS.maxX);
+  assert.equal(reduce(state, GRAB), state);
+  assert.equal(reduce(state, moveTo(0, 0)), state);
+
+  while (state.active?.phase !== "exit") state = reduce(state, FLY);
+  assert.deepEqual(getView(state).portals[1], { side: "right", height, open: true });
+
+  const home = settleBody(state);
+  assert.deepEqual(home.offset, { x: 0, y: 0 });
+  assert.equal(getView(home).portals[1].open, false);
+
+  const [next, ...others] = getView(reduce(home, GRAB)).portals;
+  assert.notEqual(next.height, height);
+  assert.deepEqual(others, []);
+});
+
+test("with reduced motion there is no portal", () => {
+  assert.deepEqual(getView(reduce(initialState, { ...GRAB, reducedMotion: true })).portals, []);
+});
+
+test("a thrown mascot can be caught in flight", () => {
+  const flying = run(dragged, THROW, FLY, FLY);
+  assert.equal(reduce(flying, moveTo(0, 0)), flying);
+
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, random: 0.5, reducedMotion: false });
+  assert.equal(caught.thrown, null);
+  assert.equal(reduce(caught, FLY), caught);
+  assert.deepEqual(reduce(caught, moveTo(530, 500)).offset, { x: flying.offset.x + 30, y: flying.offset.y });
+});
+
+test("with reduced motion a held mascot keeps its pose", () => {
+  const hanging = run(initialState, { type: "grab", pointer: { x: 0, y: 0 }, random: 0.5, reducedMotion: true });
 
   assert.equal(getView(hanging).pose.column, 5);
   assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);
-});
-
-test("the legs swing with the drag and the flight, and are part of the sprite otherwise", () => {
-  const swing: Action = { type: "swing", elapsedMs: 16 };
-
-  assert.equal(getView(initialState).legs, null);
-  assert.equal(reduce(initialState, swing), initialState);
-
-  const swung = reduce(dragged, swing);
-  assert.ok((getView(swung).legs?.x ?? 0) > 0);
-
-  const flying = run(swung, RELEASE, ...Array(6).fill([BODY_TICK, swing]).flat());
-  assert.ok(getView(flying).legs);
-
-  const home = settleBody(flying);
-  assert.equal(getView(home).legs, null);
-  assert.equal(getView(reduce(home, GRAB)).legs?.x, 0);
 });
