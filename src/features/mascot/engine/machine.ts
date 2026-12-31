@@ -1,6 +1,7 @@
-import { flyOn, startThrow, type Throw } from "@/features/mascot/engine/throw";
+import { flyOn, HOLE_DEPTH_PX, startThrow, type Throw } from "@/features/mascot/engine/throw";
 import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
 import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
+import { getHoleOffset, pickHoleHeight } from "@/features/mascot/hole/height";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 const PHASES = ["enter", "loop", "exit"] as const;
@@ -31,6 +32,8 @@ export interface MascotState {
   releasedFrom: Point;
   /** The flight of a thrown mascot, before it heads home. */
   thrown: Throw | null;
+  /** Height of the hole, kept between the drags; null until the first one. */
+  holeHeight: number | null;
 }
 
 export type Action =
@@ -41,10 +44,10 @@ export type Action =
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
   | { type: "idle"; now: number; random: number }
-  | { type: "grab"; pointer: Point; reducedMotion: boolean }
+  | { type: "grab"; pointer: Point; random: number; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
   | { type: "release"; velocity: Point; bounds: Bounds; reducedMotion: boolean }
-  | { type: "fly"; elapsedMs: number };
+  | { type: "fly"; elapsedMs: number; random: number };
 
 const HOME: Point = { x: 0, y: 0 };
 
@@ -60,6 +63,7 @@ export const initialState: MascotState = {
   grip: HOME,
   releasedFrom: HOME,
   thrown: null,
+  holeHeight: null,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -93,6 +97,7 @@ export function getView(state: MascotState): View {
     offset: state.offset,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
+    hole: state.holeHeight === null ? null : { height: state.holeHeight, open: state.active?.behavior.until === "release" },
   };
 }
 
@@ -247,7 +252,10 @@ export function createReducer(behaviors: Behavior[]) {
         // Caught in flight, the mascot is in its held pose already.
         const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
-        return { ...next, active, grip };
+        // With reduced motion there are no throws, so nothing to aim at.
+        const holeHeight = action.reducedMotion ? null : (state.holeHeight ?? pickHoleHeight(action.random, null));
+
+        return { ...next, active, grip, holeHeight };
       }
       case "move": {
         if (!isHeld(state)) return state;
@@ -260,7 +268,9 @@ export function createReducer(behaviors: Behavior[]) {
         if (!isHeld(state)) return state;
         if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
 
-        const thrown = startThrow(state.offset, action.velocity, action.bounds);
+        const { velocity, bounds } = action;
+        const holeY = state.holeHeight === null ? null : getHoleOffset(state.holeHeight, bounds);
+        const thrown = startThrow(state.offset, velocity, bounds, holeY);
 
         return thrown ? { ...state, thrown } : goHome(state);
       }
@@ -269,7 +279,19 @@ export function createReducer(behaviors: Behavior[]) {
 
         const thrown = flyOn(state.thrown, action.elapsedMs);
 
-        return thrown ? { ...state, thrown, offset: moveWithin(thrown.place, thrown.bounds) } : goHome({ ...state, thrown });
+        const { bounds, scored } = state.thrown;
+        const outside = bounds.minX - HOLE_DEPTH_PX;
+        if (thrown) {
+          const offset = moveWithin(thrown.place, thrown.scored ? { ...bounds, minX: outside } : bounds);
+
+          return { ...state, thrown, offset };
+        }
+        if (!scored) return goHome({ ...state, thrown });
+
+        // The hole moves while the mascot is out of sight, and the mascot comes back through it.
+        const holeHeight = pickHoleHeight(action.random, state.holeHeight);
+
+        return goHome({ ...state, thrown, holeHeight, offset: { x: outside, y: getHoleOffset(holeHeight, bounds) } });
       }
     }
   };

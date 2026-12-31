@@ -1,4 +1,4 @@
-/* Fills of mascot.svg and sign.svg. */
+/* Fills of mascot.svg, sign.svg and the hole. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -12,6 +12,8 @@
   --sign-grain: oklch(60.2% 0.093 63.3);
   --sign-arrow: oklch(96.8% 0.033 83.7);
   --sign-shadow: oklch(36% 0.06 50);
+  --hole-rim: oklch(70% 0.015 286);
+  --hole-inside: oklch(22% 0.01 286);
 }
 
 :root.dark {
@@ -19,6 +21,8 @@
   --sign-board: oklch(71% 0.099 65.4);
   --sign-grain: oklch(62.5% 0.093 63.3);
   --sign-arrow: oklch(98.5% 0.02 83.7);
+  --hole-rim: oklch(50% 0.015 286);
+  --hole-inside: oklch(8% 0.005 286);
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */

@@ -66,4 +66,6 @@ export interface View {
   arm: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;
+  /** The hole to throw the mascot into: 0 is the top of the window, 1 the bottom. Closed: it is on its way out. */
+  hole: { height: number; open: boolean } | null;
 }

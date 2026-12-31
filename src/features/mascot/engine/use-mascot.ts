@@ -70,7 +70,7 @@ export function useMascot(): Mascot {
 
     let last = performance.now();
     let frame = requestAnimationFrame(function fly(now) {
-      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last) });
+      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last), random: Math.random() });
       last = now;
       frame = requestAnimationFrame(fly);
     });
@@ -99,7 +99,7 @@ export function useMascot(): Mascot {
 
   return {
     view,
-    grab: (pointer) => dispatch({ type: "grab", pointer, reducedMotion: prefersReducedMotion() }),
+    grab: (pointer) => dispatch({ type: "grab", pointer, random: Math.random(), reducedMotion: prefersReducedMotion() }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
     release: (velocity, bounds) => dispatch({ type: "release", velocity, bounds, reducedMotion: prefersReducedMotion() }),
   };

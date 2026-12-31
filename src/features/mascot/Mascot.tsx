@@ -6,6 +6,7 @@ import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import { getSwing, getSwingVelocity, type PointerSample } from "@/features/mascot/engine/throw";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
+import Hole from "@/features/mascot/hole/Hole";
 import { ARM_LENGTH } from "@/features/mascot/sign/frames";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
@@ -40,7 +41,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
-  const { pose, offset, arm, sign } = view;
+  const { pose, offset, arm, sign, hole } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
@@ -84,52 +85,55 @@ export default function Mascot() {
   }
 
   return (
-    // -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
-    // left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge.
-    <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
-        style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
-      >
-        {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-        <svg aria-hidden width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
-          <use href={`${signSprite.src}#sign`} />
-        </svg>
-      </button>
-      <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
-        {/* Arm: over the post, behind the body. */}
-        <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-          <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
-        </svg>
-        <div className="relative size-15 overflow-hidden">
-          <svg aria-hidden width={840} height={60} viewBox="0 0 280 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
-            <use href={`${mascot.src}#mascot`} />
-          </svg>
-        </div>
-        {/* Eyelids over the eye pixels (cols 5-6 and 13-14, rows 10-11 of the 20px sprite). */}
-        <svg
-          aria-hidden
-          viewBox="0 0 20 20"
-          shapeRendering="crispEdges"
-          className="absolute inset-0 size-full"
-          style={{ translate: `${pose.faceX * SPRITE_PX}px ${pose.faceY * SPRITE_PX}px` }}
+    <>
+      {hole && <Hole key={hole.height} {...hole} />}
+      {/* -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
+          left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge. */}
+      <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
+          style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
-          <g className="fill-(--mascot-body) motion-safe:animate-[blink_4.5s_infinite]" style={{ transformBox: "fill-box", transformOrigin: "top" }}>
-            <rect x="5" y="10" width="2" height="2" />
-            <rect x="13" y="10" width="2" height="2" />
-          </g>
-        </svg>
-        {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button. */}
-        <div
-          className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3.75 cursor-grab touch-none select-none active:cursor-grabbing"
-          onPointerDown={press}
-          onPointerMove={pull}
-          onLostPointerCapture={letGo}
-        />
+          {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
+          <svg aria-hidden width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
+            <use href={`${signSprite.src}#sign`} />
+          </svg>
+        </button>
+        <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
+          {/* Arm: over the post, behind the body. */}
+          <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
+            <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
+          </svg>
+          <div className="relative size-15 overflow-hidden">
+            <svg aria-hidden width={840} height={60} viewBox="0 0 280 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
+              <use href={`${mascot.src}#mascot`} />
+            </svg>
+          </div>
+          {/* Eyelids over the eye pixels (cols 5-6 and 13-14, rows 10-11 of the 20px sprite). */}
+          <svg
+            aria-hidden
+            viewBox="0 0 20 20"
+            shapeRendering="crispEdges"
+            className="absolute inset-0 size-full"
+            style={{ translate: `${pose.faceX * SPRITE_PX}px ${pose.faceY * SPRITE_PX}px` }}
+          >
+            <g className="fill-(--mascot-body) motion-safe:animate-[blink_4.5s_infinite]" style={{ transformBox: "fill-box", transformOrigin: "top" }}>
+              <rect x="5" y="10" width="2" height="2" />
+              <rect x="13" y="10" width="2" height="2" />
+            </g>
+          </svg>
+          {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button. */}
+          <div
+            className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3.75 cursor-grab touch-none select-none active:cursor-grabbing"
+            onPointerDown={press}
+            onPointerMove={pull}
+            onLostPointerCapture={letGo}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

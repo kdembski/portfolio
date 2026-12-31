@@ -75,6 +75,19 @@ test("a throw straight up does not end at its top", () => {
   assert.ok(place.y > BOUNDS.maxY - 20 && velocity.y > 0, `${place.y}, ${velocity.y}`);
 });
 
+test("the hole takes the mascot at its height only, however fast it flies", () => {
+  const isScored = (holeY: number, x: number) => {
+    let next = startThrow(START, { x, y: 0 }, BOUNDS, holeY);
+    for (let step = 0; next && !next.scored && next.velocity.x < 0; step++) next = flyOn(next, 16);
+
+    return next?.scored ?? false;
+  };
+
+  assert.equal(isScored(START.y, -4000), true);
+  assert.equal(isScored(START.y, -60_000), true);
+  assert.equal(isScored(START.y - 200, -4000), false);
+});
+
 test("an edge turns the mascot back slower and squashes it for a moment", () => {
   const flight = fly({ x: 0, y: -2500 });
   const hit = flight.findIndex(({ impact }) => impact !== null);

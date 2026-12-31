@@ -1,5 +1,6 @@
 import { BALL_FLAT, BALL_TALL } from "@/features/mascot/engine/poses";
 import type { Bounds, Point, Pose } from "@/features/mascot/engine/types";
+import { fitsHole } from "@/features/mascot/hole/height";
 
 /** Where the pointer was and when, in milliseconds. */
 export interface PointerSample extends Point {
@@ -12,6 +13,10 @@ export interface Throw {
   place: Point;
   velocity: Point;
   bounds: Bounds;
+  /** Vertical offset that leads into the hole in the left edge; null: there is no hole. */
+  holeY: number | null;
+  /** In the hole, on the way out of the window. */
+  scored: boolean;
   /** Shape after hitting an edge, until it springs back. */
   impact: { pose: Pose; leftMs: number } | null;
 }
@@ -50,6 +55,10 @@ const ROLL_DRAG = 3;
 const BOUNCE = 0.65;
 
 const IMPACT_MS = 80;
+
+/** Way through the hole until the mascot is out of sight, and the least speed on it. */
+export const HOLE_DEPTH_PX = 60;
+const MIN_HOLE_SPEED = 600;
 
 /** Longest step of the flight, for example after a hidden tab. */
 const MAX_STEP_MS = 50;
@@ -94,13 +103,13 @@ export function getSwingVelocity(samples: PointerSample[], now: number): Point {
 }
 
 /** The flight after a release; null when the swing was too weak. */
-export function startThrow(place: Point, velocity: Point, bounds: Bounds): Throw | null {
+export function startThrow(place: Point, velocity: Point, bounds: Bounds, holeY: number | null = null): Throw | null {
   const speed = Math.hypot(velocity.x, velocity.y);
   if (speed < MIN_THROW_SPEED) return null;
 
   const share = (speed / EVEN_SWING_SPEED) ** SWING_POWER;
 
-  return { place, velocity: { x: velocity.x * share, y: velocity.y * share }, bounds, impact: null };
+  return { place, velocity: { x: velocity.x * share, y: velocity.y * share }, bounds, holeY, scored: false, impact: null };
 }
 
 function flyAlong(place: number, velocity: number, min: number, max: number, seconds: number) {
@@ -110,21 +119,43 @@ function flyAlong(place: number, velocity: number, min: number, max: number, sec
   return { place: Math.min(Math.max(next, min), max), velocity: hit ? -velocity * BOUNCE : velocity, hit };
 }
 
-/** Moves the thrown mascot: it falls, bounces off the edges and rolls on the floor; null once it stops there. */
-export function flyOn({ place, velocity, bounds, impact }: Throw, elapsedMs: number): Throw | null {
+/** Whether the mascot reaches the left edge at the height of the hole in this step. */
+function hitsHole({ place, bounds, holeY }: Throw, stepX: number, stepY: number) {
+  if (holeY === null || stepX >= 0 || place.x + stepX >= bounds.minX) return false;
+
+  return fitsHole(place.y + stepY * ((bounds.minX - place.x) / stepX), holeY);
+}
+
+/** Carries the mascot straight through the hole; null once it is out of sight. */
+function passHole(thrown: Throw, seconds: number): Throw | null {
+  const { place, velocity, bounds } = thrown;
+  const x = place.x + Math.min(velocity.x, -MIN_HOLE_SPEED) * seconds;
+
+  return x > bounds.minX - HOLE_DEPTH_PX ? { ...thrown, place: { x, y: place.y } } : null;
+}
+
+/** Moves the thrown mascot: it falls, bounces off the edges and rolls on the floor; null once it stops there or is through the hole. */
+export function flyOn(thrown: Throw, elapsedMs: number): Throw | null {
+  const { place, velocity, bounds, impact } = thrown;
   const seconds = Math.min(elapsedMs, MAX_STEP_MS) / 1000;
+  if (thrown.scored) return passHole(thrown, seconds);
+
   const rolling = place.y === bounds.maxY && velocity.y === 0;
   const kept = Math.exp(-(rolling ? ROLL_DRAG : AIR_DRAG) * seconds);
   const x = flyAlong(place.x, velocity.x * kept, bounds.minX, bounds.maxX, seconds);
   const y = flyAlong(place.y, velocity.y * kept + GRAVITY * seconds, bounds.minY, bounds.maxY, seconds);
 
+  if (hitsHole(thrown, velocity.x * kept * seconds, y.place - place.y)) {
+    return { ...thrown, place: { x: bounds.minX, y: thrown.holeY ?? y.place }, scored: true, impact: null };
+  }
+
   const grounded = y.hit && y.velocity < 0 && y.velocity > -MIN_BOUNCE_SPEED;
   if (grounded && Math.abs(x.velocity) < END_SPEED) return null;
 
   const next = {
+    ...thrown,
     place: { x: x.place, y: y.place },
     velocity: { x: x.velocity, y: grounded ? 0 : y.velocity },
-    bounds,
   };
   if (x.hit || (y.hit && !grounded)) return { ...next, impact: { pose: x.hit ? BALL_TALL : BALL_FLAT, leftMs: IMPACT_MS } };
 

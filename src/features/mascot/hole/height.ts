@@ -1,0 +1,30 @@
+import type { Bounds } from "@/features/mascot/engine/types";
+
+/** Heights of the hole: 0 is the top of the window, 1 the bottom. Neither the floor nor the ceiling leads into it. */
+const HIGHEST = 0.15;
+const LOWEST = 0.85;
+const RANGE = LOWEST - HIGHEST;
+
+/** A moved hole is at least this far from its previous height. */
+const MIN_MOVE = 0.15;
+
+/** How far off the middle of the hole the mascot still gets in, in screen pixels. */
+const TOLERANCE_PX = 36;
+
+/** Random height of the hole, away from the previous one; `random` is in [0, 1). */
+export function pickHoleHeight(random: number, previous: number | null): number {
+  if (previous === null) return HIGHEST + random * RANGE;
+
+  const move = MIN_MOVE + random * (RANGE - 2 * MIN_MOVE);
+
+  return HIGHEST + ((previous - HIGHEST + move) % RANGE);
+}
+
+/** Vertical offset of a mascot in the middle of the hole. */
+export function getHoleOffset(height: number, { minY }: Bounds): number {
+  return minY * (1 - height);
+}
+
+export function fitsHole(y: number, holeY: number): boolean {
+  return Math.abs(y - holeY) <= TOLERANCE_PX;
+}
