@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
 import Section from "@/features/projects/Section";
+import Shots from "@/features/projects/Shots";
+import dealAlert from "@/app/(subpages)/projects/price-monitor/images/deal-alert.png";
+import allegroOffer from "@/app/(subpages)/projects/price-monitor/images/allegro-offer.png";
 
 const project = getProject("price-monitor");
 
@@ -109,6 +112,13 @@ export default function PriceMonitor() {
           server secrets, so instructions hidden on a scraped page cannot run anything or leak data. Every check is logged with its
           sources and reasoning, which makes wrong verdicts easy to trace and the prompts possible to improve.
         </p>
+        <Shots
+          items={[
+            { src: dealAlert, alt: "Discord alert with a maybe verdict for a marker set: Amazon prices in five countries, the estimated value in Poland and two matched Allegro offers" },
+            { src: allegroOffer, alt: "Allegro offer for the same marker set at 119 PLN" },
+          ]}
+          caption="A Discord alert for a marker set at 44.89 PLN, valued at 125.20 PLN, and one of the Allegro offers behind the valuation."
+        />
       </Section>
 
       <Section title="Admin panel">
