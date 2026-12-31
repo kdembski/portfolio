@@ -19,7 +19,7 @@ function swingAlong(...places: number[]) {
 }
 
 test("the velocity comes from the end of the swing", () => {
-  assert.equal(Math.round(swingAlong(0, 40, 80, 120, 160, 200)), 2000);
+  assert.equal(Math.round(swingAlong(0, 60, 120, 180, 240, 300)), 3000);
   assert.ok(swingAlong(0, 10, 20, 30, 40, 80, 120, 160, 200) > swingAlong(0, 40, 80, 120, 160, 170, 180, 190, 200));
 });
 
