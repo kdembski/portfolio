@@ -18,7 +18,7 @@ const reduce = createReducer([drag, lookAround]);
 const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
 const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
-const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 } };
+const GRAB: Action = { type: "grab", pointer: { x: 1000, y: 700 }, reducedMotion: false };
 const RELEASE: Action = { type: "release", reducedMotion: false };
 const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
 const TO_TOP: Action = { type: "scroll", scrolled: false };
@@ -101,7 +101,7 @@ test("a grab in flight continues from the current offset", () => {
   const { x, y } = flying.offset;
   assert.ok(x > -300 && x < 0);
 
-  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 } });
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, reducedMotion: false });
   assert.equal(caught.active?.phase, "loop");
   assert.deepEqual(caught.offset, { x, y });
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
@@ -129,7 +129,7 @@ test("reduced motion release is home immediately", () => {
 });
 
 test("a second grab while held and a release or move with nothing held change nothing", () => {
-  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 } }), dragged);
+  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 }, reducedMotion: false }), dragged);
   assert.equal(reduce(initialState, RELEASE), initialState);
   assert.equal(reduce(initialState, moveTo(0, 0)), initialState);
 
@@ -138,8 +138,20 @@ test("a second grab while held and a release or move with nothing held change no
   assert.equal(reduce(flying, moveTo(0, 0)), flying);
 });
 
+test("a grabbed mascot tucks its legs in, and gets them out before landing", () => {
+  const getColumn = (state: MascotState) => getView(state).pose.column;
+  const tucked = run(dragged, BODY_TICK, BODY_TICK);
+
+  assert.deepEqual([dragged, reduce(dragged, BODY_TICK), tucked].map(getColumn), [10, 11, 5]);
+
+  const columns = [];
+  for (let state = reduce(tucked, RELEASE); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
+
+  assert.deepEqual(columns.slice(-6), [6, 13, 13, 12, 12, 1]);
+});
+
 test("with reduced motion a held mascot keeps its pose", () => {
-  const hanging = reduce(dragged, { type: "bodyTick", reducedMotion: true });
+  const hanging = run(initialState, { type: "grab", pointer: { x: 0, y: 0 }, reducedMotion: true });
 
   assert.equal(getView(hanging).pose.column, 5);
   assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);

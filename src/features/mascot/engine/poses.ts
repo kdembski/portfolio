@@ -14,3 +14,8 @@ export const FLY: Pose = { column: 6, faceX: 0, faceY: -2 };
 export const CALL_LISTEN: Pose = { column: 7, faceX: -2, faceY: 0 };
 export const CALL_TALK: Pose = { column: 8, faceX: -2, faceY: 0 };
 export const CALL_NOD: Pose = { column: 9, faceX: -2, faceY: 1 };
+/** Between standing and the ball: the legs half in, then almost in. */
+export const TUCK_HALF: Pose = { column: 10, faceX: 0, faceY: -1 };
+export const TUCK_DEEP: Pose = { column: 11, faceX: 0, faceY: -2 };
+export const FLY_TUCK_HALF: Pose = { column: 12, faceX: 0, faceY: -1 };
+export const FLY_TUCK_DEEP: Pose = { column: 13, faceX: 0, faceY: -2 };

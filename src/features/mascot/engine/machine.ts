@@ -38,7 +38,7 @@ export type Action =
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
   | { type: "idle"; now: number; random: number }
-  | { type: "grab"; pointer: Point }
+  | { type: "grab"; pointer: Point; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
   | { type: "release"; reducedMotion: boolean };
 
@@ -230,8 +230,11 @@ export function createReducer(behaviors: Behavior[]) {
         if (next === state) return state;
 
         const { offset } = state;
+        const caught = state.active?.behavior === next.active?.behavior;
+        // Caught in flight, the mascot is in its held pose already.
+        const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
-        return { ...next, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
+        return { ...next, active, grip: { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y } };
       }
       case "move": {
         if (!isHeld(state)) return state;

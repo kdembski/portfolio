@@ -84,7 +84,7 @@ export function useMascot(): Mascot {
 
   return {
     view,
-    grab: (pointer) => dispatch({ type: "grab", pointer }),
+    grab: (pointer) => dispatch({ type: "grab", pointer, reducedMotion: prefersReducedMotion() }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
     release: () => dispatch({ type: "release", reducedMotion: prefersReducedMotion() }),
   };

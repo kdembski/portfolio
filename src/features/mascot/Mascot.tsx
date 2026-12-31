@@ -102,7 +102,7 @@ export default function Mascot() {
           <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
         </svg>
         <div className="relative size-15 overflow-hidden">
-          <svg aria-hidden width={600} height={60} viewBox="0 0 200 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
+          <svg aria-hidden width={840} height={60} viewBox="0 0 280 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
             <use href={`${mascot.src}#mascot`} />
           </svg>
         </div>
