@@ -13,26 +13,33 @@ const SHADES = ["rim", "ring", "core"] as const;
 
 type Shade = (typeof SHADES)[number];
 
-function getShade(x: number, y: number, frame: number): Shade | null {
+interface Pixel {
+  shade: Shade | null;
+  /** On the rim's half at the edge of the window, which covers a mascot passing through. */
+  front: boolean;
+}
+
+function getPixel(x: number, y: number, frame: number): Pixel {
   const across = (x + 0.5) / (WIDTH / 2) - 1;
   const down = (y + 0.5) / (HEIGHT / 2) - 1;
   const radius = Math.hypot(across, down);
-  if (radius > 1) return null;
-  if (radius > 1 - RIM) return "rim";
+  if (radius > 1) return { shade: null, front: false };
+  if (radius > 1 - RIM) return { shade: "rim", front: across < 0 };
 
-  return (radius / (1 - RIM) + frame / FRAMES) % 1 < RING ? "ring" : "core";
+  return { shade: (radius / (1 - RIM) + frame / FRAMES) % 1 < RING ? "ring" : "core", front: false };
 }
 
-function getPath(shade: Shade) {
+function getPath(isDrawn: (pixel: Pixel) => boolean) {
   let path = "";
 
   for (let y = 0; y < HEIGHT; y++) {
     for (let x = 0; x < WIDTH * FRAMES; x++) {
-      if (getShade(x % WIDTH, y, Math.floor(x / WIDTH)) === shade) path += `M${x} ${y}h1v1h-1z`;
+      if (isDrawn(getPixel(x % WIDTH, y, Math.floor(x / WIDTH)))) path += `M${x} ${y}h1v1h-1z`;
     }
   }
 
   return path;
 }
 
-export const SHADE_PATHS = SHADES.map((shade) => ({ shade, path: getPath(shade) }));
+export const SHADE_PATHS = SHADES.map((shade) => ({ shade, path: getPath((pixel) => pixel.shade === shade) }));
+export const FRONT_PATH = getPath(({ front }) => front);

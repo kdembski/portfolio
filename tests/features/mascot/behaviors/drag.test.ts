@@ -21,7 +21,7 @@ const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
 const GRAB: Extract<Action, { type: "grab" }> = { type: "grab", pointer: { x: 1000, y: 700 }, random: 0.5, reducedMotion: false };
 const RELEASE: Extract<Action, { type: "release" }> = { type: "release", velocity: { x: 0, y: 0 }, bounds: BOUNDS, reducedMotion: false };
 const THROW: Action = { ...RELEASE, velocity: { x: -3000, y: 0 } };
-const FLY: Action = { type: "fly", elapsedMs: 16, random: 0 };
+const FLY: Action = { type: "fly", elapsedMs: 16 };
 const SCROLL_DOWN: Action = { type: "scroll", scrolled: true };
 const TO_TOP: Action = { type: "scroll", scrolled: false };
 

@@ -71,7 +71,7 @@ export function useMascot(): Mascot {
 
     let last = performance.now();
     let frame = requestAnimationFrame(function fly(now) {
-      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last), random: Math.random() });
+      dispatch({ type: "fly", elapsedMs: Math.max(0, now - last) });
       last = now;
       frame = requestAnimationFrame(fly);
     });

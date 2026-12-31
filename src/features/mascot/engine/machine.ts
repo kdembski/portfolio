@@ -50,7 +50,7 @@ export type Action =
   | { type: "grab"; pointer: Point; random: number; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
   | { type: "release"; velocity: Point; bounds: Bounds; reducedMotion: boolean }
-  | { type: "fly"; elapsedMs: number; random: number };
+  | { type: "fly"; elapsedMs: number };
 
 const HOME: Point = { x: 0, y: 0 };
 
@@ -277,7 +277,9 @@ export function createReducer(behaviors: Behavior[]) {
         const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
         // With reduced motion there are no throws, so nothing to aim at.
-        const portalHeight = action.reducedMotion ? null : (state.portalHeight ?? pickPortalHeight(action.random, null));
+        const moves = state.warp !== null || state.portalHeight === null;
+        const nextHeight = moves ? pickPortalHeight(action.random, state.portalHeight) : state.portalHeight;
+        const portalHeight = action.reducedMotion ? null : nextHeight;
 
         return { ...next, active, grip, portalHeight, warp: null };
       }
@@ -303,9 +305,8 @@ export function createReducer(behaviors: Behavior[]) {
 
         if (state.warp) {
           const warp = warpOn(state.warp, action.elapsedMs);
-          if (warp.leftMs > 0) return { ...state, warp };
 
-          return goHome({ ...state, warp, portalHeight: pickPortalHeight(action.random, state.portalHeight) });
+          return warp.leftMs > 0 ? { ...state, warp } : goHome({ ...state, warp });
         }
         if (!state.thrown) return state;
 
