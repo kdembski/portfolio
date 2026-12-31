@@ -39,7 +39,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
-  const { pose, offset, legs, arm, sign } = view;
+  const { pose, offset, arm, sign } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean } | null>(null);
@@ -101,12 +101,6 @@ export default function Mascot() {
         <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
           <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
         </svg>
-        {/* Legs in the air: one stiff block that slides sideways under the body. */}
-        {legs !== null && (
-          <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-            <path className="fill-(--mascot-body)" d={`M${4 + Math.round(legs)} 16h3v4h-3zm9 0h3v4h-3z`} />
-          </svg>
-        )}
         <div className="relative size-15 overflow-hidden">
           <svg aria-hidden width={600} height={60} viewBox="0 0 200 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
             <use href={`${mascot.src}#mascot`} />

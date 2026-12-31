@@ -138,26 +138,9 @@ test("a second grab while held and a release or move with nothing held change no
   assert.equal(reduce(flying, moveTo(0, 0)), flying);
 });
 
-test("with reduced motion the legs of a held mascot hang still", () => {
+test("with reduced motion a held mascot keeps its pose", () => {
   const hanging = reduce(dragged, { type: "bodyTick", reducedMotion: true });
 
   assert.equal(getView(hanging).pose.column, 5);
   assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);
-});
-
-test("the legs swing with the drag and the flight, and are part of the sprite otherwise", () => {
-  const swing: Action = { type: "swing", elapsedMs: 16 };
-
-  assert.equal(getView(initialState).legs, null);
-  assert.equal(reduce(initialState, swing), initialState);
-
-  const swung = reduce(dragged, swing);
-  assert.ok((getView(swung).legs ?? 0) > 0);
-
-  const flying = run(swung, RELEASE, ...Array(6).fill([BODY_TICK, swing]).flat());
-  assert.notEqual(getView(flying).legs, null);
-
-  const home = settleBody(flying);
-  assert.equal(getView(home).legs, null);
-  assert.equal(getView(reduce(home, GRAB)).legs, 0);
 });

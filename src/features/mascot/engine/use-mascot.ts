@@ -39,7 +39,6 @@ export function useMascot(): Mascot {
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const view = getView(state);
-  const looseLegs = view.legs !== null;
   const free = !state.active && !state.pending;
 
   useEffect(() => {
@@ -63,19 +62,6 @@ export function useMascot(): Mascot {
 
     return () => clearTimeout(timer);
   }, [state.active, bodyDelay]);
-
-  useEffect(() => {
-    if (!looseLegs || prefersReducedMotion()) return;
-
-    let last = performance.now();
-    let frame = requestAnimationFrame(function swing(now) {
-      dispatch({ type: "swing", elapsedMs: Math.max(0, now - last) });
-      last = now;
-      frame = requestAnimationFrame(swing);
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [looseLegs]);
 
   useEffect(() => {
     if (!free) return;

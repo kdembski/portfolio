@@ -1,4 +1,3 @@
-import { LEGS_AT_REST, swingLegs, type Legs } from "@/features/mascot/engine/legs";
 import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
 import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
@@ -29,7 +28,6 @@ export interface MascotState {
   /** What to add to the pointer to get the offset while the mascot is held. */
   grip: Point;
   releasedFrom: Point;
-  legs: Legs;
 }
 
 export type Action =
@@ -42,8 +40,7 @@ export type Action =
   | { type: "idle"; now: number; random: number }
   | { type: "grab"; pointer: Point }
   | { type: "move"; pointer: Point; bounds: Bounds }
-  | { type: "release"; reducedMotion: boolean }
-  | { type: "swing"; elapsedMs: number };
+  | { type: "release"; reducedMotion: boolean };
 
 const HOME: Point = { x: 0, y: 0 };
 
@@ -58,7 +55,6 @@ export const initialState: MascotState = {
   offset: HOME,
   grip: HOME,
   releasedFrom: HOME,
-  legs: LEGS_AT_REST,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -84,17 +80,12 @@ export function getBodyDelay(state: MascotState): number | null {
   return state.active && getBodyFrame(state.active).ms;
 }
 
-function hasLooseLegs({ active }: MascotState) {
-  return active !== null && getBodyFrame(active).pose.looseLegs === true;
-}
-
 export function getView(state: MascotState): View {
   const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
 
   return {
     pose: state.active ? getBodyFrame(state.active).pose : pose,
     offset: state.offset,
-    legs: hasLooseLegs(state) ? state.legs.x : null,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
   };
@@ -135,7 +126,6 @@ function start(state: MascotState, behavior: Behavior): MascotState {
     active: enterPhase(behavior, "enter"),
     pending: null,
     signGoal: staysAway ? AWAY : PLANTED,
-    legs: hasLooseLegs(state) ? state.legs : LEGS_AT_REST,
   };
 }
 
@@ -249,13 +239,6 @@ export function createReducer(behaviors: Behavior[]) {
         const { pointer, bounds } = action;
 
         return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, bounds) };
-      }
-      case "swing": {
-        if (!hasLooseLegs(state)) return state;
-
-        const legs = swingLegs(state.legs, state.offset.x, action.elapsedMs);
-
-        return legs === state.legs ? state : { ...state, legs };
       }
       case "release": {
         if (!isHeld(state)) return state;
