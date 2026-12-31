@@ -34,6 +34,14 @@ test("a weak swing is no throw, a stronger one flies longer", () => {
   assert.ok(fly({ x: 2500, y: 0 }).length > fly({ x: 800, y: 0 }).length);
 });
 
+test("a weak swing throws slower than the pointer moved, a strong one faster, up to a limit", () => {
+  const getSpeed = (x: number) => startThrow(START, { x, y: 0 }, BOUNDS)!.velocity.x;
+
+  assert.ok(getSpeed(600) < 500);
+  assert.ok(getSpeed(3000) > 5000);
+  assert.equal(Math.round(getSpeed(60_000)), 9000);
+});
+
 test("even the hardest throw ends soon and stays inside the bounds", () => {
   const flight = fly({ x: 60_000, y: -45_000 });
 
