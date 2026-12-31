@@ -7,7 +7,7 @@ import { getSwing, getSwingVelocity, type PointerSample } from "@/features/masco
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import Portal from "@/features/mascot/portal/Portal";
-import { ARM_LENGTH } from "@/features/mascot/sign/frames";
+import { ARM_LENGTH, SIGN } from "@/features/mascot/sign/frames";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
 import "@/features/mascot/mascot.css";
@@ -18,12 +18,12 @@ const HIDDEN_ARM = 9;
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
-/** Groups of sign.svg, bottom to top: the post covers the glow of the board. */
+/** Groups of sign.svg, bottom to top: the post covers the glow of the board. The neon is lit only on the open sign. */
 const SIGN_LAYERS = [
-  { id: "board", light: "drop-shadow-[0_0_5px_var(--sign-frame)]" },
-  { id: "upper-arrow", light: "motion-safe:animate-[neon-flicker_14s_step-end_infinite]" },
-  { id: "lower-arrow", light: "motion-safe:animate-[neon-flicker_14s_step-end_-7s_infinite]" },
-  { id: "post", light: "" },
+  { id: "board", lit: "drop-shadow-[0_0_5px_var(--sign-frame)]", unlit: "brightness-40" },
+  { id: "upper-arrow", lit: "motion-safe:animate-[neon-flicker_14s_step-end_infinite]", unlit: "brightness-40" },
+  { id: "lower-arrow", lit: "motion-safe:animate-[neon-flicker_14s_step-end_-7s_infinite]", unlit: "brightness-40" },
+  { id: "post", lit: "", unlit: "" },
 ];
 
 /** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
@@ -106,8 +106,8 @@ export default function Mascot() {
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-          {SIGN_LAYERS.map(({ id, light }) => (
-            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${light}`}>
+          {SIGN_LAYERS.map(({ id, lit, unlit }) => (
+            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${sign?.column === SIGN.open ? lit : unlit}`}>
               <svg width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
                 <use href={`${signSprite.src}#${id}`} />
               </svg>

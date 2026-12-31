@@ -2,7 +2,7 @@ import { IDLE, SQUASH, STRETCH } from "@/features/mascot/engine/poses";
 import type { SignFrame } from "@/features/mascot/engine/types";
 
 /** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back. */
-const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6 };
+export const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6 };
 
 /** Arm length with the hand fully out, in sprite pixels. */
 export const ARM_LENGTH = 14;
