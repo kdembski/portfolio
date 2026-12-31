@@ -18,6 +18,12 @@ const HIDDEN_ARM = 9;
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
+/** Groups of sign.svg, bottom to top: the post covers the glow of the board. */
+const SIGN_LAYERS = [
+  { id: "board", glow: "drop-shadow-[0_0_5px_var(--sign-frame)]" },
+  { id: "post", glow: "" },
+];
+
 /** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
 function getArmPath(arm: number, drop: number) {
   return Array.from({ length: arm }, (_, index) => {
@@ -94,13 +100,17 @@ export default function Mascot() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden drop-shadow-[0_0_5px_var(--sign-frame)] ${sign ? "" : "invisible"}`}
+          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer ${sign ? "" : "invisible"}`}
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-          <svg aria-hidden width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
-            <use href={`${signSprite.src}#sign`} />
-          </svg>
+          {SIGN_LAYERS.map(({ id, glow }) => (
+            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${glow}`}>
+              <svg width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
+                <use href={`${signSprite.src}#${id}`} />
+              </svg>
+            </span>
+          ))}
         </button>
         <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
           {/* Arm: over the post, behind the body. */}
