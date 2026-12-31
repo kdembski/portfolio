@@ -6,10 +6,10 @@ export interface Warp {
   leftMs: number;
 }
 
-const WARP_MS = 700;
+const WARP_MS = 900;
 
 /** The way out opens this long before the mascot jumps out. */
-const EXIT_OPEN_MS = 300;
+const EXIT_OPEN_MS = 500;
 
 export function startWarp(height: number): Warp {
   return { height, leftMs: WARP_MS };

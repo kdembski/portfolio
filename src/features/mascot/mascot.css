@@ -12,8 +12,6 @@
   --sign-grain: oklch(60.2% 0.093 63.3);
   --sign-arrow: oklch(96.8% 0.033 83.7);
   --sign-shadow: oklch(36% 0.06 50);
-  --portal-hue: 265;
-  --portal-core: oklch(18% 0.05 286);
 }
 
 :root.dark {
@@ -23,12 +21,38 @@
   --sign-arrow: oklch(98.5% 0.02 83.7);
 }
 
-/* Each ring takes the four shades in turn; with a delay per ring the light runs inwards. */
-@keyframes portal {
-  0%, 100% { fill: oklch(88% 0.09 var(--portal-hue)); }
-  25% { fill: oklch(74% 0.16 var(--portal-hue)); }
-  50% { fill: oklch(62% 0.19 var(--portal-hue)); }
-  75% { fill: oklch(48% 0.17 var(--portal-hue)); }
+.portal {
+  --portal-hue: 255;
+  --portal-rim: oklch(56% 0.2 var(--portal-hue));
+  --portal-light: oklch(80% 0.13 var(--portal-hue));
+  --portal-mid: oklch(64% 0.19 var(--portal-hue));
+  --portal-deep: oklch(45% 0.17 var(--portal-hue));
+  --portal-core: oklch(20% 0.07 var(--portal-hue));
+}
+
+.dark .portal { --portal-rim: oklch(92% 0.07 var(--portal-hue)); }
+
+/* The portal the mascot comes out of: everything flows outwards. */
+.portal-out {
+  --portal-hue: 55;
+
+  .portal-flow { animation-direction: reverse !important; }
+}
+
+/* Steps through the frames of the swirl. */
+@keyframes portal-swirl {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes portal-spark {
+  0% { transform: translate(var(--spark-x), var(--spark-y)) scale(2); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: none; opacity: 0.6; }
+}
+
+@keyframes portal-flash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
