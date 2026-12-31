@@ -7,6 +7,7 @@ import {
   getSignDelay,
   getView,
   initialState,
+  isFlying,
 } from "@/features/mascot/engine/machine";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
@@ -40,7 +41,7 @@ export function useMascot(): Mascot {
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const view = getView(state);
-  const thrown = state.thrown !== null;
+  const flying = isFlying(state);
   const free = !state.active && !state.pending;
 
   useEffect(() => {
@@ -66,7 +67,7 @@ export function useMascot(): Mascot {
   }, [state.active, bodyDelay]);
 
   useEffect(() => {
-    if (!thrown) return;
+    if (!flying) return;
 
     let last = performance.now();
     let frame = requestAnimationFrame(function fly(now) {
@@ -76,7 +77,7 @@ export function useMascot(): Mascot {
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [thrown]);
+  }, [flying]);
 
   useEffect(() => {
     if (!free) return;

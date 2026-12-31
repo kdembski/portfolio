@@ -75,9 +75,9 @@ test("a throw straight up does not end at its top", () => {
   assert.ok(place.y > BOUNDS.maxY - 20 && velocity.y > 0, `${place.y}, ${velocity.y}`);
 });
 
-test("the hole takes the mascot at its height only, however fast it flies", () => {
-  const isScored = (holeY: number, x: number) => {
-    let next = startThrow(START, { x, y: 0 }, BOUNDS, holeY);
+test("the portal takes the mascot at its height only, however fast it flies", () => {
+  const isScored = (portalY: number, x: number) => {
+    let next = startThrow(START, { x, y: 0 }, BOUNDS, portalY);
     for (let step = 0; next && !next.scored && next.velocity.x < 0; step++) next = flyOn(next, 16);
 
     return next?.scored ?? false;

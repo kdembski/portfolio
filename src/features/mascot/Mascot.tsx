@@ -6,7 +6,7 @@ import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import { getSwing, getSwingVelocity, type PointerSample } from "@/features/mascot/engine/throw";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
-import Hole from "@/features/mascot/hole/Hole";
+import Portal from "@/features/mascot/portal/Portal";
 import { ARM_LENGTH } from "@/features/mascot/sign/frames";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
@@ -41,7 +41,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
-  const { pose, offset, arm, sign, hole } = view;
+  const { pose, offset, arm, sign, portals } = view;
 
   const cornerRef = useRef<HTMLDivElement>(null);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
@@ -86,7 +86,7 @@ export default function Mascot() {
 
   return (
     <>
-      {hole && <Hole key={hole.height} {...hole} />}
+      {portals.map((portal) => <Portal key={`${portal.side} ${portal.height}`} {...portal} />)}
       {/* -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
           left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge. */}
       <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">

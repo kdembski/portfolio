@@ -1,4 +1,4 @@
-/* Fills of mascot.svg, sign.svg and the hole. */
+/* Fills of mascot.svg, sign.svg and the portals. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -12,8 +12,8 @@
   --sign-grain: oklch(60.2% 0.093 63.3);
   --sign-arrow: oklch(96.8% 0.033 83.7);
   --sign-shadow: oklch(36% 0.06 50);
-  --hole-rim: oklch(70% 0.015 286);
-  --hole-inside: oklch(22% 0.01 286);
+  --portal-hue: 265;
+  --portal-core: oklch(18% 0.05 286);
 }
 
 :root.dark {
@@ -21,8 +21,14 @@
   --sign-board: oklch(71% 0.099 65.4);
   --sign-grain: oklch(62.5% 0.093 63.3);
   --sign-arrow: oklch(98.5% 0.02 83.7);
-  --hole-rim: oklch(50% 0.015 286);
-  --hole-inside: oklch(8% 0.005 286);
+}
+
+/* Each ring takes the four shades in turn; with a delay per ring the light runs inwards. */
+@keyframes portal {
+  0%, 100% { fill: oklch(88% 0.09 var(--portal-hue)); }
+  25% { fill: oklch(74% 0.16 var(--portal-hue)); }
+  50% { fill: oklch(62% 0.19 var(--portal-hue)); }
+  75% { fill: oklch(48% 0.17 var(--portal-hue)); }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */

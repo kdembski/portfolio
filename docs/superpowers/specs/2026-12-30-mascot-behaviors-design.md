@@ -86,7 +86,7 @@ Rules:
 1. **Grab** the body with a mouse or finger. It starts after 6px of movement; less is a click and does nothing.
 2. **Hold:** the mascot follows the pointer on the 3px sprite grid and stays inside the window. It crouches, springs up with its legs tucked in and wobbles into a slightly flattened ball with a surprised face. The cursor is `grabbing`.
 3. **Throw:** a release in a swing sends the ball flying: slower than the pointer after a weak swing, faster after a strong one. A longer swing throws harder than a short one of the same speed. It falls, bounces off the edges of the window, squashed for a moment, lower each time, and rolls on the bottom edge. It can be caught in flight. Once it stops, it goes home as after a plain release.
-   A hole at a random height of the left edge is open while the mascot is away. A throw into it takes the mascot out of the window; the hole moves to another height and the mascot flies home from there. A miss leaves the hole where it was. With reduced motion there is no hole.
+   A portal at a random height of the left edge is open while the mascot is away. A throw into it takes the mascot out of the window and closes the portal. A moment later a second one opens at the same height of the right edge, the mascot jumps out of it and lands in its corner. The left portal is at another height the next time. A miss leaves it where it was. With reduced motion there are no portals.
 4. **Release:** it returns to the corner along an arc as a ball, gets its legs out just before the ground, lands in `SQUASH`, springs up in `STRETCH`, then `IDLE`. It can be grabbed again in flight. A cancelled pointer counts as a release.
 
 Details:

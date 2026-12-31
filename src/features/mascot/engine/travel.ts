@@ -27,3 +27,17 @@ export function getPointHomeward(from: Point, progress: number): Point {
     y: snap(from.y * (1 - eased) - 4 * hop * eased * (1 - eased)),
   };
 }
+
+/** How far a leap carries the mascot past the straight way: up at first, and sideways away from the edge. */
+const LEAP_UP_PX = 40;
+const LEAP_ASIDE_PX = 90;
+
+/** Point on the leap out of the right edge to the corner: quickly sideways, then down faster and faster. */
+export function getPointOfLeap(from: Point, progress: number): Point {
+  const bulge = 4 * progress * (1 - progress);
+
+  return {
+    x: snap(from.x * (1 - progress) ** 3 - LEAP_ASIDE_PX * bulge),
+    y: snap(from.y * (1 - progress ** 2) - LEAP_UP_PX * bulge),
+  };
+}

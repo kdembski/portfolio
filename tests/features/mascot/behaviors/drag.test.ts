@@ -169,30 +169,41 @@ test("a thrown mascot flies on, bounces off the edge, then goes home", () => {
   assert.deepEqual(settleBody(state).offset, { x: 0, y: 0 });
 });
 
-test("the hole opens for a drag, stays at its height and closes once the mascot is home", () => {
-  assert.equal(getView(initialState).hole, null);
+test("the portal opens for a drag, stays at its height and closes once the mascot is home", () => {
+  assert.deepEqual(getView(initialState).portals, []);
 
-  const opened = getView(dragged).hole;
-  assert.equal(opened?.open, true);
+  const opened = getView(dragged).portals;
+  assert.deepEqual(opened.map(({ side, open }) => [side, open]), [["left", true]]);
 
   const home = settleBody(reduce(dragged, RELEASE));
-  assert.deepEqual(getView(home).hole, { height: opened?.height, open: false });
-  assert.deepEqual(getView(reduce(home, { ...GRAB, random: 0.9 })).hole, opened);
+  assert.deepEqual(getView(home).portals, [{ ...opened[0], open: false }]);
+  assert.deepEqual(getView(reduce(home, { ...GRAB, random: 0.9 })).portals, opened);
 });
 
-test("a mascot thrown into the hole comes back through it at another height", () => {
+test("a mascot thrown into the portal jumps out of one in the other edge and lands at home", () => {
   let state = run(initialState, GRAB, moveTo(300, 390), { ...RELEASE, velocity: { x: -4000, y: 0 } });
-  const before = getView(state).hole!.height;
-  while (state.thrown) state = reduce(state, FLY);
+  const [{ height }] = getView(state).portals;
 
-  assert.notEqual(getView(state).hole!.height, before);
-  assert.equal(state.active?.phase, "exit");
-  assert.ok(state.releasedFrom.x < BOUNDS.minX);
-  assert.deepEqual(settleBody(state).offset, { x: 0, y: 0 });
+  while (state.thrown) state = reduce(state, FLY);
+  assert.deepEqual(getView(state).portals, [{ side: "left", height, open: false }]);
+  assert.ok(state.offset.x > BOUNDS.maxX);
+  assert.equal(reduce(state, GRAB), state);
+  assert.equal(reduce(state, moveTo(0, 0)), state);
+
+  while (state.active?.phase !== "exit") state = reduce(state, FLY);
+  assert.deepEqual(getView(state).portals[1], { side: "right", height, open: true });
+
+  const home = settleBody(state);
+  assert.deepEqual(home.offset, { x: 0, y: 0 });
+  assert.equal(getView(home).portals[1].open, false);
+
+  const [next, ...others] = getView(reduce(home, GRAB)).portals;
+  assert.notEqual(next.height, height);
+  assert.deepEqual(others, []);
 });
 
-test("with reduced motion there is no hole", () => {
-  assert.equal(getView(reduce(initialState, { ...GRAB, reducedMotion: true })).hole, null);
+test("with reduced motion there is no portal", () => {
+  assert.deepEqual(getView(reduce(initialState, { ...GRAB, reducedMotion: true })).portals, []);
 });
 
 test("a thrown mascot can be caught in flight", () => {

@@ -1,7 +1,8 @@
-import { flyOn, HOLE_DEPTH_PX, startThrow, type Throw } from "@/features/mascot/engine/throw";
-import { getPointHomeward, moveWithin } from "@/features/mascot/engine/travel";
-import type { Behavior, BodyFrame, Bounds, Point, View } from "@/features/mascot/engine/types";
-import { getHoleOffset, pickHoleHeight } from "@/features/mascot/hole/height";
+import { flyOn, PORTAL_DEPTH_PX, startThrow, type Throw } from "@/features/mascot/engine/throw";
+import { getPointHomeward, getPointOfLeap, moveWithin } from "@/features/mascot/engine/travel";
+import type { Behavior, BodyFrame, Bounds, Point, PortalView, View } from "@/features/mascot/engine/types";
+import { getPortalOffset, pickPortalHeight } from "@/features/mascot/portal/height";
+import { isExitOpen, startWarp, warpOn, type Warp } from "@/features/mascot/portal/warp";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 const PHASES = ["enter", "loop", "exit"] as const;
@@ -32,8 +33,10 @@ export interface MascotState {
   releasedFrom: Point;
   /** The flight of a thrown mascot, before it heads home. */
   thrown: Throw | null;
-  /** Height of the hole, kept between the drags; null until the first one. */
-  holeHeight: number | null;
+  /** Height of the portal, kept between the drags; null until the first one. */
+  portalHeight: number | null;
+  /** Set from the fall into the portal until the next drag. */
+  warp: Warp | null;
 }
 
 export type Action =
@@ -63,7 +66,8 @@ export const initialState: MascotState = {
   grip: HOME,
   releasedFrom: HOME,
   thrown: null,
-  holeHeight: null,
+  portalHeight: null,
+  warp: null,
 };
 
 export function getSignTarget(state: MascotState): number {
@@ -89,6 +93,21 @@ export function getBodyDelay(state: MascotState): number | null {
   return state.active && getBodyFrame(state.active).ms;
 }
 
+function getPortals({ active, portalHeight, warp }: MascotState): PortalView[] {
+  const dragging = active?.behavior.until === "release";
+  const portals: PortalView[] = [];
+
+  if (portalHeight !== null) portals.push({ side: "left", height: portalHeight, open: dragging && !warp });
+  if (warp && isExitOpen(warp)) portals.push({ side: "right", height: warp.height, open: dragging });
+
+  return portals;
+}
+
+/** Whether the mascot moves on its own, with the "fly" action: thrown or between the portals. */
+export function isFlying({ thrown, warp }: MascotState): boolean {
+  return thrown !== null || (warp !== null && warp.leftMs > 0);
+}
+
 export function getView(state: MascotState): View {
   const { pose, arm, sign, at = arm, drop = 0 } = getSignFrame(state.signStep, getSignTarget(state));
 
@@ -97,7 +116,7 @@ export function getView(state: MascotState): View {
     offset: state.offset,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
-    hole: state.holeHeight === null ? null : { height: state.holeHeight, open: state.active?.behavior.until === "release" },
+    portals: getPortals(state),
   };
 }
 
@@ -160,15 +179,19 @@ function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | n
   return phase === "exit" ? null : enterPhase(behavior, phase === "enter" ? "loop" : "exit");
 }
 
-function isHeld({ active, thrown }: MascotState) {
-  return !thrown && active?.behavior.until === "release" && active.phase !== "exit";
+function isHeld(state: MascotState) {
+  return !isFlying(state) && state.active?.behavior.until === "release" && state.active.phase !== "exit";
 }
 
 /** Moves the mascot to where the active behavior's frame wants it on the way home. */
 function travel(state: MascotState): MascotState {
   const homeward = state.active && getBodyFrame(state.active).homeward;
 
-  return typeof homeward === "number" ? { ...state, offset: getPointHomeward(state.releasedFrom, homeward) } : state;
+  if (typeof homeward !== "number") return state;
+
+  const getPoint = state.warp ? getPointOfLeap : getPointHomeward;
+
+  return { ...state, offset: getPoint(state.releasedFrom, homeward) };
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
@@ -244,6 +267,7 @@ export function createReducer(behaviors: Behavior[]) {
         const { offset } = state;
         const grip = { x: offset.x - action.pointer.x, y: offset.y - action.pointer.y };
         if (state.thrown) return { ...state, thrown: null, grip };
+        if (isFlying(state)) return state;
 
         const next = handleEvent(state, "grab");
         if (next === state) return state;
@@ -253,9 +277,9 @@ export function createReducer(behaviors: Behavior[]) {
         const active = next.active && (caught || action.reducedMotion) ? enterPhase(next.active.behavior, "loop") : next.active;
 
         // With reduced motion there are no throws, so nothing to aim at.
-        const holeHeight = action.reducedMotion ? null : (state.holeHeight ?? pickHoleHeight(action.random, null));
+        const portalHeight = action.reducedMotion ? null : (state.portalHeight ?? pickPortalHeight(action.random, null));
 
-        return { ...next, active, grip, holeHeight };
+        return { ...next, active, grip, portalHeight, warp: null };
       }
       case "move": {
         if (!isHeld(state)) return state;
@@ -269,18 +293,26 @@ export function createReducer(behaviors: Behavior[]) {
         if (action.reducedMotion) return startPending({ ...state, active: null, offset: HOME });
 
         const { velocity, bounds } = action;
-        const holeY = state.holeHeight === null ? null : getHoleOffset(state.holeHeight, bounds);
-        const thrown = startThrow(state.offset, velocity, bounds, holeY);
+        const portalY = state.portalHeight === null ? null : getPortalOffset(state.portalHeight, bounds);
+        const thrown = startThrow(state.offset, velocity, bounds, portalY);
 
         return thrown ? { ...state, thrown } : goHome(state);
       }
       case "fly": {
+        if (!isFlying(state)) return state;
+
+        if (state.warp) {
+          const warp = warpOn(state.warp, action.elapsedMs);
+          if (warp.leftMs > 0) return { ...state, warp };
+
+          return goHome({ ...state, warp, portalHeight: pickPortalHeight(action.random, state.portalHeight) });
+        }
         if (!state.thrown) return state;
 
         const thrown = flyOn(state.thrown, action.elapsedMs);
 
         const { bounds, scored } = state.thrown;
-        const outside = bounds.minX - HOLE_DEPTH_PX;
+        const outside = bounds.minX - PORTAL_DEPTH_PX;
         if (thrown) {
           const offset = moveWithin(thrown.place, thrown.scored ? { ...bounds, minX: outside } : bounds);
 
@@ -288,10 +320,11 @@ export function createReducer(behaviors: Behavior[]) {
         }
         if (!scored) return goHome({ ...state, thrown });
 
-        // The hole moves while the mascot is out of sight, and the mascot comes back through it.
-        const holeHeight = pickHoleHeight(action.random, state.holeHeight);
+        // Out of sight, the mascot moves over to the other edge.
+        const height = state.portalHeight ?? 0;
+        const offset = { x: bounds.maxX + PORTAL_DEPTH_PX, y: getPortalOffset(height, bounds) };
 
-        return goHome({ ...state, thrown, holeHeight, offset: { x: outside, y: getHoleOffset(holeHeight, bounds) } });
+        return { ...state, thrown, warp: startWarp(height), offset };
       }
     }
   };
