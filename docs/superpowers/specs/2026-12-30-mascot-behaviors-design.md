@@ -84,8 +84,8 @@ Rules:
 ## Dragging
 
 1. **Grab** the body with a mouse or finger. It starts after 6px of movement; less is a click and does nothing.
-2. **Hold:** the mascot follows the pointer on the 3px sprite grid and stays inside the window. It tucks its legs in over two frames and turns into a slightly flattened ball with a surprised face. The cursor is `grabbing`.
-3. **Release:** it returns to the corner along an arc as a ball, gets its legs out just before the ground, lands in `SQUASH`, then `IDLE`. It can be grabbed again in flight. A cancelled pointer counts as a release.
+2. **Hold:** the mascot follows the pointer on the 3px sprite grid and stays inside the window. It crouches, springs up with its legs tucked in and wobbles into a slightly flattened ball with a surprised face. The cursor is `grabbing`.
+3. **Release:** it returns to the corner along an arc as a ball, gets its legs out just before the ground, lands in `SQUASH`, springs up in `STRETCH`, then `IDLE`. It can be grabbed again in flight. A cancelled pointer counts as a release.
 
 Details:
 

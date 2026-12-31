@@ -107,7 +107,7 @@ test("a grab in flight continues from the current offset", () => {
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
 });
 
-test("release goes home, lands squashed and ends idle", () => {
+test("release goes home, lands, springs up and ends idle", () => {
   let state = reduce(dragged, RELEASE);
   let last = getView(state);
 
@@ -116,7 +116,7 @@ test("release goes home, lands squashed and ends idle", () => {
     state = reduce(state, BODY_TICK);
   }
 
-  assert.equal(last.pose.column, 1);
+  assert.equal(last.pose.column, 2);
   assert.deepEqual(last.offset, { x: 0, y: 0 });
   assert.deepEqual(state.offset, { x: 0, y: 0 });
 });
@@ -140,14 +140,16 @@ test("a second grab while held and a release or move with nothing held change no
 
 test("a grabbed mascot tucks its legs in, and gets them out before landing", () => {
   const getColumn = (state: MascotState) => getView(state).pose.column;
-  const tucked = run(dragged, BODY_TICK, BODY_TICK);
-
-  assert.deepEqual([dragged, reduce(dragged, BODY_TICK), tucked].map(getColumn), [10, 11, 5]);
-
   const columns = [];
+
+  let tucked = dragged;
+  for (; tucked.active?.phase === "enter"; tucked = reduce(tucked, BODY_TICK)) columns.push(getColumn(tucked));
+
+  assert.deepEqual([...columns, getColumn(tucked)], [1, 10, 11, 12, 5]);
+
   for (let state = reduce(tucked, RELEASE); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
 
-  assert.deepEqual(columns.slice(-6), [6, 13, 13, 12, 12, 1]);
+  assert.deepEqual(columns.slice(-7), [6, 13, 13, 2, 2, 1, 2]);
 });
 
 test("with reduced motion a held mascot keeps its pose", () => {
