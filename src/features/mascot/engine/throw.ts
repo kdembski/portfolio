@@ -16,10 +16,18 @@ export interface Throw {
   impact: { pose: Pose; leftMs: number } | null;
 }
 
-/** The swing is measured over this last part of the pointer's way. */
-const SWING_MS = 80;
+/** The swing is at most this last part of the pointer's way; its speed is measured at its very end. */
+const SWING_MS = 400;
+const SPEED_MS = 80;
 /** Shortest time to measure a speed over: one frame. */
-const MIN_SWING_MS = 16;
+const MIN_SPEED_MS = 16;
+
+/** Going back further than this starts a new swing. */
+const TURN_PX = 10;
+/** A swing this long throws at its own speed; a shorter one throws weaker, a longer one harder. */
+const EVEN_SWING_PX = 200;
+/** How much the length of the swing counts; 0 ignores it. */
+const LENGTH_POWER = 0.3;
 
 /** A slower release just lets the mascot go. */
 const MIN_THROW_SPEED = 500;
@@ -52,16 +60,38 @@ export function getSwing(samples: PointerSample[], now: number): PointerSample[]
   return samples.filter(({ at }) => now - at <= SWING_MS);
 }
 
-/** Speed of the pointer at the end of its way, in screen pixels per second; none after a pause. */
+/** How far the pointer went in the given direction, a unit vector, since it last turned back. */
+function getSwingLength(swing: PointerSample[], direction: Point) {
+  const last = swing[swing.length - 1];
+  let length = 0;
+
+  for (const { x, y } of swing.toReversed()) {
+    const reach = (last.x - x) * direction.x + (last.y - y) * direction.y;
+    if (reach < length - TURN_PX) break;
+
+    length = Math.max(length, reach);
+  }
+
+  return length;
+}
+
+/** Speed of the pointer at the end of its way, more after a long swing, in screen pixels per second; none after a pause. */
 export function getSwingVelocity(samples: PointerSample[], now: number): Point {
   const swing = getSwing(samples, now);
-  if (swing.length < 2) return { x: 0, y: 0 };
+  const end = swing.filter(({ at }) => now - at <= SPEED_MS);
+  if (end.length < 2) return { x: 0, y: 0 };
 
-  const first = swing[0];
-  const last = swing[swing.length - 1];
-  const seconds = Math.max(now - first.at, MIN_SWING_MS) / 1000;
+  const first = end[0];
+  const last = end[end.length - 1];
+  const way = { x: last.x - first.x, y: last.y - first.y };
+  const distance = Math.hypot(way.x, way.y);
+  if (distance === 0) return way;
 
-  return { x: (last.x - first.x) / seconds, y: (last.y - first.y) / seconds };
+  const length = getSwingLength(swing, { x: way.x / distance, y: way.y / distance });
+  const seconds = Math.max(now - first.at, MIN_SPEED_MS) / 1000;
+  const gain = (length / EVEN_SWING_PX) ** LENGTH_POWER / seconds;
+
+  return { x: way.x * gain, y: way.y * gain };
 }
 
 /** The flight after a release; null when the swing was too weak. */

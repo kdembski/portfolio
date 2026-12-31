@@ -13,15 +13,25 @@ function fly(velocity: { x: number; y: number }) {
   return flight;
 }
 
-test("the velocity comes from the end of the swing", () => {
-  const samples = [
-    { x: 0, y: 0, at: 0 },
-    { x: 500, y: 0, at: 150 },
-    { x: 540, y: -20, at: 170 },
-    { x: 580, y: -40, at: 190 },
-  ];
+/** Velocity after a swing through the given places, one per 20ms. */
+function swingAlong(...places: number[]) {
+  return getSwingVelocity(places.map((x, index) => ({ x, y: 0, at: index * 20 })), (places.length - 1) * 20).x;
+}
 
-  assert.deepEqual(getSwingVelocity(samples, 190), { x: 2000, y: -1000 });
+test("the velocity comes from the end of the swing", () => {
+  assert.equal(Math.round(swingAlong(0, 40, 80, 120, 160, 200)), 2000);
+  assert.ok(swingAlong(0, 10, 20, 30, 40, 80, 120, 160, 200) > swingAlong(0, 40, 80, 120, 160, 170, 180, 190, 200));
+});
+
+test("with the same speed at the end a longer swing throws harder", () => {
+  const short = swingAlong(120, 160, 200);
+  const long = swingAlong(...Array.from({ length: 16 }, (_, index) => index * 40));
+
+  assert.ok(short < 2000 && long > 2500, `${short}, ${long}`);
+});
+
+test("only the way since the last turn counts as the swing", () => {
+  assert.equal(swingAlong(400, 200, 0, 40, 80, 120, 160, 200), swingAlong(0, 40, 80, 120, 160, 200));
 });
 
 test("a pause before letting go or a single move is no swing", () => {

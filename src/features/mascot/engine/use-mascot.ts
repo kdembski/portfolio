@@ -28,7 +28,7 @@ interface Mascot {
   view: View;
   grab: (pointer: Point) => void;
   move: (pointer: Point, bounds: Bounds) => void;
-  /** `velocity` is the pointer's, in screen pixels per second. */
+  /** `velocity` is that of the swing, in screen pixels per second. */
   release: (velocity: Point, bounds: Bounds) => void;
 }
 
