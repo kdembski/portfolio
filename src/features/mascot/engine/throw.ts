@@ -31,7 +31,6 @@ const LENGTH_POWER = 0.6;
 
 /** A slower release just lets the mascot go. */
 const MIN_THROW_SPEED = 500;
-const MAX_THROW_SPEED = 9000;
 /** A swing this fast throws at its own speed; a slower one throws weaker, a faster one harder. */
 const EVEN_SWING_SPEED = 1000;
 /** How much the strength of the swing counts; 0 throws at the speed of the swing. */
@@ -99,7 +98,7 @@ export function startThrow(place: Point, velocity: Point, bounds: Bounds): Throw
   const speed = Math.hypot(velocity.x, velocity.y);
   if (speed < MIN_THROW_SPEED) return null;
 
-  const share = Math.min((speed / EVEN_SWING_SPEED) ** SWING_POWER, MAX_THROW_SPEED / speed);
+  const share = (speed / EVEN_SWING_SPEED) ** SWING_POWER;
 
   return { place, velocity: { x: velocity.x * share, y: velocity.y * share }, bounds, impact: null };
 }
