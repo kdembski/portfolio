@@ -27,7 +27,7 @@ const TURN_PX = 10;
 /** A swing this long throws at its own speed; a shorter one throws weaker, a longer one harder. */
 const EVEN_SWING_PX = 200;
 /** How much the length of the swing counts; 0 ignores it. */
-const LENGTH_POWER = 0.3;
+const LENGTH_POWER = 0.6;
 
 /** A slower release just lets the mascot go. */
 const MIN_THROW_SPEED = 500;
@@ -35,7 +35,7 @@ const MAX_THROW_SPEED = 9000;
 /** A swing this fast throws at its own speed; a slower one throws weaker, a faster one harder. */
 const EVEN_SWING_SPEED = 1000;
 /** How much the strength of the swing counts; 0 throws at the speed of the swing. */
-const SWING_POWER = 0.5;
+const SWING_POWER = 0.2;
 /** A mascot rolling slower than this stops. */
 const END_SPEED = 250;
 /** A weaker bounce off the floor turns into rolling. */
