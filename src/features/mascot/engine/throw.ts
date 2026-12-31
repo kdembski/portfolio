@@ -126,12 +126,15 @@ function hitsPortal({ place, bounds, portalY }: Throw, stepX: number, stepY: num
   return fitsPortal(place.y + stepY * ((bounds.minX - place.x) / stepX), portalY);
 }
 
-/** Carries the mascot straight through the portal; null once it is out of sight. */
+/** Carries the mascot through the portal, drawn to its middle; null once it is out of sight. */
 function passPortal(thrown: Throw, seconds: number): Throw | null {
-  const { place, velocity, bounds } = thrown;
-  const x = place.x + Math.min(velocity.x, -MIN_PORTAL_SPEED) * seconds;
+  const { place, velocity, bounds, portalY } = thrown;
+  const step = Math.min(velocity.x, -MIN_PORTAL_SPEED) * seconds;
+  const x = place.x + step;
+  const left = bounds.minX - PORTAL_DEPTH_PX - place.x;
+  const y = place.y + ((portalY ?? place.y) - place.y) * Math.min(1, (2 * step) / left);
 
-  return x > bounds.minX - PORTAL_DEPTH_PX ? { ...thrown, place: { x, y: place.y } } : null;
+  return x > bounds.minX - PORTAL_DEPTH_PX ? { ...thrown, place: { x, y } } : null;
 }
 
 /** Moves the thrown mascot: it falls, bounces off the edges and rolls on the floor; null once it stops there or is through the portal. */
@@ -146,7 +149,7 @@ export function flyOn(thrown: Throw, elapsedMs: number): Throw | null {
   const y = flyAlong(place.y, velocity.y * kept + GRAVITY * seconds, bounds.minY, bounds.maxY, seconds);
 
   if (hitsPortal(thrown, velocity.x * kept * seconds, y.place - place.y)) {
-    return { ...thrown, place: { x: bounds.minX, y: thrown.portalY ?? y.place }, scored: true, impact: { pose: BALL_FLAT, leftMs: IMPACT_MS } };
+    return { ...thrown, place: { x: bounds.minX, y: y.place }, scored: true, impact: { pose: BALL_FLAT, leftMs: IMPACT_MS } };
   }
 
   const grounded = y.hit && y.velocity < 0 && y.velocity > -MIN_BOUNCE_SPEED;

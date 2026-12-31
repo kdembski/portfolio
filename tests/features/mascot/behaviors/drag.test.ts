@@ -155,7 +155,8 @@ test("a grabbed mascot tucks its legs in, and gets them out before landing", () 
 });
 
 test("a thrown mascot flies on, bounces off the edge, then goes home", () => {
-  let state = reduce(dragged, THROW);
+  // The portal is at the top, out of the way.
+  let state = run(initialState, { ...GRAB, random: 0 }, moveTo(700, 400), THROW);
   const places = [];
 
   while (state.thrown) {

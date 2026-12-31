@@ -85,6 +85,7 @@ test("the portal takes the mascot at its height only, however fast it flies", ()
 
   assert.equal(isScored(START.y, -4000), true);
   assert.equal(isScored(START.y, -60_000), true);
+  assert.equal(isScored(START.y + 60, -4000), true);
   assert.equal(isScored(START.y - 200, -4000), false);
 });
 

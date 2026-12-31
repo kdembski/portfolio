@@ -28,7 +28,7 @@
   --portal-core: oklch(28% 0.1 var(--portal-hue));
 }
 
-.dark .portal { --portal-rim: oklch(92% 0.07 var(--portal-hue)); }
+.dark .portal { --portal-rim: oklch(80% 0.13 var(--portal-hue)); }
 
 /* The portal the mascot comes out of: everything flows outwards. */
 .portal-out {
