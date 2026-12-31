@@ -80,7 +80,7 @@ export default function Portal({ side, height, open }: PortalView) {
           ))}
         </div>
       </div>
-      {/* Half of the rim over the mascot, so that it goes into the portal and not under it. */}
+      {/* Part of the rim over the mascot, so that it goes into the portal and not under it. */}
       <div aria-hidden className={`${place} z-60`} style={style}>
         <div className={shape}>
           <Frames>

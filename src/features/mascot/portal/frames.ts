@@ -15,7 +15,7 @@ type Shade = (typeof SHADES)[number];
 
 interface Pixel {
   shade: Shade | null;
-  /** On the rim's half at the edge of the window, which covers a mascot passing through. */
+  /** On the rim at the edge of the window, by the middle: it covers a mascot passing through, not one falling past. */
   front: boolean;
 }
 
@@ -24,7 +24,7 @@ function getPixel(x: number, y: number, frame: number): Pixel {
   const down = (y + 0.5) / (HEIGHT / 2) - 1;
   const radius = Math.hypot(across, down);
   if (radius > 1) return { shade: null, front: false };
-  if (radius > 1 - RIM) return { shade: "rim", front: across < 0 };
+  if (radius > 1 - RIM) return { shade: "rim", front: across < 0 && Math.abs(down) < 0.5 };
 
   return { shade: (radius / (1 - RIM) + frame / FRAMES) % 1 < RING ? "ring" : "core", front: false };
 }

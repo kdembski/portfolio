@@ -19,11 +19,12 @@ test("the way home rises above the straight line, less for a short one", () => {
   assert.deepEqual(getPointHomeward({ x: -48, y: 0 }, 0.5), { x: -24, y: -12 });
 });
 
-test("a leap clears the edge before it falls, and ends in the corner", () => {
+test("a leap is one arc: never back sideways, up and then down to the corner", () => {
   const from = { x: 123, y: -300 };
-  const early = getPointOfLeap(from, 0.25);
+  const way = Array.from({ length: 17 }, (_, index) => getPointOfLeap(from, index / 16));
+  const top = way.reduce((best, { y }, index) => (y < way[best].y ? index : best), 0);
 
-  assert.deepEqual(getPointOfLeap(from, 0), from);
-  assert.ok(early.x < 0 && early.y <= from.y, `${early.x}, ${early.y}`);
-  assert.deepEqual(getPointOfLeap(from, 1), { x: 0, y: 0 });
+  assert.deepEqual([way[0], way[16]], [from, { x: 0, y: 0 }]);
+  assert.ok(top > 0 && top < 8, `${top}`);
+  assert.ok(way.slice(1).every(({ x, y }, index) => x <= way[index].x && (index < top || y >= way[index].y)));
 });
