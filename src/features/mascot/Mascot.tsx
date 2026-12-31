@@ -20,7 +20,7 @@ const DRAG_THRESHOLD_PX = 6;
 
 /** Groups of sign.svg, bottom to top: the post covers the glow of the board. */
 const SIGN_LAYERS = [
-  { id: "board", glow: "drop-shadow-[0_0_5px_var(--sign-frame)]" },
+  { id: "board", glow: "filter-(--sign-glow) motion-safe:animate-[neon-flicker_7s_step-end_infinite]" },
   { id: "post", glow: "" },
 ];
 
