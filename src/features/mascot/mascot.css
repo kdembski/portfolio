@@ -99,13 +99,13 @@
   100% { translate: 0; }
 }
 
-/* It waits for the light to go out, then jerks back into the edge. */
+/* It jerks back into the edge while the slit of light is still going out. */
 @keyframes casing-close {
   0% { translate: 0; }
-  70% { translate: -10%; }
-  82% { translate: -20%; }
-  86% { translate: -60%; }
-  95% { translate: -70%; }
+  64% { translate: -10%; }
+  78% { translate: -20%; }
+  83% { translate: -60%; }
+  94% { translate: -70%; }
   100% { translate: -100%; }
 }
 

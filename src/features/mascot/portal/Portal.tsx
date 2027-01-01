@@ -78,7 +78,7 @@ export default function Portal({ side, height, open }: PortalView) {
           viewBox={`0 0 ${CASING_WIDTH} ${CASING_HEIGHT}`}
           shapeRendering="crispEdges"
           key={`casing ${open}`}
-          className={`absolute -top-2.25 left-0 h-33 w-7.5 max-w-none ${open ? "animate-[casing-open_0.2s_step-end_both]" : "animate-[casing-close_0.6s_step-end_both]"}`}
+          className={`absolute -top-2.25 left-0 h-33 w-7.5 max-w-none ${open ? "animate-[casing-open_0.2s_step-end_both]" : "animate-[casing-close_0.5s_step-end_both]"}`}
         >
           {CASING_PATHS.map(({ metal, path }) => <path key={metal} style={{ fill: `var(--casing-${metal})` }} d={path} />)}
         </svg>
