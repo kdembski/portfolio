@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { contacts } from "@/features/contact/data";
+import { getTranslatedPath } from "@/shared/i18n/locale";
 
-/** Contact links under every page except /contact, which lists them itself. */
+/** Contact links under every page except the contact page, which lists them itself. */
 export default function Footer() {
-  if (usePathname() === "/contact") return null;
+  if (getTranslatedPath("en", usePathname()) === "/contact") return null;
 
   return (
     // Both pr-16 together leave room for the mascot and its sign on narrow screens.

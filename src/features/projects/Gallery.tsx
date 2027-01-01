@@ -3,6 +3,12 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { useLocale } from "@/shared/i18n/use-locale";
+
+const labels = {
+  en: { previous: "Previous screenshot", next: "Next screenshot" },
+  pl: { previous: "Poprzedni zrzut ekranu", next: "Następny zrzut ekranu" },
+};
 
 // One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows and drag,
 // on mobile edge to edge and touch only. A click opens an item full screen, with arrows, the arrow keys and touch swipe.
@@ -42,6 +48,7 @@ const dialogArrowClass = `${arrowClass} p-3 max-sm:top-auto max-sm:bottom-2 max-
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
   const surface = filled ? "bg-white" : "";
+  const { previous, next } = labels[useLocale()];
   const dialog = useRef<HTMLDialogElement>(null);
   // Full screen items side by side, each as wide as the screen.
   const slides = useRef<HTMLDivElement>(null);
@@ -218,12 +225,12 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           ))}
         </div>
         {hasPrevious && (
-          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 p-2 -translate-x-1/2 max-sm:hidden`}>
+          <button type="button" aria-label={previous} onClick={() => slide(-1)} className={`${arrowClass} left-0 p-2 -translate-x-1/2 max-sm:hidden`}>
             <LuChevronLeft size={20} aria-hidden />
           </button>
         )}
         {hasNext && (
-          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 p-2 translate-x-1/2 max-sm:hidden`}>
+          <button type="button" aria-label={next} onClick={() => slide(1)} className={`${arrowClass} right-0 p-2 translate-x-1/2 max-sm:hidden`}>
             <LuChevronRight size={20} aria-hidden />
           </button>
         )}
@@ -245,10 +252,10 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         </div>
         {items.length > 1 && (
           <>
-            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${dialogArrowClass} max-sm:right-[calc(50%+0.5rem)] sm:left-4`}>
+            <button type="button" aria-label={previous} onClick={(e) => onMoveClick(e, -1)} className={`${dialogArrowClass} max-sm:right-[calc(50%+0.5rem)] sm:left-4`}>
               <LuChevronLeft className="size-5 sm:size-8" aria-hidden />
             </button>
-            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${dialogArrowClass} max-sm:left-[calc(50%+0.5rem)] sm:right-4`}>
+            <button type="button" aria-label={next} onClick={(e) => onMoveClick(e, 1)} className={`${dialogArrowClass} max-sm:left-[calc(50%+0.5rem)] sm:right-4`}>
               <LuChevronRight className="size-5 sm:size-8" aria-hidden />
             </button>
           </>

@@ -11,7 +11,10 @@ import { ARM_LENGTH, SIGN } from "@/features/mascot/sign/frames";
 import { useNeonFlicker } from "@/features/mascot/sign/use-neon-flicker";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
+import { useLocale } from "@/shared/i18n/use-locale";
 import "@/features/mascot/mascot.css";
+
+const backToTop = { en: "Back to top", pl: "Wróć na górę" };
 
 /** Arm pixels covered by the body. */
 const HIDDEN_ARM = 9;
@@ -55,6 +58,7 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
+  const locale = useLocale();
   const { pose, offset, arm, sign, portals } = view;
   const lit = sign?.column === SIGN.open;
   const flying = offset.x !== 0 || offset.y !== 0;
@@ -110,7 +114,7 @@ export default function Mascot() {
           ref={signRef}
           type="button"
           onClick={scrollToTop}
-          aria-label="Back to top"
+          aria-label={backToTop[locale]}
           className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer ${sign ? "" : "invisible"}`}
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
