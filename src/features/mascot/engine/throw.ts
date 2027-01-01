@@ -32,14 +32,12 @@ const TURN_PX = 10;
 /** A swing this long throws at its own speed; a shorter one throws weaker, a longer one harder. */
 const EVEN_SWING_PX = 300;
 /** How much the length of the swing counts; 0 ignores it. */
-const LENGTH_POWER = 0.45;
+const LENGTH_POWER = 0.2;
 
 /** A slower release on the floor just lets the mascot go; in the air it falls at any speed. */
 const MIN_THROW_SPEED = 500;
-/** A swing this fast throws at its own speed; a slower one throws weaker, a faster one harder. */
-const EVEN_SWING_SPEED = 1000;
-/** How much the strength of the swing counts; 0 throws at the speed of the swing. */
-const SWING_POWER = 0.1;
+/** Share of the swing's speed that the throw gets. */
+const THROW_SHARE = 0.6;
 /** A mascot rolling slower than this stops. */
 const END_SPEED = 250;
 /** A weaker bounce off the floor turns into rolling. */
@@ -107,9 +105,7 @@ export function startThrow(place: Point, velocity: Point, bounds: Bounds, portal
   const speed = Math.hypot(velocity.x, velocity.y);
   if (place.y >= bounds.maxY && speed < MIN_THROW_SPEED) return null;
 
-  const share = (speed / EVEN_SWING_SPEED) ** SWING_POWER;
-
-  return { place, velocity: { x: velocity.x * share, y: velocity.y * share }, bounds, portalY, scored: false, impact: null };
+  return { place, velocity: { x: velocity.x * THROW_SHARE, y: velocity.y * THROW_SHARE }, bounds, portalY, scored: false, impact: null };
 }
 
 function flyAlong(place: number, velocity: number, min: number, max: number, seconds: number) {
