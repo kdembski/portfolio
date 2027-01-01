@@ -22,6 +22,12 @@
   --sign-frame: oklch(74% 0.24 350);
 }
 
+/* A press that misses the moving ball selects no text. */
+:root:has([data-flying]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .portal {
   --portal-hue: 255;
   --portal-rim: oklch(56% 0.2 var(--portal-hue));

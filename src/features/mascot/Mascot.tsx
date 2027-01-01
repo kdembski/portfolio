@@ -155,6 +155,7 @@ export default function Mascot() {
           {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button.
               Away from the corner it reaches 60px past the sprite on every side, so the moving ball can be caught. */}
           <div
+            data-flying={flying || undefined}
             className={`pointer-events-auto absolute cursor-grab touch-none select-none active:cursor-grabbing ${flying ? "-inset-15" : "top-5.25 right-0 bottom-0 left-3.75"}`}
             onPointerDown={press}
             onPointerMove={pull}
