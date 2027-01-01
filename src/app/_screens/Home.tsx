@@ -85,7 +85,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <h1 className="text-4xl font-semibold">Karol Dembski</h1>
           <LanguageSwitch />
         </div>
-        <p className="max-w-xl font-mono text-base text-muted-foreground">{content.intro}</p>
+        <p className="text-balance font-mono text-base text-muted-foreground">{content.intro}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
           {primarySkills.map((skill) => {
             const [Icon, color] = skillIcons[skill];
