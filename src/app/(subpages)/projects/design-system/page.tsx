@@ -103,7 +103,7 @@ export default function DesignSystem() {
             { src: figmaPopup, alt: "Figma Popup variants, plain and with a danger accent" },
             { src: figmaNotification, alt: "Figma Notification variants for every status" },
             { src: figmaChip, alt: "Figma Chip variants in each state" },
-            { src: figmaTextField, alt: "Figma Text Field variants in each state" },
+            { src: figmaTextField, alt: "Figma Text Field variants: focused, filled, disabled and with an error" },
             { src: figmaDatePicker, alt: "Figma Date Picker with a selected day, today and disabled days" },
           ]}
           caption="The published component files in Figma, then Button, icon-only Button, Popup, Notification, Chip, Text Field and Date Picker, built from the same tokens as the code."
