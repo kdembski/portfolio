@@ -7,18 +7,25 @@
   --phone-case: oklch(48% 0.03 265);
   --phone-screen: oklch(85% 0.09 220);
   --phone-lens: oklch(85% 0.03 250);
-  --sign-outline: oklch(50% 0.076 56.4);
-  --sign-board: oklch(68.5% 0.099 65.4);
-  --sign-grain: oklch(60.2% 0.093 63.3);
-  --sign-arrow: oklch(96.8% 0.033 83.7);
-  --sign-shadow: oklch(36% 0.06 50);
+  --sign-post: oklch(30% 0.02 280);
+  --sign-post-shine: oklch(52% 0.03 280);
+  --sign-panel: oklch(20% 0.04 290);
+  --sign-frame: oklch(68% 0.27 350);
+  --sign-frame-glow: oklch(33% 0.12 345);
+  --sign-arrow: oklch(90% 0.14 200);
+  --sign-arrow-glow: oklch(42% 0.09 215);
 }
 
 :root.dark {
-  --sign-outline: oklch(49% 0.076 56.4);
-  --sign-board: oklch(71% 0.099 65.4);
-  --sign-grain: oklch(62.5% 0.093 63.3);
-  --sign-arrow: oklch(98.5% 0.02 83.7);
+  --sign-post: oklch(44% 0.03 280);
+  --sign-post-shine: oklch(66% 0.03 280);
+  --sign-frame: oklch(74% 0.24 350);
+}
+
+/* A press that misses the moving ball selects no text. */
+:root:has([data-flying]) {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .portal {
@@ -27,11 +34,19 @@
   --portal-ring: oklch(64% 0.19 var(--portal-hue));
   --portal-core: oklch(28% 0.1 var(--portal-hue));
   --portal-slit: oklch(80% 0.13 var(--portal-hue));
+  --casing-bolt: oklch(88% 0.01 285);
+  --casing-shine: oklch(72% 0.015 285);
+  --casing-metal: oklch(56% 0.015 285);
+  --casing-shade: oklch(40% 0.015 285);
 }
 
 .dark .portal {
   --portal-rim: oklch(92% 0.07 var(--portal-hue));
   --portal-slit: oklch(97% 0.03 var(--portal-hue));
+  --casing-bolt: oklch(79% 0.015 285);
+  --casing-shine: oklch(64% 0.015 285);
+  --casing-metal: oklch(45% 0.015 285);
+  --casing-shade: oklch(33% 0.015 285);
 }
 
 /* The portal the mascot comes out of: everything flows outwards. */
@@ -72,6 +87,26 @@
 @keyframes portal-slit {
   0%, 45% { opacity: 1; }
   75%, 100% { opacity: 0; }
+}
+
+/* The rigid casing jerks out of the edge of the window by whole sprite pixels (10% each), in steps of uneven length. */
+@keyframes casing-open {
+  0% { translate: -100%; }
+  10% { translate: -70%; }
+  40% { translate: -60%; }
+  50% { translate: -20%; }
+  80% { translate: -10%; }
+  100% { translate: 0; }
+}
+
+/* It jerks back into the edge while the slit of light is still going out. */
+@keyframes casing-close {
+  0% { translate: 0; }
+  64% { translate: -10%; }
+  78% { translate: -20%; }
+  83% { translate: -60%; }
+  94% { translate: -70%; }
+  100% { translate: -100%; }
 }
 
 @keyframes portal-burst {

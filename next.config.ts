@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // Stop `next dev` from writing AGENTS.md.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  // globalNotFound: a 404 page outside the two root layouts (English and Polish).
+  experimental: { agentUpgrade: false, globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

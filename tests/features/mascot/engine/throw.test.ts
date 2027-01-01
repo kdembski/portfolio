@@ -27,7 +27,7 @@ test("with the same speed at the end a longer swing throws harder", () => {
   const short = swingAlong(120, 160, 200);
   const long = swingAlong(...Array.from({ length: 16 }, (_, index) => index * 40));
 
-  assert.ok(short < 2000 && long > 2500, `${short}, ${long}`);
+  assert.ok(short < 2000 && long > 2200, `${short}, ${long}`);
 });
 
 test("only the way since the last turn counts as the swing", () => {
@@ -39,16 +39,17 @@ test("a pause before letting go or a single move is no swing", () => {
   assert.deepEqual(getSwingVelocity([{ x: 90, y: 0, at: 20 }], 20), { x: 0, y: 0 });
 });
 
-test("a weak swing is no throw, a stronger one flies longer", () => {
-  assert.equal(startThrow(START, { x: 300, y: 0 }, BOUNDS), null);
+test("a weak swing is no throw on the floor but a fall in the air, a stronger one flies longer", () => {
+  assert.equal(startThrow({ ...START, y: BOUNDS.maxY }, { x: 300, y: 0 }, BOUNDS), null);
+  assert.deepEqual(startThrow(START, { x: 0, y: 0 }, BOUNDS)?.velocity, { x: 0, y: 0 });
   assert.ok(fly({ x: 2500, y: 0 }).length > fly({ x: 800, y: 0 }).length);
 });
 
-test("a weak swing throws slower than the pointer moved, a strong one faster", () => {
+test("every swing throws at the same share of its speed", () => {
   const getSpeed = (x: number) => startThrow(START, { x, y: 0 }, BOUNDS)!.velocity.x;
 
   assert.ok(getSpeed(600) < 600);
-  assert.ok(getSpeed(3000) > 3000);
+  assert.equal(Math.round(getSpeed(6000)), Math.round(getSpeed(600) * 10));
 });
 
 test("even the hardest throw ends soon and stays inside the bounds", () => {
@@ -61,7 +62,7 @@ test("even the hardest throw ends soon and stays inside the bounds", () => {
 });
 
 test("a thrown mascot falls, bounces lower and lower and stops on the floor", () => {
-  const flight = fly({ x: 1500, y: 0 });
+  const flight = fly({ x: 2700, y: 0 });
   const bounces = flight.filter(({ velocity, place }) => place.y === BOUNDS.maxY && velocity.y < 0).map(({ velocity }) => -velocity.y);
 
   assert.ok(bounces.length >= 2, `${bounces.length}`);
@@ -83,14 +84,14 @@ test("the portal takes the mascot at its height only, however fast it flies", ()
     return next?.scored ?? false;
   };
 
-  assert.equal(isScored(START.y, -4000), true);
+  assert.equal(isScored(START.y, -7000), true);
   assert.equal(isScored(START.y, -60_000), true);
-  assert.equal(isScored(START.y + 60, -4000), true);
-  assert.equal(isScored(START.y - 200, -4000), false);
+  assert.equal(isScored(START.y + 60, -7000), true);
+  assert.equal(isScored(START.y - 200, -7000), false);
 });
 
 test("an edge turns the mascot back slower and squashes it for a moment", () => {
-  const flight = fly({ x: 0, y: -2500 });
+  const flight = fly({ x: 0, y: -4000 });
   const hit = flight.findIndex(({ impact }) => impact !== null);
 
   assert.ok(flight[hit].velocity.y > 0 && flight[hit].velocity.y < -flight[hit - 1].velocity.y);

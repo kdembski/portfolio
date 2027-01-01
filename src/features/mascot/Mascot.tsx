@@ -7,16 +7,33 @@ import { getSwing, getSwingVelocity, type PointerSample } from "@/features/masco
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import Portal from "@/features/mascot/portal/Portal";
-import { ARM_LENGTH } from "@/features/mascot/sign/frames";
+import { ARM_LENGTH, SIGN } from "@/features/mascot/sign/frames";
+import { useNeonFlicker } from "@/features/mascot/sign/use-neon-flicker";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
+import { useLocale } from "@/shared/i18n/use-locale";
 import "@/features/mascot/mascot.css";
+
+const backToTop = { en: "Back to top", pl: "Wróć na górę" };
 
 /** Arm pixels covered by the body. */
 const HIDDEN_ARM = 9;
 
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
+
+const FRAME_GLOW = "drop-shadow-[0_0_5px_var(--sign-frame)]";
+
+/** Groups of sign.svg, bottom to top: the board and the post cover the glow of the frame. Neon is lit only on the open sign. */
+const SIGN_LAYERS = [
+  { id: "frame-top", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
+  { id: "frame-right", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
+  { id: "frame-bottom", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
+  { id: "frame-left", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
+  { id: "board", neon: false, lit: "", unlit: "brightness-40" },
+  { id: "arrow", neon: true, lit: "", unlit: "brightness-40" },
+  { id: "post", neon: false, lit: "", unlit: "" },
+];
 
 /** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
 function getArmPath(arm: number, drop: number) {
@@ -41,16 +58,19 @@ function getBounds(corner: HTMLElement): Bounds {
 
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
+  const locale = useLocale();
   const { pose, offset, arm, sign, portals } = view;
+  const lit = sign?.column === SIGN.open;
+  const flying = offset.x !== 0 || offset.y !== 0;
 
   const cornerRef = useRef<HTMLDivElement>(null);
+  const signRef = useNeonFlicker<HTMLButtonElement>(lit);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
 
   function press(event: PointerEvent<HTMLElement>) {
     if (pressRef.current || event.button !== 0) return;
 
     const start = { x: event.clientX, y: event.clientY };
-    const flying = offset.x !== 0 || offset.y !== 0;
 
     event.currentTarget.setPointerCapture(event.pointerId);
     pressRef.current = { pointerId: event.pointerId, start, dragging: flying, swing: [] };
@@ -91,16 +111,26 @@ export default function Mascot() {
           left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge. */}
       <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">
         <button
+          ref={signRef}
           type="button"
           onClick={scrollToTop}
-          aria-label="Back to top"
-          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer overflow-hidden ${sign ? "" : "invisible"}`}
+          aria-label={backToTop[locale]}
+          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer ${sign ? "" : "invisible"}`}
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-          <svg aria-hidden width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
-            <use href={`${signSprite.src}#sign`} />
-          </svg>
+          {SIGN_LAYERS.map((layer) => (
+            <span
+              key={layer.id}
+              aria-hidden
+              data-neon={layer.neon || undefined}
+              className={`absolute inset-0 overflow-hidden ${lit ? layer.lit : layer.unlit}`}
+            >
+              <svg width={336} height={87} viewBox="0 0 112 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
+                <use href={`${signSprite.src}#${layer.id}`} />
+              </svg>
+            </span>
+          ))}
         </button>
         <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
           {/* Arm: over the post, behind the body. */}
@@ -125,9 +155,11 @@ export default function Mascot() {
               <rect x="13" y="10" width="2" height="2" />
             </g>
           </svg>
-          {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button. */}
+          {/* Drag area: from the top of the idle body down, without its left edge, which overlaps the sign's button.
+              Away from the corner it reaches 60px past the sprite on every side, so the moving ball can be caught. */}
           <div
-            className="pointer-events-auto absolute top-5.25 right-0 bottom-0 left-3.75 cursor-grab touch-none select-none active:cursor-grabbing"
+            data-flying={flying || undefined}
+            className={`pointer-events-auto absolute cursor-grab touch-none select-none active:cursor-grabbing ${flying ? "-inset-15" : "top-5.25 right-0 bottom-0 left-3.75"}`}
             onPointerDown={press}
             onPointerMove={pull}
             onLostPointerCapture={letGo}

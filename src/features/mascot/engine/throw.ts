@@ -23,7 +23,7 @@ export interface Throw {
 
 /** The swing is at most this last part of the pointer's way; its speed is measured at its very end. */
 const SWING_MS = 400;
-const SPEED_MS = 80;
+const SPEED_MS = 50;
 /** Shortest time to measure a speed over: one frame. */
 const MIN_SPEED_MS = 16;
 
@@ -32,14 +32,12 @@ const TURN_PX = 10;
 /** A swing this long throws at its own speed; a shorter one throws weaker, a longer one harder. */
 const EVEN_SWING_PX = 300;
 /** How much the length of the swing counts; 0 ignores it. */
-const LENGTH_POWER = 0.45;
+const LENGTH_POWER = 0.2;
 
-/** A slower release just lets the mascot go. */
+/** A slower release on the floor just lets the mascot go; in the air it falls at any speed. */
 const MIN_THROW_SPEED = 500;
-/** A swing this fast throws at its own speed; a slower one throws weaker, a faster one harder. */
-const EVEN_SWING_SPEED = 1000;
-/** How much the strength of the swing counts; 0 throws at the speed of the swing. */
-const SWING_POWER = 0.1;
+/** Share of the swing's speed that the throw gets. */
+const THROW_SHARE = 0.6;
 /** A mascot rolling slower than this stops. */
 const END_SPEED = 250;
 /** A weaker bounce off the floor turns into rolling. */
@@ -102,14 +100,12 @@ export function getSwingVelocity(samples: PointerSample[], now: number): Point {
   return { x: way.x * gain, y: way.y * gain };
 }
 
-/** The flight after a release; null when the swing was too weak. */
+/** The flight after a release; null on the floor when the swing was too weak. */
 export function startThrow(place: Point, velocity: Point, bounds: Bounds, portalY: number | null = null): Throw | null {
   const speed = Math.hypot(velocity.x, velocity.y);
-  if (speed < MIN_THROW_SPEED) return null;
+  if (place.y >= bounds.maxY && speed < MIN_THROW_SPEED) return null;
 
-  const share = (speed / EVEN_SWING_SPEED) ** SWING_POWER;
-
-  return { place, velocity: { x: velocity.x * share, y: velocity.y * share }, bounds, portalY, scored: false, impact: null };
+  return { place, velocity: { x: velocity.x * THROW_SHARE, y: velocity.y * THROW_SHARE }, bounds, portalY, scored: false, impact: null };
 }
 
 function flyAlong(place: number, velocity: number, min: number, max: number, seconds: number) {

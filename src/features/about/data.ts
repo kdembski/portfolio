@@ -13,24 +13,42 @@ export const experience = [
     role: "Frontend Developer",
     company: "Currenda, Sopot",
     icon: LuComponent,
-    period: "10.2023 - present",
-    summary: "Built the company's design system from scratch.",
-    parts: ["design tokens", "component library", "Figma components", "API", "CLI", "MCP server"],
-    points: [
-      "Automated development and release processes via MCP servers integrating Jira, Bitbucket, and Figma.",
-    ],
+    period: { en: "10.2023 - present", pl: "10.2023 - obecnie" },
+    summary: {
+      en: "Built the company's design system from scratch.",
+      pl: "Zbudowałem od podstaw firmowy design system.",
+    },
+    parts: {
+      en: ["design tokens", "component library", "Figma components", "API", "CLI", "MCP server"],
+      pl: ["tokeny", "biblioteka komponentów", "komponenty w Figmie", "API", "CLI", "serwer MCP"],
+    },
+    points: {
+      en: ["Automated development and release processes via MCP servers integrating Jira, Bitbucket, and Figma."],
+      pl: ["Zautomatyzowałem procesy developmentu i wydań za pomocą serwerów MCP integrujących Jirę, Bitbucketa i Figmę."],
+    },
   },
   {
     role: "Frontend Developer",
     company: "Virtua, Wrocław",
     icon: LuAppWindow,
-    period: "05.2021 - 10.2023",
-    summary: "Built a business application for a US client and online stores on Magento and Shopify.",
-    points: [
-      "Developed a business application: new features, component library, unit and e2e tests.",
-      "Worked directly with a US-based client.",
-      "Optimized frontend performance using Lighthouse and Core Web Vitals.",
-      "Developed online stores on Magento and Shopify.",
-    ],
+    period: { en: "05.2021 - 10.2023", pl: "05.2021 - 10.2023" },
+    summary: {
+      en: "Built a business application for a US client and online stores on Magento and Shopify.",
+      pl: "Tworzyłem aplikację biznesową dla klienta z USA oraz sklepy internetowe na Magento i Shopify.",
+    },
+    points: {
+      en: [
+        "Developed a business application: new features, component library, unit and e2e tests.",
+        "Worked directly with a US-based client.",
+        "Optimized frontend performance using Lighthouse and Core Web Vitals.",
+        "Developed online stores on Magento and Shopify.",
+      ],
+      pl: [
+        "Rozwijałem aplikację biznesową: nowe funkcje, biblioteka komponentów, testy jednostkowe i e2e.",
+        "Współpracowałem bezpośrednio z klientem z USA.",
+        "Optymalizowałem wydajność frontendu z użyciem Lighthouse i Core Web Vitals.",
+        "Rozwijałem sklepy internetowe na Magento i Shopify.",
+      ],
+    },
   },
 ];

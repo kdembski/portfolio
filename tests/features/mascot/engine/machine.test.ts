@@ -88,6 +88,7 @@ test("opening plays the frames of the current version", () => {
     [1, 14, 1, 25],
     [2, 14, 2, 25],
     [2, 14, 3, 55],
+    [2, 14, 7, 30],
   ]);
 });
 
@@ -96,9 +97,10 @@ test("closing plays the frames of the current version", () => {
 
   assert.deepEqual(play(reduce(held, { type: "scroll", scrolled: false })).frames, [
     [0, 14, 4, 35],
-    [2, 15, 3, 70],
-    [2, 14, 5, 35],
-    [1, 11, 6, 30],
+    [0, 14, 7, 30],
+    [2, 15, 3, 90],
+    [2, 12, 5, 25],
+    [1, 11, 6, 20],
     [1, 0, null, 40],
     [1, 0, null, 50],
   ]);

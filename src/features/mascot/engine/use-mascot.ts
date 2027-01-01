@@ -11,6 +11,7 @@ import {
 } from "@/features/mascot/engine/machine";
 import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
+import { getTranslatedPath } from "@/shared/i18n/locale";
 
 const SIGN_SCROLL_PX = 300;
 
@@ -37,7 +38,8 @@ interface Mascot {
 export function useMascot(): Mascot {
   const [state, dispatch] = useReducer(reduce, initialState);
   const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > SIGN_SCROLL_PX, () => false);
-  const path = usePathname();
+  // Behaviors name their pages by the English path.
+  const path = getTranslatedPath("en", usePathname());
   const signDelay = getSignDelay(state);
   const bodyDelay = getBodyDelay(state);
   const view = getView(state);

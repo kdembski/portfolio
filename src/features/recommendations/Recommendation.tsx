@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import RecommendationCard from "@/features/recommendations/RecommendationCard";
 import type { recommendations } from "@/features/recommendations/data";
+import { useLocale } from "@/shared/i18n/use-locale";
 
 const LINES = 3;
 
-// Longest word-boundary cut of `text` that, followed by "… more", fits in LINES lines of `el`.
+const moreLabels = { en: "more", pl: "więcej" };
+
+// Longest word-boundary cut of `text` that, followed by "… " and `more`, fits in LINES lines of `el`.
 // Returns null when the whole text fits.
-function findCut(el: HTMLElement, text: string): number | null {
+function findCut(el: HTMLElement, text: string, more: string): number | null {
   const probe = el.cloneNode() as HTMLElement; // shallow: same classes, no children
   probe.style.cssText = `position:absolute;visibility:hidden;width:${el.clientWidth}px`;
   el.after(probe);
@@ -24,7 +27,7 @@ function findCut(el: HTMLElement, text: string): number | null {
     let hi = text.length;
     while (lo < hi) {
       const mid = (lo + hi + 1) >> 1;
-      if (fits(text.slice(0, mid) + "… more")) lo = mid;
+      if (fits(text.slice(0, mid) + `… ${more}`)) lo = mid;
       else hi = mid - 1;
     }
     const space = text.lastIndexOf(" ", lo);
@@ -36,6 +39,8 @@ function findCut(el: HTMLElement, text: string): number | null {
 
 export default function Recommendation({ r }: { r: (typeof recommendations)[number] }) {
   const ref = useRef<HTMLQuoteElement>(null);
+  const locale = useLocale();
+  const more = moreLabels[locale];
   const [open, setOpen] = useState(false);
   // undefined = not measured yet (CSS clamp as fallback), null = text fits.
   const [cut, setCut] = useState<number | null>();
@@ -43,15 +48,15 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
   useEffect(() => {
     const el = ref.current;
     if (!el || open) return;
-    const ro = new ResizeObserver(() => setCut(findCut(el, r.text)));
+    const ro = new ResizeObserver(() => setCut(findCut(el, r.text, more)));
     ro.observe(el.parentElement!);
     return () => ro.disconnect();
-  }, [open, r.text]);
+  }, [open, r.text, more]);
 
   const collapsed = !open && cut != null;
 
   return (
-    <RecommendationCard r={r}>
+    <RecommendationCard r={r} locale={locale}>
       <blockquote
         ref={ref}
         lang="pl"
@@ -64,10 +69,10 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
             <button
               type="button"
               onClick={() => setOpen(true)}
-              lang="en"
+              lang={locale}
               className="cursor-pointer text-muted-foreground hover:underline"
             >
-              more
+              {more}
             </button>
           </>
         ) : (

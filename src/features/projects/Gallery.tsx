@@ -3,9 +3,15 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import { useLocale } from "@/shared/i18n/use-locale";
 
-// One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows and drag.
-// A click opens an item full screen, where arrows and the arrow keys move through the gallery's items.
+const labels = {
+  en: { previous: "Previous screenshot", next: "Next screenshot" },
+  pl: { previous: "Poprzedni zrzut ekranu", next: "Następny zrzut ekranu" },
+};
+
+// One image per tile, tiles side by side at a fixed height; a row wider than the page is a slider with arrows and drag,
+// on mobile edge to edge and touch only. A click opens an item full screen, with arrows, the arrow keys and touch swipe.
 export type GalleryItem = { src: StaticImageData; alt: string };
 
 const TILE_HEIGHT = 192;
@@ -36,11 +42,16 @@ function getTileHeight(items: GalleryItem[], rowWidth: number) {
 const arrowClass =
   "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background shadow-lg hover:bg-accent";
 
+// Full screen: both arrows next to each other below the image on mobile, at the sides of the screen from sm up.
+const dialogArrowClass = `${arrowClass} p-3 max-sm:top-auto max-sm:bottom-2 max-sm:translate-y-0`;
+
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
   const surface = filled ? "bg-white" : "";
+  const { previous, next } = labels[useLocale()];
   const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState<number | null>(null);
+  // Full screen items side by side, each as wide as the screen.
+  const slides = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const drag = useRef({ startX: 0, startLeft: 0, moved: false, lastX: 0, lastTime: 0, velocity: 0 });
   // Animation frame of the running glide, 0 when there is none.
@@ -48,7 +59,6 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   const [tileHeight, setTileHeight] = useState(TILE_HEIGHT);
   const [hasPrevious, setHasPrevious] = useState(false);
   const [hasNext, setHasNext] = useState(false);
-  const current = open === null ? null : items[open];
 
   function updateArrows() {
     // The observer can still fire after unmount, when the ref is already cleared.
@@ -61,8 +71,8 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
 
   // The observer also reports the initial size, so this sets the tile height and the arrows on mount too.
   useEffect(() => {
-    const observer = new ResizeObserver(() => {
-      if (row.current) setTileHeight(getTileHeight(items, row.current.clientWidth));
+    const observer = new ResizeObserver(([entry]) => {
+      setTileHeight(getTileHeight(items, entry.contentRect.width));
       updateArrows();
     });
     observer.observe(row.current!);
@@ -154,13 +164,19 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
   }
 
   function show(index: number) {
-    setOpen(index);
-    dialog.current?.showModal();
+    dialog.current!.showModal();
+    showSlide(index);
+  }
+
+  function showSlide(index: number) {
+    slides.current!.scrollTo({ left: index * slides.current!.clientWidth, behavior: "instant" });
   }
 
   // Moves the full screen view by the given number of items, wrapping around at the ends.
   function move(step: number) {
-    setOpen((index) => (index === null ? null : (index + step + items.length) % items.length));
+    const { scrollLeft, clientWidth } = slides.current!;
+    const index = Math.round(scrollLeft / clientWidth);
+    showSlide((index + step + items.length) % items.length);
   }
 
   // The click must not reach the dialog, which would close it.
@@ -178,7 +194,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
 
   return (
     <>
-      <div className="relative">
+      <div className="relative max-sm:-mx-3">
         <div
           ref={row}
           onScroll={updateArrows}
@@ -188,7 +204,7 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           onWheel={stopGlide}
           onClickCapture={onClickCapture}
           style={{ gap: TILE_GAP }}
-          className="flex active:cursor-grabbing overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth"
+          className="flex active:cursor-grabbing overflow-x-auto max-sm:px-3 [scrollbar-width:none] motion-safe:scroll-smooth"
         >
           {items.map((item, i) => (
             <button
@@ -209,12 +225,12 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
           ))}
         </div>
         {hasPrevious && (
-          <button type="button" aria-label="Previous screenshot" onClick={() => slide(-1)} className={`${arrowClass} left-0 p-2 -translate-x-1/2`}>
+          <button type="button" aria-label={previous} onClick={() => slide(-1)} className={`${arrowClass} left-0 p-2 -translate-x-1/2 max-sm:hidden`}>
             <LuChevronLeft size={20} aria-hidden />
           </button>
         )}
         {hasNext && (
-          <button type="button" aria-label="Next screenshot" onClick={() => slide(1)} className={`${arrowClass} right-0 p-2 translate-x-1/2`}>
+          <button type="button" aria-label={next} onClick={() => slide(1)} className={`${arrowClass} right-0 p-2 translate-x-1/2 max-sm:hidden`}>
             <LuChevronRight size={20} aria-hidden />
           </button>
         )}
@@ -224,17 +240,22 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
       <dialog
         ref={dialog}
         onClick={() => dialog.current?.close()}
-        onClose={() => setOpen(null)}
         onKeyDown={onKeyDown}
-        className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/85 sm:p-10"
+        className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out bg-transparent backdrop:bg-black/85"
       >
-        {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full select-none rounded-lg ${surface}`} />}
-        {current && items.length > 1 && (
+        <div ref={slides} className="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]">
+          {items.map((item) => (
+            <div key={item.src.src} className="flex size-full shrink-0 snap-center snap-always items-center justify-center p-4 max-sm:pb-16 sm:p-10">
+              <Image src={item.src} alt={item.alt} className={`h-auto max-h-full w-auto max-w-full select-none rounded-lg ${surface}`} />
+            </div>
+          ))}
+        </div>
+        {items.length > 1 && (
           <>
-            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-2 sm:p-3`}>
+            <button type="button" aria-label={previous} onClick={(e) => onMoveClick(e, -1)} className={`${dialogArrowClass} max-sm:right-[calc(50%+0.5rem)] sm:left-4`}>
               <LuChevronLeft className="size-5 sm:size-8" aria-hidden />
             </button>
-            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4 p-2 sm:p-3`}>
+            <button type="button" aria-label={next} onClick={(e) => onMoveClick(e, 1)} className={`${dialogArrowClass} max-sm:left-[calc(50%+0.5rem)] sm:right-4`}>
               <LuChevronRight className="size-5 sm:size-8" aria-hidden />
             </button>
           </>
