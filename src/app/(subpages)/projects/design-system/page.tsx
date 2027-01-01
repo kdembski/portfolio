@@ -3,28 +3,29 @@ import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
 import Section from "@/features/projects/Section";
 import Shots from "@/features/projects/Shots";
-import tokensPalette from "@/app/(subpages)/projects/design-system/images/tokens-palette.png";
-import tokensButton from "@/app/(subpages)/projects/design-system/images/tokens-button.png";
-import tokensInput from "@/app/(subpages)/projects/design-system/images/tokens-input.png";
-import figmaList from "@/app/(subpages)/projects/design-system/images/figma-list.png";
-import figmaButton from "@/app/(subpages)/projects/design-system/images/figma-button.png";
-import figmaButtonIcon from "@/app/(subpages)/projects/design-system/images/figma-button-icon.png";
-import figmaPopup from "@/app/(subpages)/projects/design-system/images/figma-popup.png";
-import figmaNotification from "@/app/(subpages)/projects/design-system/images/figma-notification.png";
-import figmaChip from "@/app/(subpages)/projects/design-system/images/figma-chip.png";
-import figmaTextField from "@/app/(subpages)/projects/design-system/images/figma-text-field.png";
-import figmaDatePicker from "@/app/(subpages)/projects/design-system/images/figma-date-picker.png";
-import figmaPlugin from "@/app/(subpages)/projects/design-system/images/figma-plugin.png";
-import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/figma-plugin-tokens.png";
-import storybook from "@/app/(subpages)/projects/design-system/images/storybook.png";
-import exampleButton from "@/app/(subpages)/projects/design-system/images/example-button.png";
-import exampleAsidePanel from "@/app/(subpages)/projects/design-system/images/example-aside-panel.png";
-import exampleTabs from "@/app/(subpages)/projects/design-system/images/example-tabs.png";
-import exampleSelect from "@/app/(subpages)/projects/design-system/images/example-select.png";
-import exampleTimeline from "@/app/(subpages)/projects/design-system/images/example-timeline.png";
-import exampleAlert from "@/app/(subpages)/projects/design-system/images/example-alert.png";
-import playgroundButton from "@/app/(subpages)/projects/design-system/images/playground-button.png";
-import playground from "@/app/(subpages)/projects/design-system/images/playground.png";
+import tokensPalette from "@/app/(subpages)/projects/design-system/images/tokens-palette.webp";
+import tokensButton from "@/app/(subpages)/projects/design-system/images/tokens-button.webp";
+import tokensInput from "@/app/(subpages)/projects/design-system/images/tokens-input.webp";
+import tokensNotification from "@/app/(subpages)/projects/design-system/images/tokens-notification.webp";
+import figmaList from "@/app/(subpages)/projects/design-system/images/figma-list.webp";
+import figmaButton from "@/app/(subpages)/projects/design-system/images/figma-button.webp";
+import figmaButtonIcon from "@/app/(subpages)/projects/design-system/images/figma-button-icon.webp";
+import figmaPopup from "@/app/(subpages)/projects/design-system/images/figma-popup.webp";
+import figmaNotification from "@/app/(subpages)/projects/design-system/images/figma-notification.webp";
+import figmaChip from "@/app/(subpages)/projects/design-system/images/figma-chip.webp";
+import figmaTextField from "@/app/(subpages)/projects/design-system/images/figma-text-field.webp";
+import figmaDatePicker from "@/app/(subpages)/projects/design-system/images/figma-date-picker.webp";
+import figmaPlugin from "@/app/(subpages)/projects/design-system/images/figma-plugin.webp";
+import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/figma-plugin-tokens.webp";
+import storybook from "@/app/(subpages)/projects/design-system/images/storybook.webp";
+import exampleButton from "@/app/(subpages)/projects/design-system/images/example-button.webp";
+import exampleAsidePanel from "@/app/(subpages)/projects/design-system/images/example-aside-panel.webp";
+import exampleTabs from "@/app/(subpages)/projects/design-system/images/example-tabs.webp";
+import exampleSelect from "@/app/(subpages)/projects/design-system/images/example-select.webp";
+import exampleTimeline from "@/app/(subpages)/projects/design-system/images/example-timeline.webp";
+import exampleAlert from "@/app/(subpages)/projects/design-system/images/example-alert.webp";
+import playgroundButton from "@/app/(subpages)/projects/design-system/images/playground-button.webp";
+import playground from "@/app/(subpages)/projects/design-system/images/playground.webp";
 
 const project = getProject("design-system");
 
@@ -79,11 +80,12 @@ export default function DesignSystem() {
         </p>
         <Shots
           items={[
-            { src: tokensPalette, alt: "Brand layer: primary, secondary and surface color palettes with different values in each mode" },
+            { src: tokensPalette, alt: "Brand layer: primary color palette with different values in each mode" },
             { src: tokensButton, alt: "Component layer: Button color tokens referencing semantic tokens in each mode" },
             { src: tokensInput, alt: "Component layer: Text Field color tokens referencing semantic tokens in each mode" },
+            { src: tokensNotification, alt: "Component layer: Alert color tokens referencing semantic tokens in each mode" },
           ]}
-          caption="Tokens in Figma Variables, one column per mode: the brand palette, then Button and Text Field component tokens. Click a screenshot to enlarge it."
+          caption="Tokens in Figma Variables, one column per mode: the brand palette, then Button, Text Field and Alert component tokens. Click a screenshot to enlarge it."
         />
       </Section>
 
