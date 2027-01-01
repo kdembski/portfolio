@@ -30,6 +30,13 @@ export const projects: Project[] = [
       "An international Magento store of the pen maker Lamy, which I maintained and developed for five countries.",
     stack: ["Magento", "PHP", "Less", "Knockout", "jQuery"],
   },
+  {
+    slug: "schronisko-bukowina",
+    title: "Schronisko Bukowina Online Store",
+    summary:
+      "A Magento grocery store with thousands of products, whose whole frontend I built from scratch on Hyvä.",
+    stack: ["Magento", "Hyvä", "Tailwind CSS", "Alpine.js"],
+  },
 ];
 
 export function getProject(slug: string) {
