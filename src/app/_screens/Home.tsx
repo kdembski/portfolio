@@ -12,6 +12,7 @@ import RecommendationHighlight from "@/features/recommendations/RecommendationHi
 import Timeline from "@/features/about/Timeline";
 import { experience, primarySkills } from "@/features/about/data";
 import LanguageSwitch from "@/features/layout/LanguageSwitch";
+import ThemeToggle from "@/features/layout/ThemeToggle";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
 
 // Simple Icons (si) has the brand logos; keyed by primarySkills names, with brand colors.
@@ -83,7 +84,10 @@ export default function Home({ locale }: { locale: Locale }) {
       <section className="flex flex-col gap-4">
         <div className="flex items-baseline justify-between gap-6">
           <h1 className="text-4xl font-semibold">Karol Dembski</h1>
-          <LanguageSwitch />
+          <div className="flex items-center gap-4">
+            <LanguageSwitch />
+            <ThemeToggle />
+          </div>
         </div>
         <p className="text-balance font-mono text-base text-muted-foreground">{content.intro}</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
