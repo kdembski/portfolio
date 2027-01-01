@@ -15,8 +15,6 @@ import figmaNotification from "@/app/(subpages)/projects/design-system/images/fi
 import figmaChip from "@/app/(subpages)/projects/design-system/images/figma-chip.webp";
 import figmaTextField from "@/app/(subpages)/projects/design-system/images/figma-text-field.webp";
 import figmaDatePicker from "@/app/(subpages)/projects/design-system/images/figma-date-picker.webp";
-import figmaPlugin from "@/app/(subpages)/projects/design-system/images/figma-plugin.webp";
-import figmaPluginTokens from "@/app/(subpages)/projects/design-system/images/figma-plugin-tokens.webp";
 import storybook from "@/app/(subpages)/projects/design-system/images/storybook.webp";
 import exampleButton from "@/app/(subpages)/projects/design-system/images/example-button.webp";
 import exampleAsidePanel from "@/app/(subpages)/projects/design-system/images/example-aside-panel.webp";
@@ -31,7 +29,7 @@ const project = getProject("design-system");
 
 export const metadata: Metadata = { title: project.title, description: project.summary };
 
-// Token path shown as inline code.
+// Token path or package name shown as inline code.
 function Token({ children }: { children: string }) {
   return (
     <code className="rounded-md bg-muted box-decoration-clone px-1 py-0.5 font-mono text-sm wrap-anywhere">
@@ -114,17 +112,20 @@ export default function DesignSystem() {
 
       <Section title="Figma plugin">
         <p>
-          A React Figma plugin exports tokens from Figma, validates them and publishes them as a new version.
-          Before publishing it shows a diff against the last version, so designers see exactly which tokens
-          change.
+          The plugin connects Figma with the rest of the design system. It converts Figma Variables to the
+          custom JSON-based token format and lets designers browse the tokens in it, exactly as they will be
+          published.
         </p>
-        <Shots
-          items={[
-            { src: figmaPluginTokens, alt: "Figma plugin showing the exported Button tokens as a JSON tree" },
-            { src: figmaPlugin, alt: "Figma plugin showing a side-by-side diff of changed button tokens" },
-          ]}
-          caption="The plugin's token view, with the exported tokens as a JSON tree, and its change view, with values before and after, ready to publish."
-        />
+        <p>
+          Before publishing, the plugin compares the local version in Figma with the published one and lists
+          the differences, so designers know exactly which changes they are pushing. The tokens are then
+          validated and published as a new version. Icon sets are published from the same plugin, also with a
+          list of changes to review first.
+        </p>
+        <p>
+          The whole plugin is written in React and Tailwind CSS, on top of the{" "}
+          <Token>create-figma-plugin</Token> library.
+        </p>
       </Section>
 
       <Section title="API and CLI">
