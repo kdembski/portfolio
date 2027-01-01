@@ -19,18 +19,6 @@ const SPARKS = [
   { x: 54, y: 62, delay: 0.75 },
 ];
 
-/** Where the pixels of the burst fly to when the portal opens or closes. */
-const BURST = [
-  { x: 48, y: -78 },
-  { x: 78, y: -36 },
-  { x: 60, y: 6 },
-  { x: 84, y: 42 },
-  { x: 42, y: 84 },
-  { x: -48, y: -72 },
-  { x: -66, y: 12 },
-  { x: -42, y: 78 },
-];
-
 const GLOW = "drop-shadow-[0_0_8px_var(--portal-ring)]";
 
 function getTarget({ x, y }: { x: number; y: number }) {
@@ -78,7 +66,7 @@ export default function Portal({ side, height, open }: PortalView) {
           viewBox={`0 0 ${CASING_WIDTH} ${CASING_HEIGHT}`}
           shapeRendering="crispEdges"
           key={`casing ${open}`}
-          className={`absolute -top-2.25 left-0 h-33 w-7.5 max-w-none ${open ? "animate-[casing-open_0.2s_step-end_both]" : "animate-[casing-close_0.5s_step-end_both]"}`}
+          className={`absolute -top-2.25 left-0 h-33 w-7.5 max-w-none ${open ? "animate-[casing-open_0.2s_step-end_both]" : "animate-[casing-close_0.45s_step-end_both]"}`}
         >
           {CASING_PATHS.map(({ metal, path }) => <path key={metal} style={{ fill: `var(--casing-${metal})` }} d={path} />)}
         </svg>
@@ -88,16 +76,6 @@ export default function Portal({ side, height, open }: PortalView) {
               key={spark.delay}
               className="portal-flow absolute top-1/2 left-1/2 size-0.75 bg-(--portal-ring)"
               style={{ ...getTarget(spark), animation: `portal-spark 1s ${spark.delay - 1}s ease-in infinite` }}
-            />
-          ))}
-        </div>
-        {/* On opening once the slit bursts, on closing once the light goes out. */}
-        <div key={`burst ${open}`}>
-          {BURST.map((target) => (
-            <i
-              key={target.x}
-              className="absolute top-1/2 left-1/2 size-1.5 bg-(--portal-ring)"
-              style={{ ...getTarget(target), animation: `portal-burst 0.5s ${open ? 0.18 : 0.4}s ease-out both` }}
             />
           ))}
         </div>
