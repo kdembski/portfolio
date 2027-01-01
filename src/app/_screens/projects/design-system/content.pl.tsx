@@ -20,13 +20,13 @@ export const pl: typeof en = {
       <>
         <p>
           Zbudowałem design system w Currendzie od podstaw (2023 - obecnie): tokeny, bibliotekę komponentów, komponenty i
-          plugin do Figmy, API, CLI i serwer MCP. Blisko współpracuję z projektantami i frontend developerami i podejmuję
-          kluczowe decyzje, na przykład co staje się nowym komponentem, jak implementować funkcje i kiedy wychodzi nowa
-          wersja.
+          plugin do Figmy, API, CLI i serwer MCP. Blisko współpracowałem z projektantami i frontend developerami i podejmowałem
+          kluczowe decyzje, na przykład co powinno zostać nowym komponentem, jak implementować funkcje i kiedy wydać nową
+          wersję.
         </p>
         <p>
           Od pierwszego wydania w marcu 2024 biblioteka doczekała się 165 wersji i urosła do ponad 50 komponentów w 5
-          trybach wizualnych, używanych w 7 firmowych aplikacjach.
+          wizualnych mode&apos;ach, używanych w 7 firmowych aplikacjach.
         </p>
       </>
     ),
@@ -36,8 +36,8 @@ export const pl: typeof en = {
     title: "Tokeny jako jedyne źródło prawdy",
     body: (
       <p>
-        Każda decyzja wizualna jest zapisana w tokenie, a tokeny są podzielone na trzy warstwy. Dwie globalne to warstwa
-        marki, z surowymi wartościami takimi jak paleta, odstępy i typografia (
+        Każda decyzja wizualna jest zapisana w tokenach, które są podzielone na trzy warstwy. Dwie globalne to warstwa
+        brandowa, z surowymi wartościami takimi jak paleta kolorów, odstępy i typografia (
         <Token>global/color/primary/primary70</Token>), oraz warstwa semantyczna, która nazywa ich przeznaczenie (
         <Token>global/color/onSurface/primaryOnSurface</Token>). Warstwa komponentów odwołuje się do tokenów semantycznych
         według wariantu, typu, rozmiaru i stanu, na przykład{" "}
@@ -47,13 +47,13 @@ export const pl: typeof en = {
       </p>
     ),
     alts: {
-      tokensPalette: "Warstwa marki: paleta koloru głównego z innymi wartościami w każdym trybie",
-      tokensButton: "Warstwa komponentów: tokeny kolorów komponentu Button odwołujące się do tokenów semantycznych w każdym trybie",
-      tokensInput: "Warstwa komponentów: tokeny kolorów komponentu Text Field odwołujące się do tokenów semantycznych w każdym trybie",
-      tokensNotification: "Warstwa komponentów: tokeny kolorów komponentu Alert odwołujące się do tokenów semantycznych w każdym trybie",
+      tokensPalette: "Warstwa brandowa: paleta koloru głównego z innymi wartościami dla każdego mode'u",
+      tokensButton: "Warstwa komponentów: tokeny kolorów komponentu Button odwołujące się do tokenów semantycznych dla każdego mode'u",
+      tokensInput: "Warstwa komponentów: tokeny kolorów komponentu Text Field odwołujące się do tokenów semantycznych dla każdego mode'u",
+      tokensNotification: "Warstwa komponentów: tokeny kolorów komponentu Alert odwołujące się do tokenów semantycznych dla każdego mode'u",
     },
     caption:
-      "Tokeny w Figma Variables, jedna kolumna na tryb: paleta marki, a potem tokeny komponentów Button, Text Field i Alert. Kliknij zrzut ekranu, żeby go powiększyć.",
+      "Tokeny w Figma Variables, jedna kolumna na mode: paleta brandowa, a potem tokeny komponentów Button, Text Field i Alert. Kliknij zrzut ekranu, żeby go powiększyć.",
   },
 
   figma: {
@@ -61,7 +61,7 @@ export const pl: typeof en = {
     body: (
       <p>
         Każdy komponent w kodzie ma swój odpowiednik w Figmie. Każdy jest zbudowany z wariantów dla rozmiaru, typu, wariantu
-        i stanu, a każda właściwość wizualna jest powiązana z tokenami komponentu. Przełączenie trybu zmienia wygląd całego
+        i stanu, a każda właściwość wizualna jest powiązana z tokenami komponentu. Przełączenie mode&apos;u zmienia wygląd całego
         projektu na inny produkt, więc projektanci pracują dokładnie na tym, co dostarcza frontend.
       </p>
     ),
@@ -104,7 +104,7 @@ export const pl: typeof en = {
     body: (
       <p>
         API i CLI znajdują się w jednym monorepo, razem ze wspólną paczką core. API w Expressie przechowuje w object storage
-        każdą wersję tokenów każdego komponentu, waliduje je i udostępnia z podziałem na tryby. CLI zawiera komendy do
+        każdą wersję tokenów każdego komponentu, waliduje je i udostępnia z podziałem na mode&apos;y. CLI zawiera komendy do
         inicjalizacji design systemu, aktualizacji wersji tokenów i budowania stylów komponentów. Aplikacje przypinają wersje
         tokenów dla każdego komponentu osobno, więc zmiana w designie trafia do nich celowo, nigdy przypadkiem.
       </p>
@@ -115,8 +115,8 @@ export const pl: typeof en = {
     title: "Biblioteka komponentów i Storybook",
     body: (
       <p>
-        Biblioteka jest napisana w Vue 3 i TypeScripcie na bazie Vuetify 3. Każdy komponent czerpie style wyłącznie z
-        wygenerowanych tokenów. Storybook dokumentuje każdy komponent: ma interaktywny playground, pełne API propsów i
+        Biblioteka jest napisana w Vue 3 i TypeScripcie na bazie Vuetify 3. Każdy komponent korzysta wyłącznie ze stylów
+        wygenerowanych na bazie tokenów. Storybook dokumentuje każdy komponent: ma interaktywny playground, pełne API propsów i
         przykłady użycia. Przykłady obejmują wygląd komponentów, czyli wszystkie warianty, typy i rozmiary, a także wiele
         sposobów, w jakie komponenty są używane w docelowych aplikacjach.
       </p>
@@ -139,7 +139,7 @@ export const pl: typeof en = {
     body: (
       <p>
         Playground to aplikacja w Vue 3, w której każdy może napisać komponent w przeglądarce, na dowolnej wydanej wersji
-        biblioteki i w dowolnym trybie, i od razu zobaczyć efekt. Developerzy odtwarzają w niej błędy znalezione w swoich
+        biblioteki i z dowolnym mode&apos;em, i od razu zobaczyć efekt. Developerzy odtwarzają w niej błędy znalezione w swoich
         aplikacjach, projektanci sprawdzają, jak konkretny wariant komponentu wygląda na frontendzie, a modele AI testują
         przypadki brzegowe podczas developmentu i przed wydaniami. Istnieje też wersja bez interfejsu, która kompiluje kod
         design systemu do jednego samodzielnego pliku HTML, stworzona z myślą o budowaniu prototypów przez modele AI.

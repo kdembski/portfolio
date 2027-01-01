@@ -19,12 +19,12 @@ export const en = {
       <>
         <p>
           I built the design system at Currenda from scratch (2023 - present): design tokens, the component
-          library, Figma components and plugin, API, CLI and MCP server. I work closely with designers and
-          frontend developers and make the key decisions, such as what becomes a new component, how features are
-          implemented and when a new version ships.
+          library, Figma components and plugin, API, CLI and MCP server. I worked closely with designers
+          and frontend developers and made the key decisions, such as what became a new component, how features were
+          implemented and when a new version shipped.
         </p>
         <p>
-          Since the first release in March 2024, the library has shipped 165 versions and grown to over 50
+          After the first release in March 2024, the library shipped 165 versions and grew to over 50
           components in 5 visual modes, used across 7 company applications.
         </p>
       </>
@@ -119,8 +119,8 @@ export const en = {
     title: "Component library and Storybook",
     body: (
       <p>
-        The library is written in Vue 3 and TypeScript on top of Vuetify 3. Each component reads its styles
-        only from the generated tokens. Storybook documents every component with a live playground, the full
+        The library is written in Vue 3 and TypeScript on top of Vuetify 3. Each component uses only styles
+        generated from the tokens. Storybook documents every component with a live playground, the full
         props API and usage examples. The examples cover component appearances, such as every variant, type
         and size, as well as a wide range of ways the components are used in the final applications.
       </p>

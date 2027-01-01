@@ -55,8 +55,7 @@ export const pl: typeof en = {
           Przy tej skali liczy się każdy bajt i każde połączenie. Zapytania idą przez ponownie używane połączenia HTTP/2,
           bezpośrednio lub przez rotujące proxy, a pobieranie kończy się, gdy tylko dotrze potrzebna część strony. Każdy
           kraj ma własne trasy z priorytetami i trasą zapasową, a trasa, która zaczyna zawodzić, jest automatycznie
-          wstrzymywana. Częstotliwość zapytań, współbieżność i wielkość paczek ustawia się na serwerze, a działające
-          scrapery przejmują zmiany w ciągu minuty, bez restartu.
+          wstrzymywana. Częstotliwość zapytań, współbieżność i wielkość paczek ustawia się na serwerze.
         </p>
       </>
     ),
@@ -104,7 +103,7 @@ export const pl: typeof en = {
         </p>
         <ul className="flex list-disc flex-col gap-2 pl-6">
           <li>
-            Sonnet czyta szczegóły produktu i pisze zapytania, które scrapery uruchamiają na Ceneo, Skąpcu i Allegro.
+            Sonnet czyta szczegóły produktu i pisze zapytania, którymi scrapery szukają ofert w polskich sklepach.
           </li>
           <li>Haiku porównuje zdjęcia produktów i odrzuca oferty, które przedstawiają coś innego.</li>
           <li>

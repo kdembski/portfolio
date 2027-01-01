@@ -83,8 +83,8 @@ const contents = {
       body: (
         <>
           <p>
-            Z dala od ekranu lubię spędzać czas na świeżym powietrzu. Górskie wędrówki i spacery na łonie natury
-            pozwalają mi zwolnić i oczyścić głowę.
+            Z dala od ekranu lubię spędzać czas na świeżym powietrzu. Najlepiej resetuję głowę w górach
+            albo na spacerze, gdzieś bliżej natury.
           </p>
           <p>
             Lubię też gry, które wymagają myślenia i planowania: strategiczne, logiczne i karciane.

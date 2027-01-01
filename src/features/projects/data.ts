@@ -16,7 +16,7 @@ export const projects: Project[] = [
     title: { en: "Design System", pl: "Design System" },
     summary: {
       en: "A company-wide design system built from scratch that keeps frontend and design in sync.",
-      pl: "Zbudowany od podstaw firmowy design system, który utrzymuje spójność frontendu i designu.",
+      pl: "Zbudowany od podstaw firmowy design system, synchronizujący frontend i design.",
     },
     stack: ["Vue 3", "React", "Express", "Storybook", "Figma", "MCP"],
   },

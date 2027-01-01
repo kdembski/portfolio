@@ -54,8 +54,7 @@ export const en = {
           At this volume every byte and connection counts. Requests go over reused HTTP/2 connections, directly or
           through rotating proxies, and a download stops as soon as the needed part of the page has arrived. Each
           country has its own prioritized routes with a fallback, and a route that starts failing is paused
-          automatically. Request rate, concurrency and batch size are set on the server and picked up by running
-          scrapers within a minute, without a restart.
+          automatically. Request rate, concurrency and batch size are set on the server.
         </p>
       </>
     ),
@@ -104,8 +103,7 @@ export const en = {
         </p>
         <ul className="flex list-disc flex-col gap-2 pl-6">
           <li>
-            Sonnet reads the product details and writes search queries, which the scrapers run on Ceneo, Skąpiec and
-            Allegro.
+            Sonnet reads the product details and writes the queries the scrapers use to find offers in Polish shops.
           </li>
           <li>Haiku compares product photos and drops offers that show something else.</li>
           <li>

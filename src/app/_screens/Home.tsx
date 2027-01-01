@@ -43,7 +43,7 @@ const contents = {
         Software Engineer z <span className="text-primary-text">ponad 5-letnim</span> doświadczeniem w tworzeniu aplikacji webowych, design systemów i narzędzi wokół nich.
       </>
     ),
-    contact: "Napisz do mnie",
+    contact: "Skontaktuj się",
     about: "O mnie",
     projects: { title: "Co zbudowałem", linkLabel: "Wszystkie projekty" },
     experience: { title: "Gdzie pracowałem", linkLabel: "Całe doświadczenie" },

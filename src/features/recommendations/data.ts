@@ -28,13 +28,13 @@ To osoba, która łączy solidne kompetencje techniczne z odpowiedzialnością, 
     },
     highlight: {
       en: "The time from a request to delivery is usually shorter than the meetings with the business about naming the services.",
-      pl: "Czas od zgłoszenia potrzeby do realizacji zazwyczaj jest krótszy niż spotkania z 'biznesem' na temat ustalania nazw usług.",
+      pl: "Czas od zgłoszenia potrzeby do realizacji zazwyczaj jest krótszy niż spotkania z biznesem na temat ustalania nazw usług.",
     },
     text: `Karol przyszedł do Currendy i stworzył nowoczesną bibliotekę komponentów tak jak to powinno się robić - zintegrowaną z Design System firmy, przyjemną w używaniu, rozszerzalną o niekiedy zbyt oryginalne pomysły projektantów i świetnie udokumentowaną.
 
 Technicznie to magik w Typescript i Vue, a do tego mocno skupiony na tym, żeby interfejs był przyjazny użytkownikowi w praktyce, a nie tylko ładnie wyglądał na makiecie.
 
-Co jednak jest dla mnie chyba najbardziej imponujące to szybkość 'dowożenia' tematów. Czas od zgłoszenia potrzeby do realizacji zazwyczaj jest krótszy niż spotkania z 'biznesem' na temat ustalania nazw usług. Nie mam też na myśli czasów AI, to jest doświadczenie z Karolem sprzed ery promptowania.
+Co jednak jest dla mnie chyba najbardziej imponujące to szybkość dowożenia tematów. Czas od zgłoszenia potrzeby do realizacji zazwyczaj jest krótszy niż spotkania z biznesem na temat ustalania nazw usług. Nie mam też na myśli czasów AI, to jest doświadczenie z Karolem sprzed ery promptowania.
 
 Oczywista rekomendacja, polecam.`,
   },

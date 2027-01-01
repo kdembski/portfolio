@@ -50,8 +50,8 @@ export const pl: typeof en = {
         </p>
         <p>
           Częścią pracy było przyspieszanie sklepów. Na podstawie Lighthouse i Core Web Vitals optymalizowałem obrazy,
-          głównie przez konwersję do WebP, dodałem lazy loading i ograniczyłem JavaScript ładowany na każdej stronie do
-          skryptów, których ona potrzebuje.
+          głównie przez konwersję do WebP, dodałem lazy loading i ograniczyłem liczbę skryptów ładowanych przez
+          poszczególne strony.
         </p>
       </>
     ),
