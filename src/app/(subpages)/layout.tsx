@@ -19,7 +19,7 @@ export default function SubpagesLayout({ children }: LayoutProps<"/">) {
 
   return (
     <>
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-6 px-3 sm:px-6 py-6">
+      <header className="mx-auto flex w-full max-w-3xl items-center justify-between gap-6 px-3 sm:px-6 py-4">
         <Link href="/" className="font-semibold">Karol Dembski</Link>
         <div className="flex items-center gap-4 text-sm">
           <nav className="hidden gap-4 sm:flex">{links}</nav>
@@ -28,7 +28,7 @@ export default function SubpagesLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
       {/* Each direct child of main is one section; headings and spacing are styled here. */}
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-3 sm:px-6 py-8 *:flex *:flex-col *:gap-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-3 sm:px-6 py-4 *:flex *:flex-col *:gap-4 [&_h1]:text-3xl [&_h1]:font-semibold [&_h2]:text-xl [&_h2]:font-semibold">
         {children}
       </main>
     </>

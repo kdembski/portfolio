@@ -24,7 +24,7 @@ export default function MobileMenu({ children }: { children: ReactNode }) {
         aria-label="Menu"
         className="h-dvh max-h-none w-full max-w-none touch-pinch-zoom pt-8 bg-background/90 text-foreground backdrop-blur-sm"
       >
-        <button type="button" aria-label="Close menu" className="absolute top-7 right-3 -m-2 cursor-pointer p-2 hover:opacity-70">
+        <button type="button" aria-label="Close menu" className="absolute top-5 right-3 -m-2 cursor-pointer p-2 hover:opacity-70">
           <LuX size={20} aria-hidden />
         </button>
         <nav className="flex flex-col items-center gap-8 pt-16 text-2xl [&_svg]:size-6">{children}</nav>
