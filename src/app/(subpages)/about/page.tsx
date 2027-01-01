@@ -98,14 +98,18 @@ export default function About() {
       <section>
         <h2>Outside work</h2>
         <p>
-          Hiking and nature walks; strategy, logic and card games.
+          Away from the screen, I like to be outdoors. Hiking and nature walks are how I slow down
+          and clear my head.
+        </p>
+        <p>
+          I also enjoy games that require thinking and planning ahead, like strategy, logic and card games.
         </p>
         <figure className="flex flex-col gap-4">
           {/* Wider than the text column; edge to edge on small screens. */}
           <div className="-mx-3 sm:-mx-6 lg:-mx-16">
             <Image src={lava} alt="Six photos of Lava, a black dog with amber eyes" />
           </div>
-          <figcaption className="text-sm text-muted-foreground">My dog Lava</figcaption>
+          <figcaption className="text-sm text-muted-foreground">Lava, my dog</figcaption>
         </figure>
       </section>
     </>
