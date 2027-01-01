@@ -39,8 +39,9 @@ test("a pause before letting go or a single move is no swing", () => {
   assert.deepEqual(getSwingVelocity([{ x: 90, y: 0, at: 20 }], 20), { x: 0, y: 0 });
 });
 
-test("a weak swing is no throw, a stronger one flies longer", () => {
-  assert.equal(startThrow(START, { x: 300, y: 0 }, BOUNDS), null);
+test("a weak swing is no throw on the floor but a fall in the air, a stronger one flies longer", () => {
+  assert.equal(startThrow({ ...START, y: BOUNDS.maxY }, { x: 300, y: 0 }, BOUNDS), null);
+  assert.deepEqual(startThrow(START, { x: 0, y: 0 }, BOUNDS)?.velocity, { x: 0, y: 0 });
   assert.ok(fly({ x: 2500, y: 0 }).length > fly({ x: 800, y: 0 }).length);
 });
 

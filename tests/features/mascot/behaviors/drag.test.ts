@@ -47,6 +47,14 @@ function settleBody(start: MascotState) {
   return state;
 }
 
+/** Lets the mascot go and waits until it is done falling. */
+function drop(start: MascotState) {
+  let state = reduce(start, RELEASE);
+  while (state.thrown) state = reduce(state, FLY);
+
+  return state;
+}
+
 const held = settleSign(reduce(initialState, SCROLL_DOWN));
 const dragged = run(initialState, GRAB, moveTo(700, 400));
 
@@ -83,7 +91,7 @@ test("scrolling does not end a drag or bring out a sign", () => {
   assert.equal(state.active?.behavior, drag);
   assert.equal(state.signStep, AWAY);
 
-  assert.equal(settleSign(settleBody(reduce(state, RELEASE))).signStep, HELD);
+  assert.equal(settleSign(settleBody(drop(state))).signStep, HELD);
 });
 
 test("a planted sign folds only after the mascot is home", () => {
@@ -99,7 +107,7 @@ test("the mascot follows the pointer from where it was grabbed", () => {
 });
 
 test("a grab in flight continues from the current offset", () => {
-  const flying = run(dragged, RELEASE, ...Array(6).fill(BODY_TICK));
+  const flying = run(drop(dragged), ...Array(6).fill(BODY_TICK));
   const { x, y } = flying.offset;
   assert.ok(x > -300 && x < 0);
 
@@ -109,8 +117,23 @@ test("a grab in flight continues from the current offset", () => {
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
 });
 
-test("release goes home, lands, springs up and ends idle", () => {
+test("a mascot let go in the air falls straight down and bounces before it goes home", () => {
   let state = reduce(dragged, RELEASE);
+  const heights = [];
+
+  for (; state.thrown; state = reduce(state, FLY)) {
+    assert.equal(state.offset.x, -300);
+    heights.push(state.offset.y);
+  }
+
+  const landing = heights.indexOf(BOUNDS.maxY);
+  assert.ok(landing > 0 && Math.min(...heights.slice(landing)) < -30, `${heights}`);
+  assert.deepEqual(state.releasedFrom, { x: -300, y: BOUNDS.maxY });
+  assert.equal(state.active?.phase, "exit");
+});
+
+test("release goes home, lands, springs up and ends idle", () => {
+  let state = drop(dragged);
   let last = getView(state);
 
   while (state.active) {
@@ -149,7 +172,7 @@ test("a grabbed mascot tucks its legs in, and gets them out before landing", () 
 
   assert.deepEqual([...columns, getColumn(tucked)], [1, 10, 11, 12, 5]);
 
-  for (let state = reduce(tucked, RELEASE); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
+  for (let state = drop(tucked); state.active; state = reduce(state, BODY_TICK)) columns.push(getColumn(state));
 
   assert.deepEqual(columns.slice(-7), [6, 13, 13, 2, 2, 1, 2]);
 });
@@ -176,7 +199,7 @@ test("the portal opens for a drag, stays at its height and closes once the masco
   const opened = getView(dragged).portals;
   assert.deepEqual(opened.map(({ side, open }) => [side, open]), [["left", true]]);
 
-  const home = settleBody(reduce(dragged, RELEASE));
+  const home = settleBody(drop(dragged));
   assert.deepEqual(getView(home).portals, [{ ...opened[0], open: false }]);
   assert.deepEqual(getView(reduce(home, { ...GRAB, random: 0.9 })).portals, opened);
 });
