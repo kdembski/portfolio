@@ -19,7 +19,7 @@ export const pl: typeof en = {
     body: (
       <>
         <p>
-          Zbudowałem design system w Currendzie od zera (2023 - obecnie): tokeny, bibliotekę komponentów, komponenty i
+          Zbudowałem design system w Currendzie od podstaw (2023 - obecnie): tokeny, bibliotekę komponentów, komponenty i
           plugin do Figmy, API, CLI i serwer MCP. Blisko współpracuję z projektantami i frontend developerami i podejmuję
           kluczowe decyzje, na przykład co staje się nowym komponentem, jak implementować funkcje i kiedy wychodzi nowa
           wersja.

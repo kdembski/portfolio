@@ -16,7 +16,7 @@ export const projects: Project[] = [
     title: { en: "Design System", pl: "Design System" },
     summary: {
       en: "A company-wide design system built from scratch that keeps frontend and design in sync.",
-      pl: "Zbudowany od zera firmowy design system, który utrzymuje spójność frontendu i designu.",
+      pl: "Zbudowany od podstaw firmowy design system, który utrzymuje spójność frontendu i designu.",
     },
     stack: ["Vue 3", "React", "Express", "Storybook", "Figma", "MCP"],
   },
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     title: { en: "Schronisko Bukowina Online Store", pl: "Sklep internetowy Schronisko Bukowina" },
     summary: {
       en: "A Magento grocery store with thousands of products, whose whole frontend I built from scratch on Hyvä.",
-      pl: "Sklep spożywczy na Magento z tysiącami produktów, którego cały frontend zbudowałem od zera na Hyvä.",
+      pl: "Sklep spożywczy na Magento z tysiącami produktów, którego cały frontend zbudowałem od podstaw na Hyvä.",
     },
     stack: ["Magento", "Hyvä", "Tailwind CSS", "Alpine.js"],
   },

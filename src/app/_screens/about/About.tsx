@@ -73,7 +73,7 @@ const contents = {
       </>
     ),
     experience: "Doświadczenie",
-    designSystem: (link: ReactNode, parts: string) => <>Zbudowałem od zera firmowy {link}: {parts}.</>,
+    designSystem: (link: ReactNode, parts: string) => <>Zbudowałem od podstaw firmowy {link}: {parts}.</>,
     mainSkills: "Główne umiejętności",
     otherSkills: "Pracowałem też z",
     education: { title: "Wykształcenie", field: "Automatyka i Robotyka", school: "Politechnika Wrocławska" },

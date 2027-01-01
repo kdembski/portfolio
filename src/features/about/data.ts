@@ -16,7 +16,7 @@ export const experience = [
     period: { en: "10.2023 - present", pl: "10.2023 - obecnie" },
     summary: {
       en: "Built the company's design system from scratch.",
-      pl: "Zbudowałem od zera firmowy design system.",
+      pl: "Zbudowałem od podstaw firmowy design system.",
     },
     parts: {
       en: ["design tokens", "component library", "Figma components", "API", "CLI", "MCP server"],
