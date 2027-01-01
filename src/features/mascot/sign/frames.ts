@@ -28,9 +28,9 @@ const CLOSING_FRAMES: SignFrame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 0, ms: 50 },
   { pose: SQUASH, arm: 0, ms: 40 },
-  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 30 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.leaningFolded, ms: 35 },
-  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, ms: 70 },
+  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 20 },
+  { pose: STRETCH, arm: ARM_LENGTH - 2, sign: SIGN.leaningFolded, ms: 25 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, ms: 90 },
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
