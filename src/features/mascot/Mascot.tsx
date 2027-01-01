@@ -28,8 +28,7 @@ const SIGN_LAYERS = [
   { id: "frame-bottom", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
   { id: "frame-left", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
   { id: "board", neon: false, lit: "", unlit: "brightness-40" },
-  { id: "upper-arrow", neon: true, lit: "", unlit: "brightness-40" },
-  { id: "lower-arrow", neon: true, lit: "", unlit: "brightness-40" },
+  { id: "arrow", neon: true, lit: "", unlit: "brightness-40" },
   { id: "post", neon: false, lit: "", unlit: "" },
 ];
 
