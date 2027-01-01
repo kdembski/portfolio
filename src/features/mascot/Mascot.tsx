@@ -19,6 +19,10 @@ const backToTop = { en: "Back to top", pl: "Wróć na górę" };
 /** Arm pixels covered by the body. */
 const HIDDEN_ARM = 9;
 
+/** Rows of sign.svg that hold the open sign. The button is that tall, but ends one row above the screen edge when the post sinks below it. */
+const SIGN_TOP_ROW = 2;
+const SIGN_ROWS = 24;
+
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
@@ -60,6 +64,7 @@ export default function Mascot() {
   const { view, grab, move, release } = useMascot();
   const locale = useLocale();
   const { pose, offset, arm, sign, portals } = view;
+  const drop = sign?.drop ?? 0;
   const lit = sign?.column === SIGN.open;
   const flying = offset.x !== 0 || offset.y !== 0;
 
@@ -115,8 +120,11 @@ export default function Mascot() {
           type="button"
           onClick={scrollToTop}
           aria-label={backToTop[locale]}
-          className={`pointer-events-auto absolute bottom-0 -left-6.75 h-21.75 w-10.5 cursor-pointer ${sign ? "" : "invisible"}`}
-          style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
+          className={`pointer-events-auto absolute -top-5.25 -left-6.75 w-10.5 cursor-pointer ${sign ? "" : "invisible"}`}
+          style={{
+            height: (SIGN_ROWS - Math.max(0, drop - 1)) * SPRITE_PX,
+            translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${drop * SPRITE_PX}px`,
+          }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
           {SIGN_LAYERS.map((layer) => (
@@ -124,9 +132,9 @@ export default function Mascot() {
               key={layer.id}
               aria-hidden
               data-neon={layer.neon || undefined}
-              className={`absolute inset-0 overflow-hidden ${lit ? layer.lit : layer.unlit}`}
+              className={`absolute inset-x-0 top-0 h-18 overflow-hidden ${lit ? layer.lit : layer.unlit}`}
             >
-              <svg width={336} height={87} viewBox="0 0 112 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
+              <svg width={336} height={87} viewBox="0 0 112 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px ${-SIGN_TOP_ROW * SPRITE_PX}px` }}>
                 <use href={`${signSprite.src}#${layer.id}`} />
               </svg>
             </span>
@@ -135,7 +143,7 @@ export default function Mascot() {
         <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
           {/* Arm: over the post, behind the body. */}
           <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
-            <path className="fill-(--mascot-body)" d={getArmPath(arm, sign?.drop ?? 0)} />
+            <path className="fill-(--mascot-body)" d={getArmPath(arm, drop)} />
           </svg>
           <div className="relative size-15 overflow-hidden">
             <svg aria-hidden width={840} height={60} viewBox="0 0 280 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>

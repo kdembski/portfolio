@@ -34,9 +34,9 @@ export default function RootDocument({ locale, children }: { locale: Locale; chi
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans text-base">
-        <Mascot />
         {children}
         <Footer />
+        <Mascot />
       </body>
     </html>
   );
