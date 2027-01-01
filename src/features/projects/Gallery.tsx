@@ -36,6 +36,9 @@ function getTileHeight(items: GalleryItem[], rowWidth: number) {
 const arrowClass =
   "absolute top-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-border-strong bg-background shadow-lg hover:bg-accent";
 
+// Full screen: both arrows next to each other below the image on mobile, at the sides of the screen from sm up.
+const dialogArrowClass = `${arrowClass} p-3 max-sm:top-auto max-sm:bottom-2 max-sm:translate-y-0`;
+
 // filled: solid white backdrop behind transparent images (Figma exports), in the tiles and full screen.
 export default function Gallery({ items, filled = false }: { items: GalleryItem[]; filled?: boolean }) {
   const surface = filled ? "bg-white" : "";
@@ -226,15 +229,15 @@ export default function Gallery({ items, filled = false }: { items: GalleryItem[
         onClick={() => dialog.current?.close()}
         onClose={() => setOpen(null)}
         onKeyDown={onKeyDown}
-        className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 open:flex backdrop:bg-black/85 sm:p-10"
+        className="m-0 h-full max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-transparent p-4 max-sm:pb-16 open:flex backdrop:bg-black/85 sm:p-10"
       >
         {current && <Image src={current.src} alt={current.alt} className={`h-auto max-h-full w-auto max-w-full select-none rounded-lg ${surface}`} />}
         {current && items.length > 1 && (
           <>
-            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${arrowClass} left-4 p-2 sm:p-3`}>
+            <button type="button" aria-label="Previous screenshot" onClick={(e) => onMoveClick(e, -1)} className={`${dialogArrowClass} max-sm:right-[calc(50%+0.5rem)] sm:left-4`}>
               <LuChevronLeft className="size-5 sm:size-8" aria-hidden />
             </button>
-            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${arrowClass} right-4 p-2 sm:p-3`}>
+            <button type="button" aria-label="Next screenshot" onClick={(e) => onMoveClick(e, 1)} className={`${dialogArrowClass} max-sm:left-[calc(50%+0.5rem)] sm:right-4`}>
               <LuChevronRight className="size-5 sm:size-8" aria-hidden />
             </button>
           </>
