@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Chip from "@/shared/Chip";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
@@ -6,6 +7,7 @@ import Recommendation from "@/features/recommendations/Recommendation";
 import Timeline from "@/features/about/Timeline";
 import { recommendations } from "@/features/recommendations/data";
 import { experience, primarySkills, secondarySkills } from "@/features/about/data";
+import lava from "@/app/(subpages)/about/images/lava.webp";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -98,6 +100,13 @@ export default function About() {
         <p>
           Hiking and nature walks; strategy, logic and card games.
         </p>
+        <figure className="flex flex-col gap-4">
+          {/* Wider than the text column; edge to edge on small screens. */}
+          <div className="-mx-3 sm:-mx-6 lg:-mx-16">
+            <Image src={lava} alt="Six photos of Lava, a black dog with amber eyes" />
+          </div>
+          <figcaption className="text-sm text-muted-foreground">My dog Lava</figcaption>
+        </figure>
       </section>
     </>
   );
