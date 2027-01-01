@@ -20,6 +20,9 @@ import storybook from "@/app/(subpages)/projects/design-system/images/storybook.
 import exampleButton from "@/app/(subpages)/projects/design-system/images/example-button.png";
 import exampleAsidePanel from "@/app/(subpages)/projects/design-system/images/example-aside-panel.png";
 import exampleTabs from "@/app/(subpages)/projects/design-system/images/example-tabs.png";
+import exampleSelect from "@/app/(subpages)/projects/design-system/images/example-select.png";
+import exampleTimeline from "@/app/(subpages)/projects/design-system/images/example-timeline.png";
+import exampleAlert from "@/app/(subpages)/projects/design-system/images/example-alert.png";
 import playgroundButton from "@/app/(subpages)/projects/design-system/images/playground-button.png";
 import playground from "@/app/(subpages)/projects/design-system/images/playground.png";
 
@@ -145,8 +148,11 @@ export default function DesignSystem() {
             { src: exampleButton, alt: "Button usage example: a grid of variants, types and sizes" },
             { src: exampleAsidePanel, alt: "Aside Panel usage example: navigation with nested groups, icons and counters" },
             { src: exampleTabs, alt: "Tabs usage example: vertical tabs next to a content panel" },
+            { src: exampleSelect, alt: "Select usage example: an open list of options with avatars and info icons" },
+            { src: exampleTimeline, alt: "Timeline usage example: dated entries marked with an avatar, a dot and an icon, one with a label and one with a button" },
+            { src: exampleAlert, alt: "Alert usage example: solid alerts in each color, with an icon and a close button" },
           ]}
-          caption="Storybook: components grouped by category, each with a playground and a typed props table, plus usage examples: Button appearances, an Aside Panel with nested navigation and vertical Tabs."
+          caption="Storybook: components grouped by category, each with a playground and a typed props table, plus usage examples: Button appearances, an Aside Panel with nested navigation, vertical Tabs, a Select with avatars, a Timeline and solid Alerts."
         />
       </Section>
 
