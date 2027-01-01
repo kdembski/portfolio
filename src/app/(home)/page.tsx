@@ -75,7 +75,7 @@ export default function Home() {
       </section>
       <HomeSection title="Things I've built" href="/projects" linkLabel="All projects">
         <div className="grid gap-4">
-          {projects.slice(0, 3).map((p) => (
+          {projects.slice(0, 2).map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
