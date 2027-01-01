@@ -26,6 +26,7 @@ export default function SubpagesLayout({ locale, children }: { locale: Locale; c
         <Link href={getLocalePath(locale, "/")} className="font-semibold">Karol Dembski</Link>
         <div className="flex items-center gap-4 text-sm">
           <nav className="hidden gap-4 sm:flex">{links}</nav>
+          <span aria-hidden className="hidden h-4 w-px bg-border-strong sm:block" />
           <LanguageSwitch />
           <ThemeToggle />
           <MobileMenu>{links}</MobileMenu>
