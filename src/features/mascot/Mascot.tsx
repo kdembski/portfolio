@@ -8,7 +8,6 @@ import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import Portal from "@/features/mascot/portal/Portal";
 import { ARM_LENGTH, SIGN } from "@/features/mascot/sign/frames";
-import { useNeonFlicker } from "@/features/mascot/sign/use-neon-flicker";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import signSprite from "@/features/mascot/sprites/sign.svg";
 import "@/features/mascot/mascot.css";
@@ -19,18 +18,12 @@ const HIDDEN_ARM = 9;
 /** Less movement than this is a click, not a drag. */
 const DRAG_THRESHOLD_PX = 6;
 
-const FRAME_GLOW = "drop-shadow-[0_0_5px_var(--sign-frame)]";
-
-/** Groups of sign.svg, bottom to top: the board and the post cover the glow of the frame. Neon is lit only on the open sign. */
+/** Groups of sign.svg, bottom to top: the post covers the glow of the board. The neon is lit only on the open sign. */
 const SIGN_LAYERS = [
-  { id: "frame-top", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
-  { id: "frame-right", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
-  { id: "frame-bottom", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
-  { id: "frame-left", neon: true, lit: FRAME_GLOW, unlit: "brightness-40" },
-  { id: "board", neon: false, lit: "", unlit: "brightness-40" },
-  { id: "upper-arrow", neon: true, lit: "", unlit: "brightness-40" },
-  { id: "lower-arrow", neon: true, lit: "", unlit: "brightness-40" },
-  { id: "post", neon: false, lit: "", unlit: "" },
+  { id: "board", lit: "drop-shadow-[0_0_5px_var(--sign-frame)]", unlit: "brightness-40" },
+  { id: "upper-arrow", lit: "motion-safe:animate-[neon-flicker_14s_step-end_infinite]", unlit: "brightness-40" },
+  { id: "lower-arrow", lit: "motion-safe:animate-[neon-flicker_14s_step-end_-7s_infinite]", unlit: "brightness-40" },
+  { id: "post", lit: "", unlit: "" },
 ];
 
 /** Sprite pixels of the arm: level behind the body, then a step down or up per pixel until the hand's depth. */
@@ -57,11 +50,9 @@ function getBounds(corner: HTMLElement): Bounds {
 export default function Mascot() {
   const { view, grab, move, release } = useMascot();
   const { pose, offset, arm, sign, portals } = view;
-  const lit = sign?.column === SIGN.open;
   const flying = offset.x !== 0 || offset.y !== 0;
 
   const cornerRef = useRef<HTMLDivElement>(null);
-  const signRef = useNeonFlicker<HTMLButtonElement>(lit);
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
 
   function press(event: PointerEvent<HTMLElement>) {
@@ -108,7 +99,6 @@ export default function Mascot() {
           left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge. */}
       <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-64px)] z-50 size-15">
         <button
-          ref={signRef}
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
@@ -116,15 +106,10 @@ export default function Mascot() {
           style={{ translate: `${(ARM_LENGTH - (sign?.at ?? arm)) * SPRITE_PX}px ${(sign?.drop ?? 0) * SPRITE_PX}px` }}
         >
           {/* <use> instead of an image: the file's fills read the CSS variables of the page. */}
-          {SIGN_LAYERS.map((layer) => (
-            <span
-              key={layer.id}
-              aria-hidden
-              data-neon={layer.neon || undefined}
-              className={`absolute inset-0 overflow-hidden ${lit ? layer.lit : layer.unlit}`}
-            >
+          {SIGN_LAYERS.map(({ id, lit, unlit }) => (
+            <span key={id} aria-hidden className={`absolute inset-0 overflow-hidden ${sign?.column === SIGN.open ? lit : unlit}`}>
               <svg width={294} height={87} viewBox="0 0 98 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px` }}>
-                <use href={`${signSprite.src}#${layer.id}`} />
+                <use href={`${signSprite.src}#${id}`} />
               </svg>
             </span>
           ))}
