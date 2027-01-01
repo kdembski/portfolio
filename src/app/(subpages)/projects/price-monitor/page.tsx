@@ -3,8 +3,8 @@ import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
 import Section from "@/features/projects/Section";
 import Shots from "@/features/projects/Shots";
-import dealAlert from "@/app/(subpages)/projects/price-monitor/images/deal-alert.png";
-import allegroOffer from "@/app/(subpages)/projects/price-monitor/images/allegro-offer.png";
+import dealAlert from "@/app/(subpages)/projects/price-monitor/images/deal-alert.webp";
+import allegroOffer from "@/app/(subpages)/projects/price-monitor/images/allegro-offer.webp";
 
 const project = getProject("price-monitor");
 
@@ -53,7 +53,8 @@ export default function PriceMonitor() {
         <p>
           <a href={SCRAPER_REPO_URL} className="underline">One TypeScript codebase</a> covers four sites and several modes. Two run continuously: one crawls category
           listings to discover new products, the other checks the price of every known product in every country. The
-          rest work on demand and fetch product details or search Polish shops when the server asks for it.
+          rest work on demand and fetch product details or search Polish shops when the server asks for it. The
+          scrapers are distributed across a network of six servers.
         </p>
         <p>
           At this volume every byte and connection counts. Requests go over reused HTTP/2 connections, directly or
@@ -134,13 +135,12 @@ export default function PriceMonitor() {
         <p>
           Over 2,000 automated tests cover the three repositories, from unit tests to integration tests on a real
           MySQL in a container and end-to-end scraper runs against a fake shop. Every push to the main branch goes
-          through CI and is then deployed automatically with Docker Compose. On shutdown, scrapers send the
-          results they still hold before they exit.
+          through CI and is then deployed automatically with Docker Compose.
         </p>
         <p>
           The repositories also contain skills for AI agents. With read-only access to production data, an agent can
           run a full health check, explain a drop in throughput or review past verdicts. It can also draft exclusion
-          rules and test them with the production matcher, but nothing is applied without my approval.
+          rules and test them with the production matcher.
         </p>
       </Section>
 
