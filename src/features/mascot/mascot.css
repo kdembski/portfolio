@@ -81,13 +81,6 @@
   100% { transform: translate(var(--spark-x), var(--spark-y)) scale(0.5); opacity: 0; }
 }
 
-/* An arrow of the sign goes dim for ~50ms and ~300ms, ~200ms apart, at the end of each cycle.
-   The two arrows run half a cycle apart, so they take turns. */
-@keyframes neon-flicker {
-  0%, 96.36%, 99.93% { filter: none; }
-  96%, 97.79% { filter: brightness(0.4); }
-}
-
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */
 @keyframes blink {
   0%, 95%, 100% { transform: scaleY(0); }
