@@ -1,6 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { PortalView } from "@/features/mascot/engine/types";
-import { FRAMES, FRONT_PATH, HEIGHT, SHADE_PATHS, WIDTH } from "@/features/mascot/portal/frames";
+import {
+  CASING_HEIGHT,
+  CASING_PATHS,
+  CASING_WIDTH,
+  FRAMES,
+  FRONT_PATH,
+  HEIGHT,
+  SHADE_PATHS,
+  WIDTH,
+} from "@/features/mascot/portal/frames";
 
 /** Where the sparks fly in from, in screen pixels from the middle of the portal, and their delays in seconds. */
 const SPARKS = [
@@ -21,6 +30,8 @@ const BURST = [
   { x: -66, y: 12 },
   { x: -42, y: 78 },
 ];
+
+const GLOW = "drop-shadow-[0_0_8px_var(--portal-ring)]";
 
 function getTarget({ x, y }: { x: number; y: number }) {
   return { "--spark-x": `${x}px`, "--spark-y": `${y}px` } as CSSProperties;
@@ -55,10 +66,23 @@ export default function Portal({ side, height, open }: PortalView) {
   return (
     <>
       <div aria-hidden className={`${place} z-40`} style={style}>
-        <div className={`${shape} drop-shadow-[0_0_8px_var(--portal-ring)]`}>
+        <div className={`${shape} ${GLOW}`}>
           <Frames>
             {SHADE_PATHS.map(({ shade, path }) => <path key={shade} style={{ fill: `var(--portal-${shade})` }} d={path} />)}
           </Frames>
+          {/* The slit of light the portal opens from and closes to. */}
+          <div key={String(open)} className={`absolute inset-0 rounded-[50%] bg-(--portal-slit) ${open ? "animate-[portal-slit_0.45s_both]" : "animate-[portal-slit_0.45s_reverse_both]"}`} />
+        </div>
+        {/* 3 sprite pixels taller than the portal at each end. */}
+        <svg
+          viewBox={`0 0 ${CASING_WIDTH} ${CASING_HEIGHT}`}
+          shapeRendering="crispEdges"
+          key={`casing ${open}`}
+          className={`absolute -top-2.25 left-0 h-33 w-7.5 max-w-none ${open ? "animate-[portal-casing_0.25s_ease-out_both]" : "animate-[portal-casing_0.25s_0.35s_ease-out_reverse_both]"}`}
+        >
+          {CASING_PATHS.map(({ metal, path }) => <path key={metal} style={{ fill: `var(--casing-${metal})` }} d={path} />)}
+        </svg>
+        <div className={`${shape} ${GLOW}`}>
           {SPARKS.map((spark) => (
             <i
               key={spark.delay}
@@ -66,11 +90,9 @@ export default function Portal({ side, height, open }: PortalView) {
               style={{ ...getTarget(spark), animation: `portal-spark 1s ${spark.delay - 1}s ease-in infinite` }}
             />
           ))}
-          {/* The slit of light the portal opens from and closes to. */}
-          <div key={String(open)} className={`absolute inset-0 rounded-[50%] bg-(--portal-slit) ${open ? "animate-[portal-slit_0.45s_both]" : "animate-[portal-slit_0.45s_reverse_both]"}`} />
         </div>
         {/* On opening once the slit bursts, on closing once the light goes out. */}
-        <div key={String(open)}>
+        <div key={`burst ${open}`}>
           {BURST.map((target) => (
             <i
               key={target.x}

@@ -34,11 +34,19 @@
   --portal-ring: oklch(64% 0.19 var(--portal-hue));
   --portal-core: oklch(28% 0.1 var(--portal-hue));
   --portal-slit: oklch(80% 0.13 var(--portal-hue));
+  --casing-bolt: oklch(88% 0.01 285);
+  --casing-shine: oklch(72% 0.015 285);
+  --casing-metal: oklch(56% 0.015 285);
+  --casing-shade: oklch(40% 0.015 285);
 }
 
 .dark .portal {
   --portal-rim: oklch(92% 0.07 var(--portal-hue));
   --portal-slit: oklch(97% 0.03 var(--portal-hue));
+  --casing-bolt: oklch(79% 0.015 285);
+  --casing-shine: oklch(64% 0.015 285);
+  --casing-metal: oklch(45% 0.015 285);
+  --casing-shade: oklch(33% 0.015 285);
 }
 
 /* The portal the mascot comes out of: everything flows outwards. */
@@ -79,6 +87,12 @@
 @keyframes portal-slit {
   0%, 45% { opacity: 1; }
   75%, 100% { opacity: 0; }
+}
+
+/* The casing slides out of the edge of the window. */
+@keyframes portal-casing {
+  0% { translate: -100%; }
+  100% { translate: 0; }
 }
 
 @keyframes portal-burst {
