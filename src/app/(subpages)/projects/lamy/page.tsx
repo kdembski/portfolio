@@ -3,7 +3,7 @@ import { getProject } from "@/features/projects/data";
 import ProjectHeader from "@/features/projects/ProjectHeader";
 import Section from "@/features/projects/Section";
 import Shots from "@/features/projects/Shots";
-import christmasCard from "@/app/(subpages)/projects/lamy/images/christmas-card.png";
+import christmasCard from "@/app/(subpages)/projects/lamy/images/christmas-card.webp";
 
 const project = getProject("lamy");
 
@@ -19,8 +19,7 @@ export default function Lamy() {
       <Section title="About the store">
         <p>
           Lamy is a German maker of fountain pens and other writing instruments, founded in 1930. During my time on
-          the project its online store ran on Magento, with separate versions for many countries. It has since moved
-          to another platform.
+          the project its online store ran on Magento, with separate versions for many countries.
         </p>
         <p>
           Lamy <a href={COMPANY_URL} className="underline">is present</a> in more than 80 countries, with over 15,600
@@ -52,8 +51,9 @@ export default function Lamy() {
           the backend with PHP.
         </p>
         <p>
-          Part of the work was making the stores faster. I used Lighthouse and Core Web Vitals to find what slowed
-          the pages down and to guide the improvements.
+          Part of the work was making the stores faster. Guided by Lighthouse and Core Web Vitals, I optimized
+          images, mainly by converting them to WebP, added lazy loading and limited the JavaScript loaded on each
+          page to the scripts it needs.
         </p>
       </Section>
     </>
