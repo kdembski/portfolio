@@ -23,6 +23,13 @@ export const projects: Project[] = [
       "A distributed system that tracks prices of millions of products, detects anomalies and uses AI to pick out the genuine deals.",
     stack: ["TypeScript", "Express", "Prisma", "MySQL", "Angular", "Docker", "Claude"],
   },
+  {
+    slug: "lamy",
+    title: "Lamy Online Store",
+    summary:
+      "An international Magento store of the pen maker Lamy, which I maintained and developed for five countries.",
+    stack: ["Magento", "PHP", "Less", "Knockout", "jQuery"],
+  },
 ];
 
 export function getProject(slug: string) {
