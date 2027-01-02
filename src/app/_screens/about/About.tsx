@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Chip from "@/shared/Chip";
+import ChipList from "@/shared/ChipList";
+import ExpandableRecommendation from "@/features/recommendations/ExpandableRecommendation";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
-import Recommendation from "@/features/recommendations/Recommendation";
 import Timeline from "@/features/about/Timeline";
 import { recommendations } from "@/features/recommendations/data";
 import { experience, primarySkills, secondarySkills } from "@/features/about/data";
@@ -144,18 +144,10 @@ export default function About({ locale }: { locale: Locale }) {
 
       <section>
         <h2>{content.mainSkills}</h2>
-        <ul className="flex flex-wrap gap-2">
-          {primarySkills.map((skill) => (
-            <Chip key={skill}>{skill}</Chip>
-          ))}
-        </ul>
+        <ChipList items={primarySkills} />
         <div className="flex flex-col gap-2">
           <h3 className="text-sm text-muted-foreground">{content.otherSkills}</h3>
-          <ul className="flex flex-wrap gap-2">
-            {secondarySkills.map((skill) => (
-              <Chip key={skill}>{skill}</Chip>
-            ))}
-          </ul>
+          <ChipList items={secondarySkills} />
         </div>
       </section>
 
@@ -174,8 +166,8 @@ export default function About({ locale }: { locale: Locale }) {
           <LinkedinRecommendationsLink locale={locale} />
         </div>
         <div className="grid gap-4">
-          {recommendations.map((r) => (
-            <Recommendation key={r.name} r={r} />
+          {recommendations.map((recommendation) => (
+            <ExpandableRecommendation key={recommendation.name} recommendation={recommendation} />
           ))}
         </div>
       </section>

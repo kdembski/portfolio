@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
-import Chip from "@/shared/Chip";
+import ChipList from "@/shared/ChipList";
 import type { Project } from "@/features/projects/data";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
 
@@ -19,11 +19,7 @@ export default function ProjectHeader({ project, locale }: { project: Project; l
       </Link>
       <h1>{project.title[locale]}</h1>
       <p className="text-base text-muted-foreground">{project.summary[locale]}</p>
-      <ul className="flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <Chip key={tech}>{tech}</Chip>
-        ))}
-      </ul>
+      <ChipList items={project.stack} />
       {(project.demo || project.repo) && (
         <div className="flex gap-4 text-sm font-medium">
           {project.demo && <a href={project.demo} className="underline">{demo}</a>}

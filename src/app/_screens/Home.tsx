@@ -1,7 +1,6 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
-import { LuArrowRight } from "react-icons/lu";
 import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
+import HomeSection from "@/app/_screens/HomeSection";
 import Availability from "@/shared/Availability";
 import { projects } from "@/features/projects/data";
 import ProjectCard from "@/features/projects/ProjectCard";
@@ -53,27 +52,6 @@ const contents = {
     quoteMarks: ["„", "”"],
   },
 };
-
-interface HomeSectionProps {
-  title: string;
-  href: string;
-  linkLabel: string;
-  children: ReactNode;
-}
-
-function HomeSection({ title, href, linkLabel, children }: HomeSectionProps) {
-  return (
-    <section className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm">
-        <h2 className="font-mono text-muted-foreground">{title}</h2>
-        <Link href={href} className="inline-flex items-center gap-2 font-medium underline">
-          {linkLabel} <LuArrowRight size={16} aria-hidden />
-        </Link>
-      </div>
-      {children}
-    </section>
-  );
-}
 
 export default function Home({ locale }: { locale: Locale }) {
   const content = contents[locale];
@@ -134,10 +112,10 @@ export default function Home({ locale }: { locale: Locale }) {
       </HomeSection>
       <HomeSection {...content.recommendations} href={getLocalePath(locale, "/about#recommendations")}>
         <div className="grid gap-4">
-          {recommendations.filter((r) => r.quotes).map((r) => (
-            <RecommendationCard key={r.name} r={r} locale={locale} note={content.quoteNote}>
+          {recommendations.filter(({ quotes }) => quotes).map((recommendation) => (
+            <RecommendationCard key={recommendation.name} recommendation={recommendation} locale={locale} note={content.quoteNote}>
               <div className="space-y-3">
-                {r.quotes?.[locale].map((q) => (
+                {recommendation.quotes?.[locale].map((q) => (
                   <blockquote key={q}>{openQuote}{q}{closeQuote}</blockquote>
                 ))}
               </div>

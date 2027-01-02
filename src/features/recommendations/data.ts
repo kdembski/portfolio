@@ -1,7 +1,18 @@
-// From LinkedIn, quoted in the original Polish. Line breaks are kept (whitespace-pre-line).
+import type { Localized } from "@/shared/i18n/locale";
+
 // `quotes`: short quotes shown on the home page, translated for the English version; passages that are apart in the original are separate quotes.
 // `highlight`: a quote shown in the home page header instead of in `quotes`.
-export const recommendations = [
+export type Recommendation = {
+  name: string;
+  headline: string;
+  context: Localized;
+  quotes?: Localized<string[]>;
+  highlight?: Localized;
+  text: string;
+};
+
+// From LinkedIn, quoted in the original Polish. Line breaks are kept (whitespace-pre-line).
+export const recommendations: Recommendation[] = [
   {
     name: "Yevhen Shershen",
     headline: "AI Frontend Developer",

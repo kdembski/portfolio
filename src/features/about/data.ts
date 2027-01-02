@@ -1,4 +1,6 @@
+import type { IconType } from "react-icons";
 import { LuAppWindow, LuComponent } from "react-icons/lu";
+import type { Localized } from "@/shared/i18n/locale";
 
 // Shared by the About page and the home page.
 export const primarySkills = ["TypeScript", "React", "Vue 3", "Node.js"] as const;
@@ -8,7 +10,17 @@ export const secondarySkills = [
   "Docker", "GitHub Actions", "MCP", "Claude", "Magento",
 ];
 
-export const experience = [
+export type Job = {
+  role: string;
+  company: string;
+  icon: IconType;
+  period: Localized;
+  summary: Localized;
+  parts?: Localized<string[]>;
+  points: Localized<string[]>;
+};
+
+export const experience: Job[] = [
   {
     role: "Frontend Developer",
     company: "Currenda, Sopot",
