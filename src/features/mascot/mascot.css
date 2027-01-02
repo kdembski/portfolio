@@ -1,4 +1,4 @@
-/* Fills of mascot.svg, sign.svg, laptop.svg and the portals. */
+/* Fills of mascot.svg, sign.svg, laptop.svg, dog.svg and the portals. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -13,6 +13,15 @@
   --laptop-keys: oklch(36% 0.025 275);
   --laptop-logo: oklch(88% 0.015 275);
   --laptop-code: oklch(85% 0.11 210);
+  --dog-coat: #2b2a33;
+  --dog-shine: #4b4a58;
+  --dog-far: #1b1a21;
+  --dog-eye: #e8963a;
+  --dog-pupil: #120d0a;
+  --dog-nose: #0d0c10;
+  --dog-pink: #e58a9c;
+  --dog-harness: #b9dc7c;
+  --dog-strap: #7f9a55;
   --sign-post: oklch(30% 0.02 280);
   --sign-post-shine: oklch(52% 0.03 280);
   --sign-panel: oklch(20% 0.04 290);
@@ -23,6 +32,12 @@
 }
 
 :root.dark {
+  --dog-coat: #454453;
+  --dog-shine: #6d6c80;
+  --dog-far: #312f3b;
+  --dog-pupil: #15121a;
+  --dog-nose: #1c1b22;
+  --dog-strap: #86a35a;
   --sign-post: oklch(44% 0.03 280);
   --sign-post-shine: oklch(66% 0.03 280);
   --sign-frame: oklch(74% 0.24 350);

@@ -117,6 +117,7 @@ export function getView(state: MascotState): View {
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
     laptop: (state.active && getBodyFrame(state.active).laptop) ?? null,
+    dog: (state.active && getBodyFrame(state.active).dog) ?? null,
     portals: getPortals(state),
   };
 }
@@ -171,14 +172,14 @@ function startPending(state: MascotState): MascotState {
   return start(state, state.pending);
 }
 
-/** Ends the active behavior through its exit, from the frame where the laptop is the same as now. */
+/** Ends the active behavior through its exit, from the frame where the laptop is the same and the dog as far as now. */
 function cut(state: MascotState): MascotState {
   if (!state.active || state.active.phase === "exit") return state;
 
   const { behavior } = state.active;
-  const { laptop } = getBodyFrame(state.active);
+  const { laptop, dog } = getBodyFrame(state.active);
   const exit = enterPhase(behavior, "exit");
-  const index = Math.max(0, behavior.exit.findIndex((frame) => frame.laptop === laptop));
+  const index = Math.max(0, behavior.exit.findIndex((frame) => frame.laptop === laptop && frame.dog?.at === dog?.at));
 
   return startPending({ ...state, active: exit && { ...exit, index } });
 }

@@ -33,10 +33,19 @@ export interface SignFrame {
   ms: number;
 }
 
+export interface DogView {
+  /** Column of dog.svg. */
+  column: number;
+  /** Distance to the right of its place at the mascot's side, in sprite pixels. */
+  at: number;
+}
+
 export interface BodyFrame {
   pose: Pose;
   /** Column of laptop.svg. No laptop: it is behind the mascot's back. */
   laptop?: number;
+  /** No dog: it is out of the window. */
+  dog?: DogView;
   /** How far along the way back to the corner the mascot is, from 0 to 1. */
   homeward?: number;
   ms: number;
@@ -79,5 +88,6 @@ export interface View {
   sign: { column: number; at: number; drop: number } | null;
   /** Column of laptop.svg. */
   laptop: number | null;
+  dog: DogView | null;
   portals: PortalView[];
 }

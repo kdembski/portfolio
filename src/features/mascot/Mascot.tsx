@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Dog from "@/features/mascot/dog/Dog";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { useDrag } from "@/features/mascot/engine/use-drag";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
@@ -25,7 +26,7 @@ function getArmPath(arm: number, drop: number) {
 
 export default function Mascot() {
   const { view, ...controls } = useMascot();
-  const { pose, offset, arm, sign, laptop, portals } = view;
+  const { pose, offset, arm, sign, laptop, dog, portals } = view;
   const drop = sign?.drop ?? 0;
   const flying = offset.x !== 0 || offset.y !== 0;
 
@@ -45,6 +46,7 @@ export default function Mascot() {
             <path className="fill-(--mascot-body)" d={getArmPath(arm, drop)} />
           </svg>
           {laptop !== null && <Laptop column={laptop} />}
+          {dog && <Dog {...dog} />}
           <div className="relative size-15 overflow-hidden">
             <svg aria-hidden width={900} height={60} viewBox="0 0 300 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
               <use href={`${mascot.src}#mascot`} />
