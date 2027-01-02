@@ -86,9 +86,9 @@ test("opening plays the frames of the current version", () => {
     [1, 11, null, 90],
     [1, 14, 0, 45],
     [1, 14, 1, 25],
-    [2, 14, 2, 25],
-    [2, 14, 3, 55],
-    [2, 14, 7, 30],
+    [2, 14, 2, 20],
+    [2, 14, 3, 25],
+    [2, 14, 4, 55],
   ]);
 });
 
@@ -96,13 +96,13 @@ test("closing plays the frames of the current version", () => {
   const held = play(scrolled).state;
 
   assert.deepEqual(play(reduce(held, { type: "scroll", scrolled: false })).frames, [
-    [0, 14, 4, 35],
-    [0, 14, 7, 30],
-    [2, 15, 3, 90],
-    [2, 12, 5, 25],
-    [1, 11, 6, 20],
-    [1, 0, null, 40],
+    [0, 14, 5, 25],
+    [2, 14, 4, 35],
+    [2, 14, 3, 20],
+    [2, 15, 2, 65],
+    [1, 12, 1, 16],
     [1, 0, null, 50],
+    [2, 0, null, 30],
   ]);
 });
 
@@ -111,7 +111,7 @@ test("turning back midway continues from the same step", () => {
   const closing = reduce(opening, { type: "scroll", scrolled: false });
 
   assert.equal(closing.signStep, 3);
-  assert.deepEqual(getView(closing).sign, { column: 6, at: 11, drop: 0 });
+  assert.deepEqual(getView(closing).sign, { column: 1, at: 12, drop: 0 });
   assert.equal(reduce(closing, TICK).signStep, 2);
 });
 
@@ -222,7 +222,7 @@ test("the planted sign stays in place with no arm", () => {
   const view = getView(play(reduce(play(scrolled).state, PICK_ROUTINE)).state);
 
   assert.equal(view.arm, 0);
-  assert.deepEqual(view.sign, { column: 4, at: 14, drop: 3 });
+  assert.deepEqual(view.sign, { column: 5, at: 14, drop: 3 });
 });
 
 test("a waiting routine starts when scrolling back leaves the sign at rest", () => {

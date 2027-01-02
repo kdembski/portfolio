@@ -134,7 +134,7 @@ export default function Mascot() {
               data-neon={layer.neon || undefined}
               className={`absolute inset-x-0 top-0 h-18 overflow-hidden ${lit ? layer.lit : layer.unlit}`}
             >
-              <svg width={336} height={87} viewBox="0 0 112 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px ${-SIGN_TOP_ROW * SPRITE_PX}px` }}>
+              <svg width={252} height={87} viewBox="0 0 84 29" style={{ translate: `${(sign?.column ?? 0) * -14 * SPRITE_PX}px ${-SIGN_TOP_ROW * SPRITE_PX}px` }}>
                 <use href={`${signSprite.src}#${layer.id}`} />
               </svg>
             </span>

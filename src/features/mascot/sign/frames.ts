@@ -1,8 +1,8 @@
 import { IDLE, SQUASH, STRETCH } from "@/features/mascot/engine/poses";
 import type { SignFrame } from "@/features/mascot/engine/types";
 
-/** Columns of sign.svg: the sign opening like an umbrella, then the steps that trail behind the hand on its way back, then the sign almost open. */
-export const SIGN = { shortPost: 0, post: 1, folded: 2, halfOpen: 3, open: 4, leaningFolded: 5, leaningPost: 6, almostOpen: 7 };
+/** Columns of sign.svg: the post growing, then the sign widening from its edge by 4 sprite pixels per column. */
+export const SIGN = { shortPost: 0, post: 1, edge: 2, narrow: 3, wide: 4, open: 5 };
 
 /** Arm length with the hand fully out, in sprite pixels. */
 export const ARM_LENGTH = 14;
@@ -12,28 +12,28 @@ export const AWAY = 0;
 export const HELD = 7;
 export const PLANTED = 12;
 
-/** The body crouches and springs up while the arm reaches out and the sign opens: slow start, fast middle, short hold. */
+/** The body crouches and springs up while the arm reaches out and the sign widens. */
 const OPENING_FRAMES: SignFrame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
   { pose: SQUASH, arm: 11, ms: 90 },
   { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.shortPost, ms: 45 },
   { pose: SQUASH, arm: ARM_LENGTH, sign: SIGN.post, ms: 25 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.folded, ms: 25 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.halfOpen, ms: 55 },
-  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.almostOpen, ms: 30 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.edge, ms: 20 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.narrow, ms: 25 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.wide, ms: 55 },
   { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
 ];
 
-/** Played from last to first, one per opening frame: the hand swings out a little, then snaps back faster and faster. */
+/** Played from last to first, one per opening frame: the sign narrows to its edge, the hand swings out and holds, then snaps back and the body rebounds. */
 const CLOSING_FRAMES: SignFrame[] = [
   { pose: IDLE, arm: 0, ms: 20 },
+  { pose: STRETCH, arm: 0, ms: 30 },
   { pose: SQUASH, arm: 0, ms: 50 },
-  { pose: SQUASH, arm: 0, ms: 40 },
-  { pose: SQUASH, arm: 11, sign: SIGN.leaningPost, ms: 20 },
-  { pose: STRETCH, arm: ARM_LENGTH - 2, sign: SIGN.leaningFolded, ms: 25 },
-  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.halfOpen, ms: 90 },
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.almostOpen, ms: 30 },
-  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 35 },
+  { pose: SQUASH, arm: ARM_LENGTH - 2, sign: SIGN.post, ms: 16 },
+  { pose: STRETCH, arm: ARM_LENGTH + 1, sign: SIGN.edge, ms: 65 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.narrow, ms: 20 },
+  { pose: STRETCH, arm: ARM_LENGTH, sign: SIGN.wide, ms: 35 },
+  { pose: IDLE, arm: ARM_LENGTH, sign: SIGN.open, ms: 25 },
 ];
 
 /** Steps after HELD: a wind-up, a fast slam into the ground, a rest on the impact, then the arm pulls back. */
