@@ -6,7 +6,7 @@ import { isExitOpen, startWarp, warpOn, type Warp } from "@/features/mascot/port
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 /** Height of the line in a narrow window, as for the portals: 0 is the top of the window, 1 the bottom. */
-const NARROW_LINE_HEIGHT = 2 / 3;
+const NARROW_LINE_HEIGHT = 1 / 2;
 
 const PHASES = ["enter", "loop", "exit"] as const;
 
@@ -232,7 +232,7 @@ function tickBody(state: MascotState, reducedMotion: boolean): MascotState {
   return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
 }
 
-/** Where the mascot can be held: right of the middle line, in a narrow window below the line at 2/3 of the height. */
+/** Where the mascot can be held: right of the middle line, in a narrow window below the line at half of the height. */
 function getReach(bounds: Bounds): Bounds {
   if (bounds.narrow) return { ...bounds, minY: getPortalOffset(NARROW_LINE_HEIGHT, bounds) };
 

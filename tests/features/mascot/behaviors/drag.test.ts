@@ -109,13 +109,13 @@ test("a held mascot stops at the middle of the window", () => {
   assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -420, y: -300 });
 });
 
-test("in a narrow window a mascot is held and caught only below 2/3 of the height", () => {
+test("in a narrow window a mascot is held and caught only in the lower half", () => {
   const bounds = { ...BOUNDS, narrow: true };
   const lifted = run(initialState, { ...GRAB, bounds }, { type: "move", pointer: { x: -5000, y: -5000 }, bounds });
-  assert.deepEqual(lifted.offset, { x: -900, y: -198 });
+  assert.deepEqual(lifted.offset, { x: -900, y: -300 });
 
   const flying = run(lifted, { ...RELEASE, bounds, velocity: { x: 0, y: -3000 } }, FLY, FLY);
-  assert.ok(flying.offset.y < -200);
+  assert.ok(flying.offset.y < -300);
   assert.equal(reduce(flying, { ...GRAB, bounds }), flying);
 });
 
