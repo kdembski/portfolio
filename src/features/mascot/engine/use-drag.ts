@@ -18,7 +18,7 @@ export function useDrag(corner: RefObject<HTMLElement | null>, flying: boolean, 
   const pressRef = useRef<{ pointerId: number; start: Point; dragging: boolean; swing: PointerSample[] } | null>(null);
 
   function press(event: PointerEvent<HTMLElement>) {
-    if (pressRef.current || event.button !== 0) return;
+    if (pressRef.current || event.button !== 0 || !corner.current) return;
 
     const start = { x: event.clientX, y: event.clientY };
 
@@ -26,7 +26,7 @@ export function useDrag(corner: RefObject<HTMLElement | null>, flying: boolean, 
     pressRef.current = { pointerId: event.pointerId, start, dragging: flying, swing: [] };
 
     // In flight there is no click to tell apart from a drag, so the press alone catches the mascot.
-    if (flying) grab(start);
+    if (flying) grab(start, getBounds(corner.current));
   }
 
   function pull(event: PointerEvent<HTMLElement>) {
@@ -36,14 +36,16 @@ export function useDrag(corner: RefObject<HTMLElement | null>, flying: boolean, 
     const pointer = { x: event.clientX, y: event.clientY };
     held.swing = [...getSwing(held.swing, event.timeStamp), { ...pointer, at: event.timeStamp }];
 
+    const bounds = getBounds(corner.current);
+
     if (!held.dragging) {
       if (Math.hypot(pointer.x - held.start.x, pointer.y - held.start.y) < DRAG_THRESHOLD_PX) return;
 
       held.dragging = true;
-      grab(held.start);
+      grab(held.start, bounds);
     }
 
-    move(pointer, getBounds(corner.current));
+    move(pointer, bounds);
   }
 
   function letGo(event: PointerEvent<HTMLElement>) {

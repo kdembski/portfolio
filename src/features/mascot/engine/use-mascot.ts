@@ -30,7 +30,7 @@ function subscribeToScroll(onChange: () => void) {
 
 /** What the pointer does to the mascot. */
 export interface MascotControls {
-  grab: (pointer: Point) => void;
+  grab: (pointer: Point, bounds: Bounds) => void;
   move: (pointer: Point, bounds: Bounds) => void;
   /** `velocity` is that of the swing, in screen pixels per second. */
   release: (velocity: Point, bounds: Bounds) => void;
@@ -108,7 +108,7 @@ export function useMascot(): Mascot {
 
   return {
     view,
-    grab: (pointer) => dispatch({ type: "grab", pointer, random: Math.random(), reducedMotion: prefersReducedMotion() }),
+    grab: (pointer, bounds) => dispatch({ type: "grab", pointer, bounds, random: Math.random(), reducedMotion: prefersReducedMotion() }),
     move: (pointer, bounds) => dispatch({ type: "move", pointer, bounds }),
     release: (velocity, bounds) => dispatch({ type: "release", velocity, bounds, reducedMotion: prefersReducedMotion() }),
   };

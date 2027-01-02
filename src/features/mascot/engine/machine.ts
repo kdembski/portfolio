@@ -47,7 +47,7 @@ export type Action =
   | { type: "event"; name: string }
   /** `random` is in [0, 1). */
   | { type: "idle"; now: number; random: number }
-  | { type: "grab"; pointer: Point; random: number; reducedMotion: boolean }
+  | { type: "grab"; pointer: Point; bounds: Bounds; random: number; reducedMotion: boolean }
   | { type: "move"; pointer: Point; bounds: Bounds }
   | { type: "release"; velocity: Point; bounds: Bounds; reducedMotion: boolean }
   | { type: "fly"; elapsedMs: number };
@@ -229,15 +229,18 @@ function tickBody(state: MascotState, reducedMotion: boolean): MascotState {
   return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
 }
 
+/** Offset that puts the mascot in the middle of the window. */
+function getMiddle({ minX, maxX }: Bounds) {
+  return (minX + maxX) / 2;
+}
+
 /** Moves the held mascot up to the middle of the window; only a throw carries it further left. */
 function moveHeld(state: MascotState, pointer: Point, bounds: Bounds): MascotState {
   if (!isHeld(state)) return state;
 
-  const middle = (bounds.minX + bounds.maxX) / 2;
-  // Caught in flight past the middle, the mascot stays there but goes no further.
-  const minX = Math.min(middle, state.offset.x);
+  const place = { x: pointer.x + state.grip.x, y: pointer.y + state.grip.y };
 
-  return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, { ...bounds, minX }) };
+  return { ...state, offset: moveWithin(place, { ...bounds, minX: getMiddle(bounds) }) };
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
@@ -289,8 +292,10 @@ export function createReducer(behaviors: Behavior[]) {
     return startPending({ ...state, pending, lastRunAt: { ...state.lastRunAt, [pending.name]: now } });
   }
 
-  function grab(state: MascotState, pointer: Point, random: number, reducedMotion: boolean): MascotState {
+  function grab(state: MascotState, pointer: Point, bounds: Bounds, random: number, reducedMotion: boolean): MascotState {
     const { offset } = state;
+    if (offset.x < getMiddle(bounds)) return state;
+
     const grip = { x: offset.x - pointer.x, y: offset.y - pointer.y };
     if (state.thrown) return { ...state, thrown: null, grip };
     if (isFlying(state)) return state;
@@ -365,7 +370,7 @@ export function createReducer(behaviors: Behavior[]) {
       case "idle":
         return startRoutine(state, action.now, action.random);
       case "grab":
-        return grab(state, action.pointer, action.random, action.reducedMotion);
+        return grab(state, action.pointer, action.bounds, action.random, action.reducedMotion);
       case "move":
         return moveHeld(state, action.pointer, action.bounds);
       case "release":

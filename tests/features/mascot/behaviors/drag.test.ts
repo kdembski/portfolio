@@ -18,7 +18,7 @@ const reduce = createReducer([drag, lookAround]);
 const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
 const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
-const GRAB: Extract<Action, { type: "grab" }> = { type: "grab", pointer: { x: 1000, y: 700 }, random: 0.5, reducedMotion: false };
+const GRAB: Extract<Action, { type: "grab" }> = { type: "grab", pointer: { x: 1000, y: 700 }, bounds: BOUNDS, random: 0.5, reducedMotion: false };
 const RELEASE: Extract<Action, { type: "release" }> = { type: "release", velocity: { x: 0, y: 0 }, bounds: BOUNDS, reducedMotion: false };
 const THROW: Action = { ...RELEASE, velocity: { x: -3000, y: 0 } };
 const FLY: Action = { type: "fly", elapsedMs: 16 };
@@ -109,15 +109,15 @@ test("a held mascot stops at the middle of the window", () => {
   assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -420, y: -300 });
 });
 
-test("a mascot caught past the middle stays there, but goes no further left", () => {
-  let flying = reduce(dragged, THROW);
-  while (flying.offset.x > -600) flying = reduce(flying, FLY);
+test("a mascot past the middle cannot be caught, neither thrown nor on its way home", () => {
+  let flying = reduce(dragged, { ...RELEASE, velocity: { x: -1200, y: 0 } });
+  while (flying.offset.x > -450) flying = reduce(flying, FLY);
 
-  const { x, y } = flying.offset;
-  const caught = reduce(flying, { ...GRAB, pointer: { x: 500, y: 500 } });
+  assert.equal(reduce(flying, GRAB), flying);
 
-  assert.deepEqual(reduce(caught, moveTo(400, 500)).offset, { x, y });
-  assert.deepEqual(reduce(caught, moveTo(530, 500)).offset, { x: x + 30, y });
+  while (flying.thrown) flying = reduce(flying, FLY);
+  assert.ok(flying.offset.x < -420, `${flying.offset.x}`);
+  assert.equal(reduce(flying, GRAB), flying);
 });
 
 test("a grab in flight continues from the current offset", () => {
@@ -125,7 +125,7 @@ test("a grab in flight continues from the current offset", () => {
   const { x, y } = flying.offset;
   assert.ok(x > -300 && x < 0);
 
-  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, random: 0.5, reducedMotion: false });
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, bounds: BOUNDS, random: 0.5, reducedMotion: false });
   assert.equal(caught.active?.phase, "loop");
   assert.deepEqual(caught.offset, { x, y });
   assert.deepEqual(reduce(caught, moveTo(470, 470)).offset, { x: x - 30, y: y - 30 });
@@ -168,7 +168,7 @@ test("reduced motion release is home immediately", () => {
 });
 
 test("a second grab while held and a release or move with nothing held change nothing", () => {
-  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 }, random: 0.5, reducedMotion: false }), dragged);
+  assert.equal(reduce(dragged, { type: "grab", pointer: { x: 0, y: 0 }, bounds: BOUNDS, random: 0.5, reducedMotion: false }), dragged);
   assert.equal(reduce(initialState, RELEASE), initialState);
   assert.equal(reduce(initialState, moveTo(0, 0)), initialState);
 
@@ -248,14 +248,14 @@ test("a thrown mascot can be caught in flight", () => {
   const flying = run(dragged, THROW, FLY, FLY);
   assert.equal(reduce(flying, moveTo(0, 0)), flying);
 
-  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, random: 0.5, reducedMotion: false });
+  const caught = reduce(flying, { type: "grab", pointer: { x: 500, y: 500 }, bounds: BOUNDS, random: 0.5, reducedMotion: false });
   assert.equal(caught.thrown, null);
   assert.equal(reduce(caught, FLY), caught);
   assert.deepEqual(reduce(caught, moveTo(530, 500)).offset, { x: flying.offset.x + 30, y: flying.offset.y });
 });
 
 test("with reduced motion a held mascot keeps its pose", () => {
-  const hanging = run(initialState, { type: "grab", pointer: { x: 0, y: 0 }, random: 0.5, reducedMotion: true });
+  const hanging = run(initialState, { type: "grab", pointer: { x: 0, y: 0 }, bounds: BOUNDS, random: 0.5, reducedMotion: true });
 
   assert.equal(getView(hanging).pose.column, 5);
   assert.equal(reduce(hanging, { type: "bodyTick", reducedMotion: true }), hanging);
