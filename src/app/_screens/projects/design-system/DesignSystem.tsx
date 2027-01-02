@@ -40,6 +40,8 @@ export default function DesignSystem({ locale }: { locale: Locale }) {
 
       <Section title={content.role.title}>{content.role.body}</Section>
 
+      <Section title={content.result.title}>{content.result.body}</Section>
+
       <Section title={content.tokens.title}>
         {content.tokens.body}
         <Shots
@@ -102,9 +104,9 @@ export default function DesignSystem({ locale }: { locale: Locale }) {
         />
       </Section>
 
-      <Section title={content.testing.title}>{content.testing.body}</Section>
+      <Section title={content.mcp.title}>{content.mcp.body}</Section>
 
-      <Section title={content.result.title}>{content.result.body}</Section>
+      <Section title={content.testing.title}>{content.testing.body}</Section>
     </>
   );
 }

@@ -6,11 +6,11 @@ import type { Locale } from "@/shared/i18n/locale";
 const labels = {
   en: {
     title: "Contact",
-    role: "I'm looking for a Frontend, Fullstack or Design System Engineer role, preferably on a B2B contract.",
+    role: "I'm looking for a Frontend, Fullstack or Design System Engineer role, preferably as a contractor (B2B). I can start immediately.",
   },
   pl: {
     title: "Kontakt",
-    role: "Szukam pracy na stanowisku Frontend, Fullstack lub Design System Engineer, najchętniej na kontrakcie B2B.",
+    role: "Szukam pracy na stanowisku Frontend, Fullstack lub Design System Engineer, najchętniej na kontrakcie B2B. Mogę zacząć od zaraz.",
   },
 };
 

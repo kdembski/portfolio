@@ -5,7 +5,7 @@ export const primarySkills = ["TypeScript", "React", "Vue 3", "Node.js"] as cons
 export const secondarySkills = [
   "Angular", "Nuxt.js", "Next.js", "Pinia", "Redux", "Vuetify", "Vite", "Express", "Prisma", "MySQL",
   "SCSS", "Tailwind CSS", "Vitest", "Jest", "Playwright", "Storybook", "Figma",
-  "Docker", "GitHub Actions",
+  "Docker", "GitHub Actions", "MCP", "Claude", "Magento",
 ];
 
 export const experience = [
@@ -19,12 +19,12 @@ export const experience = [
       pl: "Zbudowałem od podstaw firmowy design system.",
     },
     parts: {
-      en: ["design tokens", "component library", "Figma components", "API", "CLI", "MCP server"],
-      pl: ["tokeny", "biblioteka komponentów", "komponenty w Figmie", "API", "CLI", "serwer MCP"],
+      en: ["design tokens", "component library", "Figma components and plugin", "API", "CLI", "MCP server"],
+      pl: ["tokeny", "bibliotekę komponentów", "komponenty i plugin do Figmy", "API", "CLI", "serwer MCP"],
     },
     points: {
-      en: ["Automated development and release processes via MCP servers integrating Jira, Bitbucket, and Figma."],
-      pl: ["Zautomatyzowałem procesy developmentu i wydań za pomocą serwerów MCP integrujących Jirę, Bitbucketa i Figmę."],
+      en: ["Automated development and release processes by integrating AI with Jira, Bitbucket and Figma through MCP servers."],
+      pl: ["Zautomatyzowałem procesy developerskie i wydaniowe poprzez integrację AI z Jirą, Bitbucketem i Figmą za pomocą serwerów MCP."],
     },
   },
   {
@@ -33,8 +33,8 @@ export const experience = [
     icon: LuAppWindow,
     period: { en: "05.2021 - 10.2023", pl: "05.2021 - 10.2023" },
     summary: {
-      en: "Built a business application for a US client and online stores on Magento and Shopify.",
-      pl: "Tworzyłem aplikację biznesową dla klienta z USA oraz sklepy internetowe na Magento i Shopify.",
+      en: "Developed a business application for a US client and online stores on Magento and Shopify.",
+      pl: "Rozwijałem aplikację biznesową dla klienta z USA oraz sklepy internetowe na Magento i Shopify.",
     },
     points: {
       en: [

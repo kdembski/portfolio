@@ -48,7 +48,7 @@ const contents = {
     about: "O mnie",
     projects: { title: "Co zbudowałem", linkLabel: "Wszystkie projekty" },
     experience: { title: "Gdzie pracowałem", linkLabel: "Całe doświadczenie" },
-    recommendations: { title: "Od osób, z którymi pracowałem", linkLabel: "Wszystkie rekomendacje" },
+    recommendations: { title: "Co mówią współpracownicy", linkLabel: "Wszystkie rekomendacje" },
     quoteNote: undefined,
     quoteMarks: ["„", "”"],
   },
@@ -111,7 +111,7 @@ export default function Home({ locale }: { locale: Locale }) {
           </Link>
         </div>
         <div className="pt-4">
-          <RecommendationHighlight locale={locale} />
+          <RecommendationHighlight locale={locale} note={content.quoteNote} />
         </div>
       </section>
       <HomeSection {...content.projects} href={getLocalePath(locale, "/projects")}>

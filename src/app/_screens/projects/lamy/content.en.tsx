@@ -4,17 +4,12 @@ export const en = {
   store: {
     title: "About the store",
     body: (
-      <>
-        <p>
-          Lamy is a German maker of fountain pens and other writing instruments, founded in 1930. During my time on
-          the project its online store ran on Magento, with separate versions for many countries.
-        </p>
-        <p>
-          Lamy <a href={COMPANY_URL} className="underline">is present</a> in more than 80 countries, with over 15,600
-          points of sale and around 200 stores of its own brand. Its German online store today lists more than 200
-          products in over 1,000 variants, such as colors and nib grades.
-        </p>
-      </>
+      <p>
+        <a href={COMPANY_URL} className="underline">Lamy</a> is a German maker of fountain pens and other writing
+        instruments. During my time on the project its online store ran on Magento, with separate
+        versions for many countries. Today the German store lists more than 200 products in over 1,000 variants, such as
+        colors and nib grades.
+      </p>
     ),
   },
 

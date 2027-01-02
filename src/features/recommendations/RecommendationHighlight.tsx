@@ -3,7 +3,7 @@ import { recommendations } from "@/features/recommendations/data";
 import type { Locale } from "@/shared/i18n/locale";
 
 /** Frameless quote with a quote mark on the left, from the recommendation that has a `highlight`. */
-export default function RecommendationHighlight({ locale }: { locale: Locale }) {
+export default function RecommendationHighlight({ locale, note }: { locale: Locale; note?: string }) {
   const r = recommendations.find((item) => item.highlight);
   if (!r?.highlight) return null;
 
@@ -16,6 +16,7 @@ export default function RecommendationHighlight({ locale }: { locale: Locale }) 
         <blockquote className="text-base font-medium">{r.highlight[locale]}</blockquote>
         <figcaption className="text-sm text-muted-foreground">
           <span className="font-semibold text-foreground">{r.name}</span>, {r.headline}, {company}
+          {note && ` · ${note}`}
         </figcaption>
       </div>
     </figure>

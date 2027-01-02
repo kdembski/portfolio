@@ -25,6 +25,10 @@ const contents = {
           e-commerce stores.
         </p>
         <p>
+          On the side, I built a system that monitors prices of 45 million products and evaluates deals
+          with AI.
+        </p>
+        <p>
           I want to keep deepening my frontend and design skills while growing toward backend
           development and AI.
         </p>
@@ -63,8 +67,12 @@ const contents = {
         </p>
         <p>
           Zbudowałem design system, który utrzymuje spójność frontendu i designu, oraz wprowadziłem AI do
-          procesów developmentu i wydań. Mam doświadczenie w tworzeniu aplikacji biznesowych i sklepów
+          tworzenia i wydawania oprogramowania. Mam doświadczenie w tworzeniu aplikacji biznesowych i sklepów
           internetowych.
+        </p>
+        <p>
+          Po godzinach zbudowałem system, który monitoruje ceny 45 milionów produktów i ocenia okazje z
+          pomocą AI.
         </p>
         <p>
           Chcę dalej pogłębiać umiejętności z zakresu frontendu i designu, a jednocześnie rozwijać się w

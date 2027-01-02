@@ -8,6 +8,7 @@ import { useLocale } from "@/shared/i18n/use-locale";
 const LINES = 3;
 
 const moreLabels = { en: "more", pl: "więcej" };
+const notes = { en: "original in Polish", pl: undefined };
 
 // Longest word-boundary cut of `text` that, followed by "… " and `more`, fits in LINES lines of `el`.
 // Returns null when the whole text fits.
@@ -56,7 +57,7 @@ export default function Recommendation({ r }: { r: (typeof recommendations)[numb
   const collapsed = !open && cut != null;
 
   return (
-    <RecommendationCard r={r} locale={locale}>
+    <RecommendationCard r={r} locale={locale} note={notes[locale]}>
       <blockquote
         ref={ref}
         lang="pl"

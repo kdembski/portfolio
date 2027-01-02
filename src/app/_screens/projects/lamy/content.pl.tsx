@@ -5,17 +5,12 @@ export const pl: typeof en = {
   store: {
     title: "O sklepie",
     body: (
-      <>
-        <p>
-          Lamy to niemiecki producent piór wiecznych i innych przyborów do pisania, założony w 1930 roku. W czasie
-          mojej pracy przy projekcie jego sklep internetowy działał na Magento, z osobnymi wersjami dla wielu krajów.
-        </p>
-        <p>
-          Lamy <a href={COMPANY_URL} className="underline">jest obecne</a> w ponad 80 krajach, ma ponad 15 600 punktów
-          sprzedaży i około 200 sklepów własnej marki. Niemiecki sklep internetowy oferuje dziś ponad 200 produktów w
-          ponad 1000 wariantów, takich jak kolory i grubości stalówek.
-        </p>
-      </>
+      <p>
+        <a href={COMPANY_URL} className="underline">Lamy</a> to niemiecki producent piór wiecznych i innych przyborów do
+        pisania. W czasie mojej pracy przy projekcie jego sklep internetowy działał na Magento, z
+        osobnymi wersjami dla wielu krajów. Dziś niemiecki sklep oferuje ponad 200 produktów w ponad 1000 wariantów,
+        takich jak kolory i grubości stalówek.
+      </p>
     ),
   },
 

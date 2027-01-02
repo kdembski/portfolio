@@ -45,17 +45,15 @@ export const pl: typeof en = {
     body: (
       <>
         <p>
-          <a href={SCRAPER_REPO_URL} className="underline">Jeden kod w TypeScripcie</a> obsługuje cztery serwisy i kilka
-          trybów. Dwa działają bez przerwy: jeden przegląda listy w kategoriach, żeby odkrywać nowe produkty, a drugi
-          sprawdza cenę każdego znanego produktu w każdym kraju. Pozostałe działają na żądanie i pobierają szczegóły
-          produktów albo przeszukują polskie sklepy, gdy poprosi o to serwer. Scrapery są rozproszone w sieci sześciu
-          serwerów.
+          <a href={SCRAPER_REPO_URL} className="underline">Jeden kod w TypeScripcie</a> obsługuje cztery serwisy i działa
+          w sieci sześciu serwerów. Dwa tryby pracują bez przerwy: jeden odkrywa nowe produkty, a drugi sprawdza cenę
+          każdego znanego produktu w każdym kraju. Pozostałe na żądanie pobierają szczegóły produktów albo przeszukują
+          polskie sklepy.
         </p>
         <p>
-          Przy tej skali liczy się każdy bajt i każde połączenie. Zapytania idą przez ponownie używane połączenia HTTP/2,
-          bezpośrednio lub przez rotujące proxy, a pobieranie kończy się, gdy tylko dotrze potrzebna część strony. Każdy
-          kraj ma własne trasy z priorytetami i trasą zapasową, a trasa, która zaczyna zawodzić, jest automatycznie
-          wstrzymywana. Częstotliwość zapytań, współbieżność i wielkość paczek ustawia się na serwerze.
+          Przy tej skali liczy się każdy bajt i każde połączenie. Zapytania korzystają z tych samych połączeń HTTP/2,
+          bezpośrednio lub przez rotujące proxy, a pobieranie kończy się, gdy tylko dotrze potrzebna część strony. Trasa,
+          która zaczyna zawodzić, jest automatycznie wstrzymywana, a ruch przejmuje kolejna.
         </p>
       </>
     ),
@@ -64,19 +62,12 @@ export const pl: typeof en = {
   storage: {
     title: "Przechowywanie miliardów cen",
     body: (
-      <>
-        <p>
-          Baza zawiera około 2 miliardów cen. Nowy wiersz powstaje tylko wtedy, gdy cena się zmieni, w przeciwnym razie
-          ostatni jest jedynie oznaczany jako ponownie widziany. Wyniki przychodzą w paczkach z kluczem idempotencji, więc
-          paczka powtórzona po błędzie sieci nie zapisze się dwa razy, a jedna nieprawidłowa cena nie odrzuca pozostałych.
-          Stare dane są cyklicznie usuwane.
-        </p>
-        <p>
-          Reguły wykluczeń nie wpuszczają do kolejki akcesoriów, części zamiennych i innych mało wartościowych produktów.
-          Mają własną, niewielką składnię z alternatywami, symbolami wieloznacznymi i wyjątkami, a zmieniona reguła jest
-          ponownie dopasowywana tylko do produktów, na które może mieć wpływ.
-        </p>
-      </>
+      <p>
+        Baza zawiera około 2 miliardów cen. Nowy wiersz powstaje tylko wtedy, gdy cena się zmieni, w przeciwnym razie
+        ostatni jest jedynie oznaczany jako ponownie widziany. Wyniki przychodzą w paczkach z kluczem idempotencji, więc
+        paczka powtórzona po błędzie sieci nie zapisze się dwa razy. Reguły wykluczeń nie wpuszczają do kolejki
+        akcesoriów, części zamiennych i innych mało wartościowych produktów, a stare dane są cyklicznie usuwane.
+      </p>
     ),
   },
 
@@ -136,7 +127,7 @@ export const pl: typeof en = {
         <a href={ADMIN_REPO_URL} className="underline">Panel w Angularze</a>, zbudowany z użyciem sygnałów, NgRx SignalStore
         i Angular Material, pokazuje, co robi system. Widok ogólny obejmuje sprawdzone produkty, nowe i usunięte produkty
         oraz wysłane anomalie. Widok scraperów pokazuje stan i obciążenie każdego z nich, a także liczbę prób na produkt,
-        odsetek captchy i błędów, zmarnowane zapytania i transfer.
+        odsetek CAPTCHA i błędów, zmarnowane zapytania i transfer.
       </p>
     ),
   },

@@ -18,7 +18,7 @@ export const en = {
     title: "My role",
     body: (
       <p>
-        Private project (2024 - present), designed, built and run end to end: the scrapers, the backend, the
+        Side project (2024 - present), designed, built and run end to end: the scrapers, the backend, the
         admin panel, the AI analysis and the servers they run on. Today it monitors about 45 million products in 10
         Amazon stores and makes over 100 million requests a day.
       </p>
@@ -45,16 +45,14 @@ export const en = {
     body: (
       <>
         <p>
-          <a href={SCRAPER_REPO_URL} className="underline">One TypeScript codebase</a> covers four sites and several modes. Two run continuously: one crawls category
-          listings to discover new products, the other checks the price of every known product in every country. The
-          rest work on demand and fetch product details or search Polish shops when the server asks for it. The
-          scrapers are distributed across a network of six servers.
+          <a href={SCRAPER_REPO_URL} className="underline">One TypeScript codebase</a> covers four sites and runs on a
+          network of six servers. Two modes work continuously: one discovers new products, the other checks the price of
+          every known product in every country. The rest fetch product details or search Polish shops on demand.
         </p>
         <p>
-          At this volume every byte and connection counts. Requests go over reused HTTP/2 connections, directly or
-          through rotating proxies, and a download stops as soon as the needed part of the page has arrived. Each
-          country has its own prioritized routes with a fallback, and a route that starts failing is paused
-          automatically. Request rate, concurrency and batch size are set on the server.
+          At this volume every byte and connection counts. Requests reuse HTTP/2 connections, directly or through
+          rotating proxies, and a download stops as soon as the needed part of the page has arrived. A route that starts
+          failing is paused automatically and traffic moves to the next one.
         </p>
       </>
     ),
@@ -63,19 +61,12 @@ export const en = {
   storage: {
     title: "Storing billions of prices",
     body: (
-      <>
-        <p>
-          The database holds around 2 billion prices. A new row is written only when a price changes, otherwise the
-          last one is just marked as seen again. Results arrive in batches with an idempotency key, so a batch
-          repeated after a network error is not stored twice, and one invalid price does not reject the rest. Old
-          data is removed on a schedule.
-        </p>
-        <p>
-          Exclusion rules keep accessories, spare parts and other low-value items out of the queue. They have their
-          own small syntax with alternatives, wildcards and exceptions, and a changed rule is matched again only
-          against the products it can affect.
-        </p>
-      </>
+      <p>
+        The database holds around 2 billion prices. A new row is written only when a price changes, otherwise the last one
+        is just marked as seen again. Results arrive in batches with an idempotency key, so a batch repeated after a
+        network error is not stored twice. Exclusion rules keep accessories, spare parts and other low-value items out of
+        the queue, and old data is removed on a schedule.
+      </p>
     ),
   },
 
@@ -134,7 +125,7 @@ export const en = {
       <p>
         An <a href={ADMIN_REPO_URL} className="underline">Angular panel</a> built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
         The overview covers scraped products, new and deleted ones and sent anomalies. The scrapers view shows the
-        status and load of each scraper, along with attempts per item, captcha and error rates, wasted requests and
+        status and load of each scraper, along with attempts per item, CAPTCHA and error rates, wasted requests and
         transfer.
       </p>
     ),

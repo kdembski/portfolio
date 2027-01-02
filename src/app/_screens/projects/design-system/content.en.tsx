@@ -16,18 +16,12 @@ export const en = {
   role: {
     title: "My role",
     body: (
-      <>
-        <p>
-          I built the design system at Currenda from scratch (2023 - present): design tokens, the component
-          library, Figma components and plugin, API, CLI and MCP server. I worked closely with designers
-          and frontend developers and made the key decisions, such as what became a new component, how features were
-          implemented and when a new version shipped.
-        </p>
-        <p>
-          After the first release in March 2024, the library shipped 165 versions and grew to over 50
-          components in 5 visual modes, used across 7 company applications.
-        </p>
-      </>
+      <p>
+        I built the design system at Currenda from scratch (2023 - present): design tokens, the component
+        library, Figma components and plugin, API, CLI and MCP server. I worked closely with designers
+        and frontend developers and made the key decisions, such as what became a new component, how features were
+        implemented and when a new version shipped.
+      </p>
     ),
   },
 
@@ -70,13 +64,13 @@ export const en = {
       figmaButton: "Figma Button variants: solid, outlined and text in each type and state",
       figmaButtonIcon: "Figma icon-only Button variants in each type and state",
       figmaPopup: "Figma Popup variants, plain and with a danger accent",
-      figmaNotification: "Figma Notification variants for every status",
+      figmaNotification: "Figma Alert variants for every status",
       figmaChip: "Figma Chip variants in each state",
       figmaTextField: "Figma Text Field variants: focused, filled, disabled and with an error",
       figmaDatePicker: "Figma Date Picker with a selected day, today and disabled days",
     },
     caption:
-      "The published component files in Figma, then Button, icon-only Button, Popup, Notification, Chip, Text Field and Date Picker, built from the same tokens as the code.",
+      "The published component files in Figma, then Button, icon-only Button, Popup, Alert, Chip, Text Field and Date Picker, built from the same tokens as the code.",
   },
 
   plugin: {
@@ -157,6 +151,31 @@ export const en = {
       "The playground in its simplest, basic use with a single Button, then a full dashboard built only from design system components.",
   },
 
+  mcp: {
+    title: "MCP server",
+    body: (
+      <>
+        <p>
+          The MCP server gives AI models the knowledge they need to build interfaces with the design system. For every
+          component it provides full documentation: props, slots, emits and usage examples.
+        </p>
+        <p>
+          It also serves guidelines on how to use the design system in general. The documented usage examples take
+          priority over any custom use of a component, and styling follows a fixed order:
+        </p>
+        <ol className="flex list-decimal flex-col gap-2 pl-6">
+          <li>
+            Basic props, such as <Token>variant</Token>, <Token>size</Token> and <Token>type</Token>.
+          </li>
+          <li>
+            Detailed props, such as <Token>color</Token> and <Token>bg-color</Token>.
+          </li>
+          <li>Custom styling as the last resort: utility classes first, then a style block.</li>
+        </ol>
+      </>
+    ),
+  },
+
   testing: {
     title: "Testing, validation and AI governance",
     body: (
@@ -172,11 +191,17 @@ export const en = {
   result: {
     title: "Result",
     body: (
-      <p>
-        Frontend and Figma stay synchronized through versioned design tokens. A new styling variant is a new
-        Figma Mode rather than new code, design changes reach apps through one CLI command, and the team can
-        prototype with AI on top of real components.
-      </p>
+      <>
+        <p>
+          Since the first release in March 2024, the library has shipped 165 versions and grown to over 50 components in
+          5 visual modes, used across 6 company applications.
+        </p>
+        <p>
+          Frontend and Figma stay synchronized through versioned design tokens. A new styling variant is a new
+          Figma Mode rather than new code, design changes reach apps through one CLI command, and the team can
+          prototype with AI on top of real components.
+        </p>
+      </>
     ),
   },
 };
