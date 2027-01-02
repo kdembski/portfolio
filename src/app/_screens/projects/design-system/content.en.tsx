@@ -17,7 +17,7 @@ export const en = {
     title: "My role",
     body: (
       <p>
-        I built the design system at Currenda from scratch (2023 - present): design tokens, the component
+        I built the design system at Currenda from scratch (2023 - 2027): design tokens, the component
         library, Figma components and plugin, API, CLI and MCP server. I worked closely with designers
         and frontend developers and made the key decisions, such as what became a new component, how features were
         implemented and when a new version shipped.

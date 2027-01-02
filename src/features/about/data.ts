@@ -25,7 +25,7 @@ export const experience: Job[] = [
     role: "Frontend Developer",
     company: "Currenda, Sopot",
     icon: LuComponent,
-    period: { en: "10.2023 - present", pl: "10.2023 - obecnie" },
+    period: { en: "10.2023 - 01.2027", pl: "10.2023 - 01.2027" },
     summary: {
       en: "Built the company's design system from scratch.",
       pl: "Zbudowałem od podstaw firmowy design system.",
