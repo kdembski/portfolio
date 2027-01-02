@@ -61,7 +61,7 @@ export default function Home({ locale }: { locale: Locale }) {
       <Header locale={locale} />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-16 px-3 sm:px-6 pt-1 sm:pt-0 pb-16">
         <section className="flex flex-col gap-4">
-          <h1 className="text-4xl font-semibold">Karol Dembski</h1>
+          <h1 className="pb-2 text-4xl font-semibold">Karol Dembski</h1>
           <p className="text-balance font-mono text-base text-muted-foreground">{content.intro}</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
             {primarySkills.map((skill) => {
