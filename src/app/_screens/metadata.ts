@@ -23,11 +23,11 @@ const pages = {
   "/contact": {
     en: {
       title: "Contact",
-      description: "Contact Karol Dembski about Frontend, Fullstack or Design System Engineer roles, in Wrocław or remote.",
+      description: "Contact Karol Dembski about Frontend, Fullstack or Design System Engineer roles, in Wrocław, hybrid or remote.",
     },
     pl: {
       title: "Kontakt",
-      description: "Kontakt w sprawie pracy na stanowisku Frontend, Fullstack lub Design System Engineer, we Wrocławiu lub zdalnie.",
+      description: "Kontakt w sprawie pracy na stanowisku Frontend, Fullstack lub Design System Engineer, we Wrocławiu, hybrydowo lub zdalnie.",
     },
   },
   "/projects": {

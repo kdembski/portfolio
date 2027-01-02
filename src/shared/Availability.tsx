@@ -1,6 +1,6 @@
 import type { Locale } from "@/shared/i18n/locale";
 
-const labels = { en: "Open to work · Wrocław / Hybrid / Remote", pl: "Open to work · Wrocław / hybrydowo / zdalnie" };
+const labels = { en: "Open to work · Wrocław / hybrid / remote", pl: "Open to work · Wrocław / hybrydowo / zdalnie" };
 
 export default function Availability({ locale }: { locale: Locale }) {
   return (
