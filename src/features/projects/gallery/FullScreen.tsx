@@ -4,8 +4,7 @@ import ArrowButton from "@/features/projects/gallery/ArrowButton";
 import type { GalleryItem } from "@/features/projects/gallery/Gallery";
 
 // Both arrows next to each other below the image on mobile, at the sides of the screen from sm up.
-const arrowClass = "p-3 max-sm:top-auto max-sm:bottom-2 max-sm:translate-y-0";
-const arrowIconClass = "size-5 sm:size-8";
+const arrowClass = "max-sm:top-auto max-sm:bottom-2 max-sm:translate-y-0";
 
 export interface FullScreenHandle {
   show: (index: number) => void;
@@ -73,15 +72,15 @@ export default function FullScreen({ ref, items, surface }: FullScreenProps) {
         <>
           <ArrowButton
             direction="previous"
+            size="lg"
             onClick={(e) => onMoveClick(e, -1)}
             className={`${arrowClass} max-sm:right-[calc(50%+0.5rem)] sm:left-4`}
-            iconClassName={arrowIconClass}
           />
           <ArrowButton
             direction="next"
+            size="lg"
             onClick={(e) => onMoveClick(e, 1)}
             className={`${arrowClass} max-sm:left-[calc(50%+0.5rem)] sm:right-4`}
-            iconClassName={arrowIconClass}
           />
         </>
       )}

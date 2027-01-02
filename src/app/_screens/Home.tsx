@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { SiNodedotjs, SiReact, SiTypescript, SiVuedotjs } from "react-icons/si";
 import HomeSection from "@/app/_screens/HomeSection";
 import Availability from "@/shared/Availability";
+import Button from "@/shared/Button";
 import { projects } from "@/features/projects/data";
 import ProjectCard from "@/features/projects/ProjectCard";
 import { recommendations } from "@/features/recommendations/data";
@@ -80,13 +80,9 @@ export default function Home({ locale }: { locale: Locale }) {
           })}
         </ul>
         <Availability locale={locale} />
-        <div className="flex flex-wrap gap-3 text-sm font-medium">
-          <Link href={getLocalePath(locale, "/contact")} className="border border-foreground bg-foreground px-4 py-2 text-background hover:opacity-90">
-            {content.contact}
-          </Link>
-          <Link href={getLocalePath(locale, "/about")} className="border border-border-strong px-4 py-2 hover:bg-accent hover:text-accent-foreground">
-            {content.about}
-          </Link>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="primary" href={getLocalePath(locale, "/contact")}>{content.contact}</Button>
+          <Button variant="secondary" href={getLocalePath(locale, "/about")}>{content.about}</Button>
         </div>
         <div className="pt-4">
           <RecommendationHighlight locale={locale} note={content.quoteNote} />

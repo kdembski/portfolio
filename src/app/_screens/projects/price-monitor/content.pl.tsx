@@ -1,4 +1,5 @@
 import type { en } from "@/app/_screens/projects/price-monitor/content.en";
+import Link from "@/shared/Link";
 import { ADMIN_REPO_URL, SCRAPER_REPO_URL, SERVER_REPO_URL } from "@/app/_screens/projects/price-monitor/links";
 
 export const pl: typeof en = {
@@ -30,9 +31,9 @@ export const pl: typeof en = {
     title: "Architektura",
     body: (
       <p>
-        System składa się z trzech aplikacji: <a href={SCRAPER_REPO_URL} className="underline">scrapera</a>,{" "}
-        <a href={SERVER_REPO_URL} className="underline">serwera</a> i{" "}
-        <a href={ADMIN_REPO_URL} className="underline">panelu administracyjnego</a>. Scrapery są bezstanowe. Pobierają
+        System składa się z trzech aplikacji: <Link href={SCRAPER_REPO_URL}>scrapera</Link>,{" "}
+        <Link href={SERVER_REPO_URL}>serwera</Link> i{" "}
+        <Link href={ADMIN_REPO_URL}>panelu administracyjnego</Link>. Scrapery są bezstanowe. Pobierają
         zadania z serwera, odsyłają wyniki i niczego nie przechowują lokalnie, więc zwiększenie mocy oznacza uruchomienie
         kolejnego kontenera. Serwer to modularne API w Expressie z Prismą i MySQL, a osobny proces worker wykonuje zadania
         cykliczne, dzięki czemu raporty, czyszczenie danych i kopie zapasowe nie obciążają procesu, który odbiera ceny.
@@ -45,7 +46,7 @@ export const pl: typeof en = {
     body: (
       <>
         <p>
-          <a href={SCRAPER_REPO_URL} className="underline">Jeden kod w TypeScripcie</a> obsługuje cztery serwisy i działa
+          <Link href={SCRAPER_REPO_URL}>Jeden kod w TypeScripcie</Link> obsługuje cztery serwisy i działa
           w sieci sześciu serwerów. Dwa tryby pracują bez przerwy: jeden odkrywa nowe produkty, a drugi sprawdza cenę
           każdego znanego produktu w każdym kraju. Pozostałe na żądanie pobierają szczegóły produktów albo przeszukują
           polskie sklepy.
@@ -124,7 +125,7 @@ export const pl: typeof en = {
     title: "Panel administracyjny",
     body: (
       <p>
-        <a href={ADMIN_REPO_URL} className="underline">Panel w Angularze</a>, zbudowany z użyciem sygnałów, NgRx SignalStore
+        <Link href={ADMIN_REPO_URL}>Panel w Angularze</Link>, zbudowany z użyciem sygnałów, NgRx SignalStore
         i Angular Material, pokazuje, co robi system. Widok ogólny obejmuje sprawdzone produkty, nowe i usunięte produkty
         oraz wysłane anomalie. Widok scraperów pokazuje stan i obciążenie każdego z nich, a także liczbę prób na produkt,
         odsetek CAPTCHA i błędów, zmarnowane zapytania i transfer.

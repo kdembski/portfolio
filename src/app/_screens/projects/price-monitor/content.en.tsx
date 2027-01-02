@@ -1,4 +1,5 @@
 import { SCRAPER_REPO_URL, SERVER_REPO_URL, ADMIN_REPO_URL } from "@/app/_screens/projects/price-monitor/links";
+import Link from "@/shared/Link";
 
 export const en = {
   idea: {
@@ -29,9 +30,9 @@ export const en = {
     title: "Architecture",
     body: (
       <p>
-        The system is split into three applications: a <a href={SCRAPER_REPO_URL} className="underline">scraper</a>,
-        a <a href={SERVER_REPO_URL} className="underline">server</a> and
-        an <a href={ADMIN_REPO_URL} className="underline">admin panel</a>. Scrapers are
+        The system is split into three applications: a <Link href={SCRAPER_REPO_URL}>scraper</Link>,
+        a <Link href={SERVER_REPO_URL}>server</Link> and
+        an <Link href={ADMIN_REPO_URL}>admin panel</Link>. Scrapers are
         stateless. They pull work from the server, send results back and keep nothing locally, so adding capacity
         means starting another container. The server is a modular Express API with Prisma and MySQL, and a separate
         worker process runs the scheduled jobs, so reports, cleanups and backups stay out of the process that
@@ -45,7 +46,7 @@ export const en = {
     body: (
       <>
         <p>
-          <a href={SCRAPER_REPO_URL} className="underline">One TypeScript codebase</a> covers four sites and runs on a
+          <Link href={SCRAPER_REPO_URL}>One TypeScript codebase</Link> covers four sites and runs on a
           network of six servers. Two modes work continuously: one discovers new products, the other checks the price of
           every known product in every country. The rest fetch product details or search Polish shops on demand.
         </p>
@@ -123,7 +124,7 @@ export const en = {
     title: "Admin panel",
     body: (
       <p>
-        An <a href={ADMIN_REPO_URL} className="underline">Angular panel</a> built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
+        An <Link href={ADMIN_REPO_URL}>Angular panel</Link> built with signals, NgRx SignalStore and Angular Material shows what the system is doing.
         The overview covers scraped products, new and deleted ones and sent anomalies. The scrapers view shows the
         status and load of each scraper, along with attempts per item, CAPTCHA and error rates, wasted requests and
         transfer.

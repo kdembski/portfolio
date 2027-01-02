@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import ChipList from "@/shared/ChipList";
+import Link from "@/shared/Link";
 import ExpandableRecommendation from "@/features/recommendations/ExpandableRecommendation";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
 import Timeline from "@/shared/Timeline";
@@ -128,7 +128,7 @@ export default function About({ locale }: { locale: Locale }) {
                 {job.parts && (
                   <li>
                     {content.designSystem(
-                      <Link href={getLocalePath(locale, "/projects/design-system")} className="underline">design system</Link>,
+                      <Link href={getLocalePath(locale, "/projects/design-system")}>design system</Link>,
                       job.parts[locale].join(", "),
                     )}
                   </li>

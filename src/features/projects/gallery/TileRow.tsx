@@ -79,10 +79,10 @@ export default function TileRow({ items, surface, onOpen }: TileRowProps) {
         ))}
       </div>
       {hasPrevious && (
-        <ArrowButton direction="previous" onClick={() => slide(-1)} className="left-0 p-2 -translate-x-1/2 max-sm:hidden" iconClassName="size-5" />
+        <ArrowButton direction="previous" onClick={() => slide(-1)} size="md" className="left-0 -translate-x-1/2 max-sm:hidden" />
       )}
       {hasNext && (
-        <ArrowButton direction="next" onClick={() => slide(1)} className="right-0 p-2 translate-x-1/2 max-sm:hidden" iconClassName="size-5" />
+        <ArrowButton direction="next" onClick={() => slide(1)} size="md" className="right-0 translate-x-1/2 max-sm:hidden" />
       )}
     </div>
   );

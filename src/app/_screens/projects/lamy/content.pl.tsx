@@ -1,4 +1,5 @@
 import type { en } from "@/app/_screens/projects/lamy/content.en";
+import Link from "@/shared/Link";
 import { COMPANY_URL } from "@/app/_screens/projects/lamy/links";
 
 export const pl: typeof en = {
@@ -6,7 +7,7 @@ export const pl: typeof en = {
     title: "O sklepie",
     body: (
       <p>
-        <a href={COMPANY_URL} className="underline">Lamy</a> to niemiecki producent piór wiecznych i innych przyborów do
+        <Link href={COMPANY_URL}>Lamy</Link> to niemiecki producent piór wiecznych i innych przyborów do
         pisania. W czasie mojej pracy przy projekcie jego sklep internetowy działał na Magento, z
         osobnymi wersjami dla wielu krajów. Dziś niemiecki sklep oferuje ponad 200 produktów w ponad 1000 wariantów,
         takich jak kolory i grubości stalówek.

@@ -1,12 +1,13 @@
 import type { Contact } from "@/features/contact/data";
+import Link from "@/shared/Link";
 
 export default function ContactLink({ contact }: { contact: Contact }) {
   const { href, label, icon: Icon } = contact;
 
   return (
-    <a href={href} className="inline-flex items-center gap-2 underline">
+    <Link href={href}>
       <Icon size={16} aria-hidden />
       {label}
-    </a>
+    </Link>
   );
 }

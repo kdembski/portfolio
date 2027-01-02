@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import RecommendationCard from "@/features/recommendations/RecommendationCard";
 import type { Recommendation } from "@/features/recommendations/data";
 import { useTextCut } from "@/features/recommendations/use-text-cut";
+import Button from "@/shared/Button";
 import { useLocale } from "@/shared/i18n/use-locale";
 
 const moreLabels = { en: "more", pl: "więcej" };
@@ -31,14 +32,7 @@ export default function ExpandableRecommendation({ recommendation }: { recommend
           <>
             {/* Trailing punctuation dropped so the cut never reads ",…". */}
             {text.slice(0, cut).replace(/[\s,.;:—-]+$/, "")}…{" "}
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              lang={locale}
-              className="cursor-pointer text-muted-foreground hover:underline"
-            >
-              {more}
-            </button>
+            <Button variant="link" onClick={() => setOpen(true)} lang={locale}>{more}</Button>
           </>
         ) : (
           text

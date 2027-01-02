@@ -1,11 +1,12 @@
 import { COMPANY_URL } from "@/app/_screens/projects/lamy/links";
+import Link from "@/shared/Link";
 
 export const en = {
   store: {
     title: "About the store",
     body: (
       <p>
-        <a href={COMPANY_URL} className="underline">Lamy</a> is a German maker of fountain pens and other writing
+        <Link href={COMPANY_URL}>Lamy</Link> is a German maker of fountain pens and other writing
         instruments. During my time on the project its online store ran on Magento, with separate
         versions for many countries. Today the German store lists more than 200 products in over 1,000 variants, such as
         colors and nib grades.

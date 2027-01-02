@@ -1,6 +1,7 @@
 "use client";
 
 import { LuMoon, LuSun } from "react-icons/lu";
+import IconButton from "@/shared/IconButton";
 import { useLocale } from "@/shared/i18n/use-locale";
 
 const labels = { en: "Toggle dark mode", pl: "Przełącz tryb ciemny" };
@@ -13,10 +14,10 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button type="button" onClick={toggle} aria-label={label} className="cursor-pointer hover:opacity-70">
+    <IconButton size="sm" label={label} onClick={toggle}>
       {/* Icon picked by CSS, so server HTML matches whichever theme the script set. */}
-      <LuMoon size={16} aria-hidden className="dark:hidden" />
-      <LuSun size={16} aria-hidden className="hidden dark:block" />
-    </button>
+      <LuMoon aria-hidden className="dark:hidden" />
+      <LuSun aria-hidden className="hidden dark:block" />
+    </IconButton>
   );
 }

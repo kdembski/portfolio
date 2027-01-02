@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { LuCheck, LuCopy } from "react-icons/lu";
 import { EMAIL } from "@/features/contact/data";
+import IconButton from "@/shared/IconButton";
 import { useLocale } from "@/shared/i18n/use-locale";
 
 const COPIED_ICON_MS = 2000;
@@ -26,15 +27,9 @@ export default function CopyEmailButton() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={label.copyEmail}
-        title={label.copyEmail}
-        className="cursor-pointer text-muted-foreground hover:opacity-70"
-      >
-        <Icon size={16} aria-hidden />
-      </button>
+      <IconButton size="sm" label={label.copyEmail} title={label.copyEmail} onClick={copy}>
+        <Icon aria-hidden />
+      </IconButton>
       <span role="status" className="sr-only">{copied && label.copied}</span>
     </>
   );
