@@ -1,4 +1,4 @@
-/* Fills of mascot.svg, sign.svg and the portals. */
+/* Fills of mascot.svg, sign.svg, laptop.svg, dog.svg and the portals. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -7,6 +7,21 @@
   --phone-case: oklch(48% 0.03 265);
   --phone-screen: oklch(85% 0.09 220);
   --phone-lens: oklch(85% 0.03 250);
+  --mascot-far-arm: color-mix(in oklch, var(--mascot-body), black 22%);
+  --laptop-case: oklch(72% 0.02 275);
+  --laptop-edge: oklch(50% 0.025 275);
+  --laptop-keys: oklch(36% 0.025 275);
+  --laptop-logo: oklch(88% 0.015 275);
+  --laptop-code: oklch(85% 0.11 210);
+  --dog-coat: #2b2a33;
+  --dog-shine: #4b4a58;
+  --dog-far: #1b1a21;
+  --dog-eye: #e8963a;
+  --dog-pupil: #120d0a;
+  --dog-nose: #0d0c10;
+  --dog-pink: #e58a9c;
+  --dog-harness: #b9dc7c;
+  --dog-strap: #7f9a55;
   --sign-post: oklch(30% 0.02 280);
   --sign-post-shine: oklch(52% 0.03 280);
   --sign-panel: oklch(20% 0.04 290);
@@ -17,6 +32,12 @@
 }
 
 :root.dark {
+  --dog-coat: #454453;
+  --dog-shine: #6d6c80;
+  --dog-far: #312f3b;
+  --dog-pupil: #15121a;
+  --dog-nose: #1c1b22;
+  --dog-strap: #86a35a;
   --sign-post: oklch(44% 0.03 280);
   --sign-post-shine: oklch(66% 0.03 280);
   --sign-frame: oklch(74% 0.24 350);
@@ -67,21 +88,21 @@
   100% { transform: none; opacity: 0.6; }
 }
 
-/* A slit of light shoots up, then springs open. */
+/* Once the casing is out past its middle, a slit of light shoots up, then springs open; all within the casing. */
 @keyframes portal-open {
-  0% { scale: 0.08 0; animation-timing-function: ease-out; }
-  40% { scale: 0.08 1.2; animation-timing-function: ease-in; }
+  0%, 23% { scale: 0.08 0; animation-timing-function: ease-out; }
+  40% { scale: 0.08 1; animation-timing-function: ease-in; }
   70% { scale: 1.3 0.9; animation-timing-function: ease-in-out; }
   85% { scale: 0.92 1.04; }
   100% { scale: 1; }
 }
 
-/* It swells, snaps into a slit, and the slit goes out. */
+/* It swells, snaps into a slit, and the slit goes out before the casing jerks past it; all within the casing. */
 @keyframes portal-close {
   0% { scale: 1; animation-timing-function: ease-out; }
   25% { scale: 1.2 0.94; animation-timing-function: ease-in; }
-  60% { scale: 0.08 1.2; animation-timing-function: ease-in; }
-  100% { scale: 0.08 0; }
+  60% { scale: 0.08 1; animation-timing-function: ease-in; }
+  81%, 100% { scale: 0.08 0; }
 }
 
 @keyframes portal-slit {
@@ -102,17 +123,11 @@
 /* It jerks back into the edge while the slit of light is still going out. */
 @keyframes casing-close {
   0% { translate: 0; }
-  64% { translate: -10%; }
-  78% { translate: -20%; }
-  83% { translate: -60%; }
-  94% { translate: -70%; }
+  60% { translate: -10%; }
+  76% { translate: -20%; }
+  81% { translate: -60%; }
+  93% { translate: -70%; }
   100% { translate: -100%; }
-}
-
-@keyframes portal-burst {
-  0% { transform: none; opacity: 0; }
-  1% { opacity: 1; }
-  100% { transform: translate(var(--spark-x), var(--spark-y)) scale(0.5); opacity: 0; }
 }
 
 /* Eyelids stay hidden (scaleY 0) and close for ~150ms near the end of each cycle. */

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
-import Chip from "@/shared/Chip";
+import ChipList from "@/shared/ChipList";
+import Link from "@/shared/Link";
 import type { Project } from "@/features/projects/data";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
 
@@ -14,20 +14,18 @@ export default function ProjectHeader({ project, locale }: { project: Project; l
 
   return (
     <header>
-      <Link href={getLocalePath(locale, "/projects")} className="inline-flex self-start items-center gap-2 text-sm text-muted-foreground hover:underline">
-        <LuArrowLeft size={16} aria-hidden /> {all}
-      </Link>
+      <div>
+        <Link variant="muted" size="sm" href={getLocalePath(locale, "/projects")}>
+          <LuArrowLeft size={16} aria-hidden /> {all}
+        </Link>
+      </div>
       <h1>{project.title[locale]}</h1>
       <p className="text-base text-muted-foreground">{project.summary[locale]}</p>
-      <ul className="flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <Chip key={tech}>{tech}</Chip>
-        ))}
-      </ul>
+      <ChipList items={project.stack} />
       {(project.demo || project.repo) && (
-        <div className="flex gap-4 text-sm font-medium">
-          {project.demo && <a href={project.demo} className="underline">{demo}</a>}
-          {project.repo && <a href={project.repo} className="underline">{repo}</a>}
+        <div className="flex gap-4 text-sm">
+          {project.demo && <Link href={project.demo}>{demo}</Link>}
+          {project.repo && <Link href={project.repo}>{repo}</Link>}
         </div>
       )}
     </header>

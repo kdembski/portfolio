@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { pickBetween } from "@/features/mascot/engine/random";
+import { prefersReducedMotion } from "@/shared/reduced-motion";
 
 /** Ranges that every flicker picks from at random: the time before it, then its two blinks and the gap between them. */
 const QUIET_MS = { min: 5_000, max: 10_000 };
@@ -9,10 +10,6 @@ const SECOND_BLINK_MS = { min: 100, max: 300 };
 
 /** Two equal keyframes: dim for the whole blink, without a transition. */
 const DIM: Keyframe[] = [{ filter: "brightness(0.4)" }, { filter: "brightness(0.4)" }];
-
-function pickBetween({ min, max }: { min: number; max: number }) {
-  return min + Math.random() * (max - min);
-}
 
 function flicker(tube: Element) {
   const firstBlink = pickBetween(FIRST_BLINK_MS);

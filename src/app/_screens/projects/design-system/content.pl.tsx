@@ -17,18 +17,12 @@ export const pl: typeof en = {
   role: {
     title: "Moja rola",
     body: (
-      <>
-        <p>
-          Zbudowałem design system w Currendzie od podstaw (2023 - obecnie): tokeny, bibliotekę komponentów, komponenty i
-          plugin do Figmy, API, CLI i serwer MCP. Blisko współpracowałem z projektantami i frontend developerami i podejmowałem
-          kluczowe decyzje, na przykład co powinno zostać nowym komponentem, jak implementować funkcje i kiedy wydać nową
-          wersję.
-        </p>
-        <p>
-          Od pierwszego wydania w marcu 2024 biblioteka doczekała się 165 wersji i urosła do ponad 50 komponentów w 5
-          wizualnych mode&apos;ach, używanych w 7 firmowych aplikacjach.
-        </p>
-      </>
+      <p>
+        Zbudowałem design system w Currendzie od podstaw (2023 - obecnie): tokeny, bibliotekę komponentów, komponenty i
+        plugin do Figmy, API, CLI i serwer MCP. Blisko współpracowałem z projektantami i frontend developerami i podejmowałem
+        kluczowe decyzje, na przykład co powinno zostać nowym komponentem, jak implementować funkcje i kiedy wydać nową
+        wersję.
+      </p>
     ),
   },
 
@@ -70,13 +64,13 @@ export const pl: typeof en = {
       figmaButton: "Warianty komponentu Button w Figmie: solid, outlined i text w każdym typie i stanie",
       figmaButtonIcon: "Warianty komponentu Button z samą ikoną w Figmie, w każdym typie i stanie",
       figmaPopup: "Warianty komponentu Popup w Figmie, zwykły i z akcentem ostrzegawczym",
-      figmaNotification: "Warianty komponentu Notification w Figmie dla każdego statusu",
+      figmaNotification: "Warianty komponentu Alert w Figmie dla każdego statusu",
       figmaChip: "Warianty komponentu Chip w Figmie w każdym stanie",
       figmaTextField: "Warianty komponentu Text Field w Figmie: aktywny, wypełniony, wyłączony i z błędem",
       figmaDatePicker: "Komponent Date Picker w Figmie z wybranym dniem, dniem dzisiejszym i dniami wyłączonymi",
     },
     caption:
-      "Opublikowane pliki komponentów w Figmie, a potem Button, Button z samą ikoną, Popup, Notification, Chip, Text Field i Date Picker, zbudowane z tych samych tokenów co kod.",
+      "Opublikowane pliki komponentów w Figmie, a potem Button, Button z samą ikoną, Popup, Alert, Chip, Text Field i Date Picker, zbudowane z tych samych tokenów co kod.",
   },
 
   plugin: {
@@ -153,6 +147,31 @@ export const pl: typeof en = {
       "Playground w najprostszym, podstawowym użyciu z jednym komponentem Button, a potem cały dashboard zbudowany wyłącznie z komponentów design systemu.",
   },
 
+  mcp: {
+    title: "Serwer MCP",
+    body: (
+      <>
+        <p>
+          Serwer MCP daje modelom AI wiedzę potrzebną do budowania interfejsów z design systemem. Dla każdego komponentu
+          dostarcza pełną dokumentację: propsy, sloty, emity i przykłady użycia.
+        </p>
+        <p>
+          Udostępnia też wytyczne, jak ogólnie korzystać z design systemu. Udokumentowane przykłady użycia mają
+          pierwszeństwo przed dowolnym własnym użyciem komponentu, a stylowanie ma ustaloną kolejność:
+        </p>
+        <ol className="flex list-decimal flex-col gap-2 pl-6">
+          <li>
+            Podstawowe propsy, takie jak <Token>variant</Token>, <Token>size</Token> i <Token>type</Token>.
+          </li>
+          <li>
+            Szczegółowe propsy, takie jak <Token>color</Token> i <Token>bg-color</Token>.
+          </li>
+          <li>Własne style dopiero na końcu: najpierw klasy utility, potem blok stylów.</li>
+        </ol>
+      </>
+    ),
+  },
+
   testing: {
     title: "Testy, walidacja i kontrola AI",
     body: (
@@ -168,11 +187,17 @@ export const pl: typeof en = {
   result: {
     title: "Efekt",
     body: (
-      <p>
-        Frontend i Figma pozostają zsynchronizowane dzięki wersjonowanym tokenom. Nowy wariant stylów to nowy Figma Mode, a
-        nie nowy kod, zmiany w designie trafiają do aplikacji jedną komendą CLI, a zespół może prototypować z AI na
-        prawdziwych komponentach.
-      </p>
+      <>
+        <p>
+          Od pierwszego wydania w marcu 2024 biblioteka doczekała się 165 wersji i urosła do ponad 50 komponentów w 5
+          wizualnych mode&apos;ach, używanych w 6 firmowych aplikacjach.
+        </p>
+        <p>
+          Frontend i Figma pozostają zsynchronizowane dzięki wersjonowanym tokenom. Nowy wariant stylów to nowy Figma
+          Mode, a nie nowy kod, zmiany w designie trafiają do aplikacji jedną komendą CLI, a zespół może prototypować z
+          AI na prawdziwych komponentach.
+        </p>
+      </>
     ),
   },
 };

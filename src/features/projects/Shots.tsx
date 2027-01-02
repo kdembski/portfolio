@@ -1,4 +1,4 @@
-import Gallery, { type GalleryItem } from "@/features/projects/Gallery";
+import Gallery, { type GalleryItem } from "@/features/projects/gallery/Gallery";
 
 // Screenshot row with a caption; a click on a screenshot opens it full screen.
 export default function Shots({ items, caption, filled }: { items: GalleryItem[]; caption: string; filled?: boolean }) {

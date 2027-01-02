@@ -7,12 +7,39 @@ const descriptions = {
   pl: "Software Engineer z Wrocławia, tworzy aplikacje webowe w TypeScripcie.",
 };
 
-// The home page has no title of its own and uses the default of the root layout.
-const titles = {
+// The home page has no title and description of its own and uses the defaults of the root layout.
+const pages = {
   "/": { en: {}, pl: {} },
-  "/about": { en: { title: "About" }, pl: { title: "O mnie" } },
-  "/contact": { en: { title: "Contact" }, pl: { title: "Kontakt" } },
-  "/projects": { en: { title: "Projects" }, pl: { title: "Projekty" } },
+  "/about": {
+    en: {
+      title: "About",
+      description: "Experience, skills and recommendations of Karol Dembski, a Software Engineer working with TypeScript, Vue and React.",
+    },
+    pl: {
+      title: "O mnie",
+      description: "Doświadczenie, umiejętności i rekomendacje: Karol Dembski, Software Engineer pracujący z TypeScriptem, Vue i Reactem.",
+    },
+  },
+  "/contact": {
+    en: {
+      title: "Contact",
+      description: "Contact Karol Dembski about Frontend, Fullstack or Design System Engineer roles, in Wrocław or remote.",
+    },
+    pl: {
+      title: "Kontakt",
+      description: "Kontakt w sprawie pracy na stanowisku Frontend, Fullstack lub Design System Engineer, we Wrocławiu lub zdalnie.",
+    },
+  },
+  "/projects": {
+    en: {
+      title: "Projects",
+      description: "Projects by Karol Dembski: a company-wide design system, an AI price monitor and Magento online stores.",
+    },
+    pl: {
+      title: "Projekty",
+      description: "Projekty Karola Dembskiego: firmowy design system, monitor cen z AI i sklepy internetowe na Magento.",
+    },
+  },
 };
 
 export function getRootMetadata(locale: Locale): Metadata {
@@ -31,8 +58,8 @@ function getAlternates(locale: Locale, path: string): Metadata["alternates"] {
   };
 }
 
-export function getPageMetadata(locale: Locale, path: keyof typeof titles): Metadata {
-  return { ...titles[path][locale], alternates: getAlternates(locale, path) };
+export function getPageMetadata(locale: Locale, path: keyof typeof pages): Metadata {
+  return { ...pages[path][locale], alternates: getAlternates(locale, path) };
 }
 
 export function getProjectMetadata(locale: Locale, slug: string): Metadata {

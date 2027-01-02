@@ -1,11 +1,12 @@
 import { STORE_URL } from "@/app/_screens/projects/schronisko-bukowina/links";
+import Link from "@/shared/Link";
 
 export const en = {
   store: {
     title: "About the store",
     body: (
       <p>
-        <a href={STORE_URL} className="underline">Schronisko Bukowina</a> is a Polish food company that runs a
+        <Link href={STORE_URL}>Schronisko Bukowina</Link> is a Polish food company that runs a
         restaurant and an online store with its own preserves and ready meals, Italian products and gift sets.
         Today the store lists around 7,000 products and, according to the company, handles up to 3,000 parcels a
         day.

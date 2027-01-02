@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getLocale, getTranslatedPath } from "@/shared/i18n/locale";
+import Link from "@/shared/Link";
 
 // Each label is in the language it leads to.
 const targets = {
@@ -17,6 +17,8 @@ export default function LanguageSwitch() {
 
   return (
     <Link
+      variant="plain"
+      size="sm"
       href={getTranslatedPath(locale, pathname)}
       hrefLang={locale}
       lang={locale}
@@ -24,7 +26,6 @@ export default function LanguageSwitch() {
       onClick={() => {
         localStorage.locale = locale;
       }}
-      className="text-sm font-medium hover:underline"
     >
       {code}
     </Link>

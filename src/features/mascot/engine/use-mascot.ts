@@ -8,10 +8,12 @@ import {
   getView,
   initialState,
   isFlying,
+  isWithin,
 } from "@/features/mascot/engine/machine";
-import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { pickBetween } from "@/features/mascot/engine/random";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
 import { getTranslatedPath } from "@/shared/i18n/locale";
+import { prefersReducedMotion } from "@/shared/reduced-motion";
 
 const SIGN_SCROLL_PX = 300;
 
@@ -26,12 +28,16 @@ function subscribeToScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-interface Mascot {
-  view: View;
+/** What the pointer does to the mascot. */
+export interface MascotControls {
   grab: (pointer: Point) => void;
   move: (pointer: Point, bounds: Bounds) => void;
   /** `velocity` is that of the swing, in screen pixels per second. */
   release: (velocity: Point, bounds: Bounds) => void;
+}
+
+interface Mascot extends MascotControls {
+  view: View;
 }
 
 /** Connects the engine to the page: route, scroll, timers and the pointer. */
@@ -84,15 +90,15 @@ export function useMascot(): Mascot {
   useEffect(() => {
     if (!free) return;
 
-    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
-    const { min, max } = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
+    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path !== undefined && isWithin(trigger.path, path));
+    const quietMs = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
     let timer: ReturnType<typeof setTimeout>;
 
     function schedule() {
       timer = setTimeout(() => {
         if (!prefersReducedMotion()) dispatch({ type: "idle", now: Date.now(), random: Math.random() });
         schedule();
-      }, min + Math.random() * (max - min));
+      }, pickBetween(quietMs));
     }
 
     schedule();

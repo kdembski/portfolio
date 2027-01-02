@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import Chip from "@/shared/Chip";
+import ChipList from "@/shared/ChipList";
+import Link from "@/shared/Link";
+import ExpandableRecommendation from "@/features/recommendations/ExpandableRecommendation";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
-import Recommendation from "@/features/recommendations/Recommendation";
-import Timeline from "@/features/about/Timeline";
+import Timeline from "@/shared/Timeline";
 import { recommendations } from "@/features/recommendations/data";
 import { experience, primarySkills, secondarySkills } from "@/features/about/data";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
@@ -25,6 +25,10 @@ const contents = {
           e-commerce stores.
         </p>
         <p>
+          On the side, I built a system that monitors prices of 45 million products and evaluates deals
+          with AI.
+        </p>
+        <p>
           I want to keep deepening my frontend and design skills while growing toward backend
           development and AI.
         </p>
@@ -41,11 +45,11 @@ const contents = {
       body: (
         <>
           <p>
-            Away from the screen, I like to be outdoors. Hiking and nature walks are how I slow down
-            and clear my head.
+            I enjoy strategy and logic games, from computer games through board games to card games.
           </p>
           <p>
-            I also enjoy games that require thinking and planning ahead, like strategy, logic and card games.
+            And away from the screen, I like to be outdoors. Hiking and nature walks are how I slow down
+            and clear my head.
           </p>
         </>
       ),
@@ -63,8 +67,12 @@ const contents = {
         </p>
         <p>
           Zbudowałem design system, który utrzymuje spójność frontendu i designu, oraz wprowadziłem AI do
-          procesów developmentu i wydań. Mam doświadczenie w tworzeniu aplikacji biznesowych i sklepów
+          tworzenia i wydawania oprogramowania. Mam doświadczenie w tworzeniu aplikacji biznesowych i sklepów
           internetowych.
+        </p>
+        <p>
+          Po godzinach zbudowałem system, który monitoruje ceny 45 milionów produktów i ocenia okazje z
+          pomocą AI.
         </p>
         <p>
           Chcę dalej pogłębiać umiejętności z zakresu frontendu i designu, a jednocześnie rozwijać się w
@@ -83,11 +91,11 @@ const contents = {
       body: (
         <>
           <p>
-            Z dala od ekranu lubię spędzać czas na świeżym powietrzu. Najlepiej resetuję głowę w górach
-            albo na spacerze, gdzieś bliżej natury.
+            Interesuję się grami strategicznymi i logicznymi, od komputerowych przez planszowe po karciane.
           </p>
           <p>
-            Lubię też gry, które wymagają myślenia i planowania: strategiczne, logiczne i karciane.
+            A z dala od ekranu lubię spędzać czas na świeżym powietrzu. Najlepiej resetuję głowę w górach
+            albo na spacerze, gdzieś bliżej natury.
           </p>
         </>
       ),
@@ -120,7 +128,7 @@ export default function About({ locale }: { locale: Locale }) {
                 {job.parts && (
                   <li>
                     {content.designSystem(
-                      <Link href={getLocalePath(locale, "/projects/design-system")} className="underline">design system</Link>,
+                      <Link href={getLocalePath(locale, "/projects/design-system")}>design system</Link>,
                       job.parts[locale].join(", "),
                     )}
                   </li>
@@ -136,18 +144,10 @@ export default function About({ locale }: { locale: Locale }) {
 
       <section>
         <h2>{content.mainSkills}</h2>
-        <ul className="flex flex-wrap gap-2">
-          {primarySkills.map((skill) => (
-            <Chip key={skill}>{skill}</Chip>
-          ))}
-        </ul>
+        <ChipList items={primarySkills} />
         <div className="flex flex-col gap-2">
           <h3 className="text-sm text-muted-foreground">{content.otherSkills}</h3>
-          <ul className="flex flex-wrap gap-2">
-            {secondarySkills.map((skill) => (
-              <Chip key={skill}>{skill}</Chip>
-            ))}
-          </ul>
+          <ChipList items={secondarySkills} />
         </div>
       </section>
 
@@ -166,8 +166,8 @@ export default function About({ locale }: { locale: Locale }) {
           <LinkedinRecommendationsLink locale={locale} />
         </div>
         <div className="grid gap-4">
-          {recommendations.map((r) => (
-            <Recommendation key={r.name} r={r} />
+          {recommendations.map((recommendation) => (
+            <ExpandableRecommendation key={recommendation.name} recommendation={recommendation} />
           ))}
         </div>
       </section>

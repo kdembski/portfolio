@@ -1,4 +1,5 @@
 import type { en } from "@/app/_screens/projects/schronisko-bukowina/content.en";
+import Link from "@/shared/Link";
 import { STORE_URL } from "@/app/_screens/projects/schronisko-bukowina/links";
 
 export const pl: typeof en = {
@@ -6,7 +7,7 @@ export const pl: typeof en = {
     title: "O sklepie",
     body: (
       <p>
-        <a href={STORE_URL} className="underline">Schronisko Bukowina</a> to polska firma spożywcza, która prowadzi
+        <Link href={STORE_URL}>Schronisko Bukowina</Link> to polska firma spożywcza, która prowadzi
         restaurację i sklep internetowy z własnymi przetworami i daniami gotowymi, włoskimi produktami i zestawami
         prezentowymi. Dziś w sklepie jest około 7000 produktów, a według firmy obsługuje on do 3000 paczek dziennie.
       </p>
