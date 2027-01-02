@@ -27,7 +27,7 @@ export default function CopyEmailButton() {
 
   return (
     <>
-      <IconButton size="sm" label={label.copyEmail} title={label.copyEmail} onClick={copy}>
+      <IconButton variant="muted" size="sm" label={label.copyEmail} title={label.copyEmail} onClick={copy}>
         <Icon aria-hidden />
       </IconButton>
       <span role="status" className="sr-only">{copied && label.copied}</span>

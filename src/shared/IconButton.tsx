@@ -1,8 +1,12 @@
 import type { ComponentProps } from "react";
 
+/** The negative margin keeps the padding, which enlarges the click area, out of the layout. */
+const ghostClass = "-m-2 hover:opacity-70";
+
 const variants = {
-  /** The negative margin keeps the padding, which enlarges the click area, out of the layout. */
-  ghost: "-m-2 hover:opacity-70",
+  ghost: ghostClass,
+  /** Less important than the content next to it. */
+  muted: `${ghostClass} text-muted-foreground`,
   /** Round, readable on top of images. */
   floating: "rounded-full border border-border-strong bg-background shadow-lg hover:bg-accent",
 };
