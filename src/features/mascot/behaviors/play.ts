@@ -27,7 +27,7 @@ function repeat(columns: number[], times: number, ms: number): BodyFrame[] {
 export const play: Behavior = {
   name: "play",
   priority: 2,
-  trigger: { type: "idle", weight: 6, cooldownMs: 20_000, path: "/about" },
+  trigger: { type: "idle", weight: 6, cooldownMs: 10_000, path: "/about" },
   enter: [
     { pose: IDLE, ms: 800 },
     { pose: SQUASH, ms: 90 },

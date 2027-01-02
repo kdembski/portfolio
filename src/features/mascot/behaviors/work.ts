@@ -27,7 +27,7 @@ function read(ms: number): BodyFrame {
 export const work: Behavior = {
   name: "work",
   priority: 2,
-  trigger: { type: "idle", weight: 6, cooldownMs: 20_000, path: "/projects" },
+  trigger: { type: "idle", weight: 6, cooldownMs: 10_000, path: "/projects" },
   enter: [
     { pose: IDLE, ms: 800 },
     { pose: SQUASH, ms: 90 },
