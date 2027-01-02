@@ -116,8 +116,14 @@ export function getView(state: MascotState): View {
     offset: state.offset,
     arm: state.active ? 0 : arm,
     sign: sign === undefined ? null : { column: sign, at, drop },
+    laptop: (state.active && getBodyFrame(state.active).laptop) ?? null,
     portals: getPortals(state),
   };
+}
+
+/** Whether the path is the given page or one of its subpages. */
+export function isWithin(page: string, path: string): boolean {
+  return path === page || path.startsWith(`${page}/`);
 }
 
 export function pickRoutine(
@@ -165,11 +171,16 @@ function startPending(state: MascotState): MascotState {
   return start(state, state.pending);
 }
 
-/** Ends the active behavior through its exit. */
+/** Ends the active behavior through its exit, from the frame where the laptop is the same as now. */
 function cut(state: MascotState): MascotState {
   if (!state.active || state.active.phase === "exit") return state;
 
-  return startPending({ ...state, active: enterPhase(state.active.behavior, "exit") });
+  const { behavior } = state.active;
+  const { laptop } = getBodyFrame(state.active);
+  const exit = enterPhase(behavior, "exit");
+  const index = Math.max(0, behavior.exit.findIndex((frame) => frame.laptop === laptop));
+
+  return startPending({ ...state, active: exit && { ...exit, index } });
 }
 
 function advance({ behavior, phase, index }: ActiveBehavior): ActiveBehavior | null {
@@ -223,7 +234,9 @@ function moveHeld(state: MascotState, pointer: Point, bounds: Bounds): MascotSta
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
-  return behavior?.trigger.type === "idle" && (behavior.trigger.path ?? path) !== path;
+  if (behavior?.trigger.type !== "idle" || behavior.trigger.path === undefined) return false;
+
+  return !isWithin(behavior.trigger.path, path);
 }
 
 export function createReducer(behaviors: Behavior[]) {
@@ -233,8 +246,9 @@ export function createReducer(behaviors: Behavior[]) {
     const moved = { ...state, path, pending };
     const next = belongsElsewhere(state.active?.behavior, path) ? cut(moved) : startPending(moved);
 
-    const arrival = behaviors.find(({ trigger }) => trigger.type === "idle" && trigger.path === path);
-    if (!arrival || reducedMotion || (next.pending && next.pending.priority >= arrival.priority)) return next;
+    const arrival = behaviors.find(({ trigger }) => trigger.type === "idle" && trigger.path !== undefined && isWithin(trigger.path, path));
+    const running = arrival && next.active?.behavior === arrival && next.active.phase !== "exit";
+    if (!arrival || running || reducedMotion || (next.pending && next.pending.priority >= arrival.priority)) return next;
 
     const waiting = { ...next, pending: arrival, lastRunAt: { ...next.lastRunAt, [arrival.name]: now } };
 

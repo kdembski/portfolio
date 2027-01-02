@@ -35,13 +35,15 @@ export interface SignFrame {
 
 export interface BodyFrame {
   pose: Pose;
+  /** Column of laptop.svg. No laptop: it is behind the mascot's back. */
+  laptop?: number;
   /** How far along the way back to the corner the mascot is, from 0 to 1. */
   homeward?: number;
   ms: number;
 }
 
 export type Trigger =
-  /** A routine, picked at random when nothing else runs. With a path: only on that page, and also right on arrival. */
+  /** A routine, picked at random when nothing else runs. With a path: only on that page and its subpages, and also right on arrival. */
   | { type: "idle"; weight: number; cooldownMs: number; path?: string }
   | { type: "event"; name: string };
 
@@ -75,5 +77,7 @@ export interface View {
   arm: number;
   /** `at` is the distance from the body, `drop` how deep it sits; both in sprite pixels. */
   sign: { column: number; at: number; drop: number } | null;
+  /** Column of laptop.svg. */
+  laptop: number | null;
   portals: PortalView[];
 }

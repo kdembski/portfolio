@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { useDrag } from "@/features/mascot/engine/use-drag";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
+import Laptop from "@/features/mascot/laptop/Laptop";
 import Portal from "@/features/mascot/portal/Portal";
 import Sign from "@/features/mascot/sign/Sign";
 import mascot from "@/features/mascot/sprites/mascot.svg";
@@ -24,7 +25,7 @@ function getArmPath(arm: number, drop: number) {
 
 export default function Mascot() {
   const { view, ...controls } = useMascot();
-  const { pose, offset, arm, sign, portals } = view;
+  const { pose, offset, arm, sign, laptop, portals } = view;
   const drop = sign?.drop ?? 0;
   const flying = offset.x !== 0 || offset.y !== 0;
 
@@ -43,8 +44,9 @@ export default function Mascot() {
           <svg aria-hidden viewBox="0 0 20 20" shapeRendering="crispEdges" className="absolute inset-0 size-full overflow-visible">
             <path className="fill-(--mascot-body)" d={getArmPath(arm, drop)} />
           </svg>
+          {laptop !== null && <Laptop column={laptop} />}
           <div className="relative size-15 overflow-hidden">
-            <svg aria-hidden width={840} height={60} viewBox="0 0 280 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
+            <svg aria-hidden width={900} height={60} viewBox="0 0 300 20" style={{ translate: `${pose.column * -20 * SPRITE_PX}px` }}>
               <use href={`${mascot.src}#mascot`} />
             </svg>
           </div>

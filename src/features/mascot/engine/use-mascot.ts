@@ -8,6 +8,7 @@ import {
   getView,
   initialState,
   isFlying,
+  isWithin,
 } from "@/features/mascot/engine/machine";
 import { pickBetween } from "@/features/mascot/engine/random";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
@@ -89,7 +90,7 @@ export function useMascot(): Mascot {
   useEffect(() => {
     if (!free) return;
 
-    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
+    const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path !== undefined && isWithin(trigger.path, path));
     const quietMs = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
     let timer: ReturnType<typeof setTimeout>;
 

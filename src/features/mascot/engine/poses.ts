@@ -19,3 +19,5 @@ export const TUCK: Pose = { column: 10, faceX: 0, faceY: -3 };
 export const BALL_FLAT: Pose = { column: 11, faceX: 0, faceY: 0 };
 export const BALL_TALL: Pose = { column: 12, faceX: 0, faceY: -3 };
 export const UNTUCK: Pose = { column: 13, faceX: 0, faceY: -3 };
+/** Eyes on the laptop at its side. */
+export const WORK: Pose = { column: 14, faceX: -2, faceY: 1 };

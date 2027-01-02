@@ -1,4 +1,4 @@
-/* Fills of mascot.svg, sign.svg and the portals. */
+/* Fills of mascot.svg, sign.svg, laptop.svg and the portals. */
 :root {
   --mascot-body: var(--primary);
   --mascot-eye: oklch(100% 0 0);
@@ -7,6 +7,12 @@
   --phone-case: oklch(48% 0.03 265);
   --phone-screen: oklch(85% 0.09 220);
   --phone-lens: oklch(85% 0.03 250);
+  --mascot-far-arm: color-mix(in oklch, var(--mascot-body), black 22%);
+  --laptop-case: oklch(72% 0.02 275);
+  --laptop-edge: oklch(50% 0.025 275);
+  --laptop-keys: oklch(36% 0.025 275);
+  --laptop-screen: oklch(26% 0.05 275);
+  --laptop-code: oklch(85% 0.11 210);
   --sign-post: oklch(30% 0.02 280);
   --sign-post-shine: oklch(52% 0.03 280);
   --sign-panel: oklch(20% 0.04 290);
