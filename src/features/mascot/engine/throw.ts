@@ -57,6 +57,8 @@ const IMPACT_MS = 80;
 /** Way through the portal until the mascot is out of sight, and the least speed there. */
 export const PORTAL_DEPTH_PX = 60;
 const MIN_PORTAL_SPEED = 350;
+/** The portal pulls in a mascot let go in the air this close to the left edge, unless it is thrown. */
+const PULL_PX = 90;
 
 /** Longest step of the flight, for example after a hidden tab. */
 const MAX_STEP_MS = 50;
@@ -100,12 +102,19 @@ export function getSwingVelocity(samples: PointerSample[], now: number): Point {
   return { x: way.x * gain, y: way.y * gain };
 }
 
+/** Whether the portal pulls in a mascot released at this place. */
+function isPulledIn(place: Point, velocity: Point, bounds: Bounds, portalY: number | null) {
+  if (portalY === null || Math.hypot(velocity.x, velocity.y) >= MIN_THROW_SPEED) return false;
+
+  return place.x - bounds.minX <= PULL_PX && fitsPortal(place.y, portalY);
+}
+
 /** The flight after a release; null on the floor when the swing was too weak. */
 export function startThrow(place: Point, velocity: Point, bounds: Bounds, portalY: number | null = null): Throw | null {
   const speed = Math.hypot(velocity.x, velocity.y);
   if (place.y >= bounds.maxY && speed < MIN_THROW_SPEED) return null;
 
-  return { place, velocity: { x: velocity.x * THROW_SHARE, y: velocity.y * THROW_SHARE }, bounds, portalY, scored: false, impact: null };
+  return { place, velocity: { x: velocity.x * THROW_SHARE, y: velocity.y * THROW_SHARE }, bounds, portalY, scored: isPulledIn(place, velocity, bounds, portalY), impact: null };
 }
 
 function flyAlong(place: number, velocity: number, min: number, max: number, seconds: number) {

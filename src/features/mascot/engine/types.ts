@@ -90,4 +90,6 @@ export interface View {
   laptop: number | null;
   dog: DogView | null;
   portals: PortalView[];
+  /** In the visitor's hand. */
+  held: boolean;
 }

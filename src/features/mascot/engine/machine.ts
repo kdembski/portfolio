@@ -119,6 +119,7 @@ export function getView(state: MascotState): View {
     laptop: (state.active && getBodyFrame(state.active).laptop) ?? null,
     dog: (state.active && getBodyFrame(state.active).dog) ?? null,
     portals: getPortals(state),
+    held: isHeld(state),
   };
 }
 

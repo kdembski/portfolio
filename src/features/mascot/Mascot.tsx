@@ -7,6 +7,7 @@ import { useDrag } from "@/features/mascot/engine/use-drag";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import Laptop from "@/features/mascot/laptop/Laptop";
 import Portal from "@/features/mascot/portal/Portal";
+import PortalHint from "@/features/mascot/portal/PortalHint";
 import Sign from "@/features/mascot/sign/Sign";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import "@/features/mascot/mascot.css";
@@ -26,8 +27,9 @@ function getArmPath(arm: number, drop: number) {
 
 export default function Mascot() {
   const { view, ...controls } = useMascot();
-  const { pose, offset, arm, sign, laptop, dog, portals } = view;
+  const { pose, offset, arm, sign, laptop, dog, portals, held } = view;
   const drop = sign?.drop ?? 0;
+  const target = held && portals.find(({ side }) => side === "left");
   const flying = offset.x !== 0 || offset.y !== 0;
 
   const cornerRef = useRef<HTMLDivElement>(null);
@@ -36,9 +38,10 @@ export default function Mascot() {
   return (
     <>
       {portals.map((portal) => <Portal key={`${portal.side} ${portal.height}`} {...portal} />)}
+      {target && <PortalHint offset={offset} height={target.height} />}
       {/* -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
-          left: at the edge of the content column (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge with the laptop out. */}
-      <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+411px,100%-82px)] z-50 size-15">
+          --mascot-left: at the edge of the content column (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge with the laptop out. */}
+      <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-(--mascot-left) z-50 size-15">
         <Sign sign={sign} arm={arm} />
         <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
           {/* Arm: over the post, behind the body. */}

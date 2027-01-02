@@ -90,6 +90,24 @@ test("the portal takes the mascot at its height only, however fast it flies", ()
   assert.equal(isScored(START.y - 200, -7000), false);
 });
 
+test("the portal pulls in a mascot let go next to it", () => {
+  const near = { x: BOUNDS.minX + 60, y: -300 };
+  const isPulledIn = (place: { x: number; y: number }, x: number, portalY: number | null) => {
+    return startThrow(place, { x, y: 0 }, BOUNDS, portalY)?.scored;
+  };
+
+  assert.equal(isPulledIn(near, 0, near.y), true);
+  assert.equal(isPulledIn(near, 2000, near.y), false);
+  assert.equal(isPulledIn(near, 0, near.y - 200), false);
+  assert.equal(isPulledIn(near, 0, null), false);
+  assert.equal(isPulledIn(START, 0, START.y), false);
+  assert.equal(isPulledIn({ ...near, y: BOUNDS.maxY }, 0, BOUNDS.maxY), undefined);
+
+  let flight = startThrow(near, { x: 0, y: 0 }, BOUNDS, near.y);
+  for (let step = 0; flight && step < 60; step++) flight = flyOn(flight, 16);
+  assert.equal(flight, null);
+});
+
 test("an edge turns the mascot back slower and squashes it for a moment", () => {
   const flight = fly({ x: 0, y: -4000 });
   const hit = flight.findIndex(({ impact }) => impact !== null);
