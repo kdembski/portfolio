@@ -27,12 +27,16 @@ function subscribeToScroll(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-interface Mascot {
-  view: View;
+/** What the pointer does to the mascot. */
+export interface MascotControls {
   grab: (pointer: Point) => void;
   move: (pointer: Point, bounds: Bounds) => void;
   /** `velocity` is that of the swing, in screen pixels per second. */
   release: (velocity: Point, bounds: Bounds) => void;
+}
+
+interface Mascot extends MascotControls {
+  view: View;
 }
 
 /** Connects the engine to the page: route, scroll, timers and the pointer. */
