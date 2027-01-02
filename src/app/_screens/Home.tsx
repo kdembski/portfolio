@@ -10,8 +10,7 @@ import RecommendationCard from "@/features/recommendations/RecommendationCard";
 import RecommendationHighlight from "@/features/recommendations/RecommendationHighlight";
 import Timeline from "@/shared/Timeline";
 import { experience, primarySkills } from "@/features/about/data";
-import LanguageSwitch from "@/features/layout/LanguageSwitch";
-import ThemeToggle from "@/features/layout/ThemeToggle";
+import Header from "@/features/layout/Header";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
 
 // Simple Icons (si) has the brand logos; keyed by primarySkills names, with brand colors.
@@ -58,70 +57,67 @@ export default function Home({ locale }: { locale: Locale }) {
   const [openQuote, closeQuote] = content.quoteMarks;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-16 px-3 sm:px-6 py-16">
-      <section className="flex flex-col gap-4">
-        <div className="flex items-baseline justify-between gap-6">
+    <>
+      <Header locale={locale} />
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-16 px-3 sm:px-6 pt-1 sm:pt-0 pb-16">
+        <section className="flex flex-col gap-4">
           <h1 className="text-4xl font-semibold">Karol Dembski</h1>
-          <div className="flex items-center gap-4">
-            <LanguageSwitch />
-            <ThemeToggle />
+          <p className="text-balance font-mono text-base text-muted-foreground">{content.intro}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+            {primarySkills.map((skill) => {
+              const [Icon, color] = skillIcons[skill];
+              return (
+                <li key={skill} className="inline-flex items-center gap-2">
+                  <Icon size={16} color={color} aria-hidden />
+                  {skill}
+                </li>
+              );
+            })}
+          </ul>
+          <Availability locale={locale} />
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary" href={getLocalePath(locale, "/contact")}>{content.contact}</Button>
+            <Button variant="secondary" href={getLocalePath(locale, "/about")}>{content.about}</Button>
           </div>
-        </div>
-        <p className="text-balance font-mono text-base text-muted-foreground">{content.intro}</p>
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
-          {primarySkills.map((skill) => {
-            const [Icon, color] = skillIcons[skill];
-            return (
-              <li key={skill} className="inline-flex items-center gap-2">
-                <Icon size={16} color={color} aria-hidden />
-                {skill}
-              </li>
-            );
-          })}
-        </ul>
-        <Availability locale={locale} />
-        <div className="flex flex-wrap gap-3">
-          <Button variant="primary" href={getLocalePath(locale, "/contact")}>{content.contact}</Button>
-          <Button variant="secondary" href={getLocalePath(locale, "/about")}>{content.about}</Button>
-        </div>
-        <div className="pt-4">
-          <RecommendationHighlight locale={locale} note={content.quoteNote} />
-        </div>
-      </section>
-      <HomeSection {...content.projects} href={getLocalePath(locale, "/projects")}>
-        <div className="grid gap-4">
-          {projects.slice(0, 2).map((p) => (
-            <ProjectCard key={p.slug} project={p} locale={locale} />
-          ))}
-        </div>
-      </HomeSection>
-      <HomeSection {...content.experience} href={getLocalePath(locale, "/about")}>
-        <Timeline
-          items={experience.map((job) => ({
-            icon: job.icon,
-            period: job.period[locale],
-            title: job.role,
-            subtitle: job.company,
-            description: job.summary[locale],
-          }))}
-        />
-      </HomeSection>
-      <HomeSection {...content.recommendations} href={getLocalePath(locale, "/about#recommendations")}>
-        <div className="grid gap-4">
-          {recommendations.filter(({ quotes }) => quotes).map((recommendation) => (
-            <RecommendationCard key={recommendation.name} recommendation={recommendation} locale={locale} note={content.quoteNote}>
-              <div className="space-y-3">
-                {recommendation.quotes?.[locale].map((q) => (
-                  <blockquote key={q}>{openQuote}{q}{closeQuote}</blockquote>
-                ))}
-              </div>
-            </RecommendationCard>
-          ))}
-        </div>
-        <div>
-          <LinkedinRecommendationsLink locale={locale} />
-        </div>
-      </HomeSection>
-    </main>
+          <div className="pt-4">
+            <RecommendationHighlight locale={locale} note={content.quoteNote} />
+          </div>
+        </section>
+        <HomeSection {...content.projects} href={getLocalePath(locale, "/projects")}>
+          <div className="grid gap-4">
+            {projects.slice(0, 2).map((p) => (
+              <ProjectCard key={p.slug} project={p} locale={locale} />
+            ))}
+          </div>
+        </HomeSection>
+        <HomeSection {...content.experience} href={getLocalePath(locale, "/about")}>
+          <Timeline
+            items={experience.map((job) => ({
+              icon: job.icon,
+              period: job.period[locale],
+              title: job.role,
+              subtitle: job.company,
+              description: job.summary[locale],
+            }))}
+          />
+        </HomeSection>
+        <HomeSection {...content.recommendations} href={getLocalePath(locale, "/about#recommendations")}>
+          <div className="grid gap-4">
+            {recommendations.filter(({ quotes }) => quotes).map((recommendation) => (
+              <RecommendationCard key={recommendation.name} recommendation={recommendation} locale={locale} note={content.quoteNote}>
+                <div className="space-y-3">
+                  {recommendation.quotes?.[locale].map((q) => (
+                    <blockquote key={q}>{openQuote}{q}{closeQuote}</blockquote>
+                  ))}
+                </div>
+              </RecommendationCard>
+            ))}
+          </div>
+          <div>
+            <LinkedinRecommendationsLink locale={locale} />
+          </div>
+        </HomeSection>
+      </main>
+    </>
   );
 }
