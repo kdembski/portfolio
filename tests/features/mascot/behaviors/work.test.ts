@@ -51,12 +51,12 @@ test("the laptop comes out, is typed on and goes back", () => {
   const columns = getRest(working);
 
   assert.equal(columns[0], null);
-  assert.ok(columns.includes(LAPTOP.typeFar) && columns.includes(LAPTOP.typeNear));
+  assert.ok([...LAPTOP.typeFar, ...LAPTOP.typeNear].every((column) => columns.includes(column)));
   assert.equal(columns.at(-1), null);
 });
 
 test("opening another project does not interrupt the work", () => {
-  const typing = playTo(working, LAPTOP.typeFar);
+  const typing = playTo(working, LAPTOP.typeFar[0]);
   const moved = reduce(typing, visit("/projects/lamy"));
 
   assert.equal(moved.active, typing.active);
@@ -66,10 +66,10 @@ test("opening another project does not interrupt the work", () => {
 test("leaving the page puts the laptop away from where it is", () => {
   assert.deepEqual(getRest(reduce(working, visit("/about"))), [null, null]);
 
-  const { halfOut, out, down, ajar, open, turning } = LAPTOP;
+  const { halfOut, out, down, ajar, upright } = LAPTOP;
   assert.deepEqual(getRest(reduce(playTo(working, out), visit("/about"))), [out, halfOut, null, null]);
   assert.deepEqual(
-    getRest(reduce(playTo(working, LAPTOP.typeNear), visit("/about"))),
-    [turning, open, ajar, down, out, halfOut, null, null],
+    getRest(reduce(playTo(working, LAPTOP.typeNear[0]), visit("/about"))),
+    [upright, ajar, down, out, halfOut, null, null],
   );
 });
