@@ -45,11 +45,11 @@ const contents = {
       body: (
         <>
           <p>
-            Away from the screen, I like to be outdoors. Hiking and nature walks are how I slow down
-            and clear my head.
+            I enjoy strategy and logic games, from computer games through board games to card games.
           </p>
           <p>
-            I also enjoy games that require thinking and planning ahead, like strategy, logic and card games.
+            And away from the screen, I like to be outdoors. Hiking and nature walks are how I slow down
+            and clear my head.
           </p>
         </>
       ),
@@ -91,11 +91,11 @@ const contents = {
       body: (
         <>
           <p>
-            Z dala od ekranu lubię spędzać czas na świeżym powietrzu. Najlepiej resetuję głowę w górach
-            albo na spacerze, gdzieś bliżej natury.
+            Interesuję się grami strategicznymi i logicznymi, od komputerowych przez planszowe po karciane.
           </p>
           <p>
-            Lubię też gry, które wymagają myślenia i planowania: strategiczne, logiczne i karciane.
+            A z dala od ekranu lubię spędzać czas na świeżym powietrzu. Najlepiej resetuję głowę w górach
+            albo na spacerze, gdzieś bliżej natury.
           </p>
         </>
       ),
