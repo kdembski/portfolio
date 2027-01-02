@@ -54,7 +54,7 @@ export default function Portal({ side, height, open }: PortalView) {
   return (
     <>
       <div aria-hidden className={`${place} z-40`} style={style}>
-        <div className={`${shape} ${GLOW}`}>
+        <div className={`${shape} ${open ? GLOW : ""}`}>
           <Frames>
             {SHADE_PATHS.map(({ shade, path }) => <path key={shade} style={{ fill: `var(--portal-${shade})` }} d={path} />)}
           </Frames>
@@ -71,7 +71,7 @@ export default function Portal({ side, height, open }: PortalView) {
           {CASING_PATHS.map(({ metal, path }) => <path key={metal} style={{ fill: `var(--casing-${metal})` }} d={path} />)}
         </svg>
         <div className={`${shape} ${GLOW}`}>
-          {SPARKS.map((spark) => (
+          {open && SPARKS.map((spark) => (
             <i
               key={spark.delay}
               className="portal-flow absolute top-1/2 left-1/2 size-0.75 bg-(--portal-ring)"

@@ -11,7 +11,7 @@
   --laptop-case: oklch(72% 0.02 275);
   --laptop-edge: oklch(50% 0.025 275);
   --laptop-keys: oklch(36% 0.025 275);
-  --laptop-screen: oklch(26% 0.05 275);
+  --laptop-logo: oklch(88% 0.015 275);
   --laptop-code: oklch(85% 0.11 210);
   --sign-post: oklch(30% 0.02 280);
   --sign-post-shine: oklch(52% 0.03 280);
@@ -82,12 +82,12 @@
   100% { scale: 1; }
 }
 
-/* It swells, snaps into a slit, and the slit goes out. */
+/* It swells, snaps into a slit, and the slit goes out before the casing jerks past it; all within the casing. */
 @keyframes portal-close {
   0% { scale: 1; animation-timing-function: ease-out; }
   25% { scale: 1.2 0.94; animation-timing-function: ease-in; }
-  60% { scale: 0.08 1.2; animation-timing-function: ease-in; }
-  100% { scale: 0.08 0; }
+  60% { scale: 0.08 1; animation-timing-function: ease-in; }
+  81%, 100% { scale: 0.08 0; }
 }
 
 @keyframes portal-slit {

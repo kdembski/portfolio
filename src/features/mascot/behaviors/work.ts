@@ -6,10 +6,10 @@ const PRESS_MS = 70;
 const PASS_MS = 30;
 
 const [farLeft, farMiddle, farRight] = LAPTOP.typeFar;
-const [nearLeft, nearMiddle, nearRight] = LAPTOP.typeNear;
+const [nearLeft, nearRight] = LAPTOP.typeNear;
 
 /** Columns of the key presses: the arms in turns, never the same key twice in a row. */
-const PRESSES = [farRight, nearLeft, farLeft, nearRight, farRight, nearMiddle, farMiddle, nearLeft];
+const PRESSES = [farRight, nearLeft, farMiddle, nearLeft, farRight, nearRight, farLeft, nearRight];
 
 /** Between two presses one arm passes under the other. */
 function type(count: number): BodyFrame[] {
