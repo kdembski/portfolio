@@ -9,9 +9,10 @@ import {
   initialState,
   isFlying,
 } from "@/features/mascot/engine/machine";
-import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { pickBetween } from "@/features/mascot/engine/random";
 import type { Bounds, Point, View } from "@/features/mascot/engine/types";
 import { getTranslatedPath } from "@/shared/i18n/locale";
+import { prefersReducedMotion } from "@/shared/reduced-motion";
 
 const SIGN_SCROLL_PX = 300;
 
@@ -85,14 +86,14 @@ export function useMascot(): Mascot {
     if (!free) return;
 
     const hasOwnRoutine = behaviors.some(({ trigger }) => trigger.type === "idle" && trigger.path === path);
-    const { min, max } = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
+    const quietMs = hasOwnRoutine ? PAGE_QUIET_MS : QUIET_MS;
     let timer: ReturnType<typeof setTimeout>;
 
     function schedule() {
       timer = setTimeout(() => {
         if (!prefersReducedMotion()) dispatch({ type: "idle", now: Date.now(), random: Math.random() });
         schedule();
-      }, min + Math.random() * (max - min));
+      }, pickBetween(quietMs));
     }
 
     schedule();

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/features/contact/Footer";
 import { getLocaleScript } from "@/features/layout/locale-script";
+import { themeScript } from "@/features/layout/theme-script";
 import Mascot from "@/features/mascot/Mascot";
 import type { Locale } from "@/shared/i18n/locale";
 import "@/app/globals.css";
@@ -15,9 +16,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext"],
 });
-
-// Runs in <head> before paint: saved choice, else system preference. Avoids a flash of the wrong theme.
-const themeScript = `document.documentElement.classList.toggle("dark",localStorage.theme==="dark"||(!("theme" in localStorage)&&matchMedia("(prefers-color-scheme: dark)").matches))`;
 
 export default function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (

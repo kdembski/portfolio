@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent } from "react";
 import { SPRITE_PX } from "@/features/mascot/engine/poses";
-import { prefersReducedMotion } from "@/features/mascot/engine/reduced-motion";
+import { prefersReducedMotion } from "@/shared/reduced-motion";
 import { getSwing, getSwingVelocity, type PointerSample } from "@/features/mascot/engine/throw";
 import type { Bounds, Point } from "@/features/mascot/engine/types";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
