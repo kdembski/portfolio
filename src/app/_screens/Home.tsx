@@ -8,7 +8,7 @@ import { recommendations } from "@/features/recommendations/data";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
 import RecommendationCard from "@/features/recommendations/RecommendationCard";
 import RecommendationHighlight from "@/features/recommendations/RecommendationHighlight";
-import Timeline from "@/features/about/Timeline";
+import Timeline from "@/shared/Timeline";
 import { experience, primarySkills } from "@/features/about/data";
 import LanguageSwitch from "@/features/layout/LanguageSwitch";
 import ThemeToggle from "@/features/layout/ThemeToggle";

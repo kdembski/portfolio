@@ -4,7 +4,7 @@ import Link from "next/link";
 import ChipList from "@/shared/ChipList";
 import ExpandableRecommendation from "@/features/recommendations/ExpandableRecommendation";
 import LinkedinRecommendationsLink from "@/features/recommendations/LinkedinRecommendationsLink";
-import Timeline from "@/features/about/Timeline";
+import Timeline from "@/shared/Timeline";
 import { recommendations } from "@/features/recommendations/data";
 import { experience, primarySkills, secondarySkills } from "@/features/about/data";
 import { getLocalePath, type Locale } from "@/shared/i18n/locale";
