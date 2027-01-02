@@ -229,10 +229,15 @@ function tickBody(state: MascotState, reducedMotion: boolean): MascotState {
   return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
 }
 
+/** Moves the held mascot up to the middle of the window; only a throw carries it further left. */
 function moveHeld(state: MascotState, pointer: Point, bounds: Bounds): MascotState {
   if (!isHeld(state)) return state;
 
-  return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, bounds) };
+  const middle = (bounds.minX + bounds.maxX) / 2;
+  // Caught in flight past the middle, the mascot stays there but goes no further.
+  const minX = Math.min(middle, state.offset.x);
+
+  return { ...state, offset: moveWithin({ x: pointer.x + state.grip.x, y: pointer.y + state.grip.y }, { ...bounds, minX }) };
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {

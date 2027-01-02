@@ -103,7 +103,21 @@ test("a planted sign folds only after the mascot is home", () => {
 
 test("the mascot follows the pointer from where it was grabbed", () => {
   assert.deepEqual(getView(dragged).offset, { x: -300, y: -300 });
-  assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -900, y: -300 });
+});
+
+test("a held mascot stops at the middle of the window", () => {
+  assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -420, y: -300 });
+});
+
+test("a mascot caught past the middle stays there, but goes no further left", () => {
+  let flying = reduce(dragged, THROW);
+  while (flying.offset.x > -600) flying = reduce(flying, FLY);
+
+  const { x, y } = flying.offset;
+  const caught = reduce(flying, { ...GRAB, pointer: { x: 500, y: 500 } });
+
+  assert.deepEqual(reduce(caught, moveTo(400, 500)).offset, { x, y });
+  assert.deepEqual(reduce(caught, moveTo(530, 500)).offset, { x: x + 30, y });
 });
 
 test("a grab in flight continues from the current offset", () => {
