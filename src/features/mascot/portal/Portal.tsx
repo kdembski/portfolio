@@ -20,6 +20,9 @@ const SPARKS = [
 ];
 
 const GLOW = "drop-shadow-[0_0_8px_var(--portal-ring)]";
+/** The glow and the sparks reach past the casing, so they fade in only after the 0.45s of opening. */
+const GLOW_IN = "transition-[filter] delay-450 duration-300 starting:drop-shadow-none";
+const SPARKS_IN = "transition-opacity delay-450 duration-300 starting:opacity-0";
 
 function getTarget({ x, y }: { x: number; y: number }) {
   return { "--spark-x": `${x}px`, "--spark-y": `${y}px` } as CSSProperties;
@@ -54,7 +57,7 @@ export default function Portal({ side, height, open }: PortalView) {
   return (
     <>
       <div aria-hidden className={`${place} z-40`} style={style}>
-        <div className={`${shape} ${open ? GLOW : ""}`}>
+        <div className={`${shape} ${open ? `${GLOW} ${GLOW_IN}` : ""}`}>
           <Frames>
             {SHADE_PATHS.map(({ shade, path }) => <path key={shade} style={{ fill: `var(--portal-${shade})` }} d={path} />)}
           </Frames>
@@ -70,15 +73,17 @@ export default function Portal({ side, height, open }: PortalView) {
         >
           {CASING_PATHS.map(({ metal, path }) => <path key={metal} style={{ fill: `var(--casing-${metal})` }} d={path} />)}
         </svg>
-        <div className={`${shape} ${GLOW}`}>
-          {open && SPARKS.map((spark) => (
-            <i
-              key={spark.delay}
-              className="portal-flow absolute top-1/2 left-1/2 size-0.75 bg-(--portal-ring)"
-              style={{ ...getTarget(spark), animation: `portal-spark 1s ${spark.delay - 1}s ease-in infinite` }}
-            />
-          ))}
-        </div>
+        {open && (
+          <div className={`${shape} ${GLOW} ${SPARKS_IN}`}>
+            {SPARKS.map((spark) => (
+              <i
+                key={spark.delay}
+                className="portal-flow absolute top-1/2 left-1/2 size-0.75 bg-(--portal-ring)"
+                style={{ ...getTarget(spark), animation: `portal-spark 1s ${spark.delay - 1}s ease-in infinite` }}
+              />
+            ))}
+          </div>
+        )}
       </div>
       {/* Part of the rim over the mascot, so that it goes into the portal and not under it. */}
       <div aria-hidden className={`${place} z-60`} style={style}>
