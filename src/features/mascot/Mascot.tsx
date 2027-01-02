@@ -37,8 +37,8 @@ export default function Mascot() {
     <>
       {portals.map((portal) => <Portal key={`${portal.side} ${portal.height}`} {...portal} />)}
       {/* -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
-          left: 100px off the content (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge with the laptop out. */}
-      <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+511px,100%-82px)] z-50 size-15">
+          left: at the edge of the content column (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge with the laptop out. */}
+      <div ref={cornerRef} className="pointer-events-none fixed -bottom-0.75 left-[min(50%+411px,100%-82px)] z-50 size-15">
         <Sign sign={sign} arm={arm} />
         <div className="absolute inset-0" style={{ translate: `${offset.x}px ${offset.y}px` }}>
           {/* Arm: over the post, behind the body. */}
