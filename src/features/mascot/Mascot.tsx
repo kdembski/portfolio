@@ -6,9 +6,9 @@ import { SPRITE_PX } from "@/features/mascot/engine/poses";
 import { useDrag } from "@/features/mascot/engine/use-drag";
 import { useMascot } from "@/features/mascot/engine/use-mascot";
 import Laptop from "@/features/mascot/laptop/Laptop";
-import MiddleLine from "@/features/mascot/portal/MiddleLine";
 import Portal from "@/features/mascot/portal/Portal";
 import PortalHint from "@/features/mascot/portal/PortalHint";
+import ThrowLine from "@/features/mascot/portal/ThrowLine";
 import Sign from "@/features/mascot/sign/Sign";
 import mascot from "@/features/mascot/sprites/mascot.svg";
 import "@/features/mascot/mascot.css";
@@ -39,7 +39,7 @@ export default function Mascot() {
   return (
     <>
       {portals.map((portal) => <Portal key={`${portal.side} ${portal.height}`} {...portal} />)}
-      {target && <MiddleLine visible={target.open} />}
+      {target && <ThrowLine visible={target.open} />}
       {target && held && <PortalHint offset={offset} height={target.height} />}
       {/* -bottom-0.75 skips the sprite's empty bottom row (3px at 60px), so the feet touch the screen edge.
           --mascot-left: at the edge of the content column (half of max-w-3xl) with the sign out, on narrow screens 4px off the screen edge with the laptop out. */}

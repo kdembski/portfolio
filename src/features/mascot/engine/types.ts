@@ -10,6 +10,8 @@ export interface Bounds {
   maxX: number;
   minY: number;
   maxY: number;
+  /** A phone-sized window, below the `sm` breakpoint. */
+  narrow: boolean;
 }
 
 export interface Pose {

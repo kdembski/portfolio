@@ -3,7 +3,7 @@ import test from "node:test";
 import { getPointHomeward, getPointOfLeap, moveWithin } from "@/features/mascot/engine/travel";
 
 test("moveWithin clamps to the bounds and snaps to the grid", () => {
-  const bounds = { minX: -500, maxX: 50, minY: -400, maxY: 0 };
+  const bounds = { minX: -500, maxX: 50, minY: -400, maxY: 0, narrow: false };
 
   assert.deepEqual(moveWithin({ x: -1000, y: 5 }, bounds), { x: -498, y: 0 });
   assert.deepEqual(moveWithin({ x: 100, y: -1000 }, bounds), { x: 48, y: -399 });

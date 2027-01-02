@@ -5,6 +5,9 @@ import { getPortalOffset, pickPortalHeight } from "@/features/mascot/portal/heig
 import { isExitOpen, startWarp, warpOn, type Warp } from "@/features/mascot/portal/warp";
 import { AWAY, getSignFrame, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
+/** Height of the line in a narrow window, as for the portals: 0 is the top of the window, 1 the bottom. */
+const NARROW_LINE_HEIGHT = 2 / 3;
+
 const PHASES = ["enter", "loop", "exit"] as const;
 
 type Phase = (typeof PHASES)[number];
@@ -229,18 +232,20 @@ function tickBody(state: MascotState, reducedMotion: boolean): MascotState {
   return state.active ? startPending(travel({ ...state, active: advance(state.active) })) : state;
 }
 
-/** Offset that puts the mascot in the middle of the window. */
-function getMiddle({ minX, maxX }: Bounds) {
-  return (minX + maxX) / 2;
+/** Where the mascot can be held: right of the middle line, in a narrow window below the line at 2/3 of the height. */
+function getReach(bounds: Bounds): Bounds {
+  if (bounds.narrow) return { ...bounds, minY: getPortalOffset(NARROW_LINE_HEIGHT, bounds) };
+
+  return { ...bounds, minX: (bounds.minX + bounds.maxX) / 2 };
 }
 
-/** Moves the held mascot up to the middle of the window; only a throw carries it further left. */
+/** Moves the held mascot up to the line; only a throw carries it further. */
 function moveHeld(state: MascotState, pointer: Point, bounds: Bounds): MascotState {
   if (!isHeld(state)) return state;
 
   const place = { x: pointer.x + state.grip.x, y: pointer.y + state.grip.y };
 
-  return { ...state, offset: moveWithin(place, { ...bounds, minX: getMiddle(bounds) }) };
+  return { ...state, offset: moveWithin(place, getReach(bounds)) };
 }
 
 function belongsElsewhere(behavior: Behavior | undefined | null, path: string) {
@@ -294,7 +299,8 @@ export function createReducer(behaviors: Behavior[]) {
 
   function grab(state: MascotState, pointer: Point, bounds: Bounds, random: number, reducedMotion: boolean): MascotState {
     const { offset } = state;
-    if (offset.x < getMiddle(bounds)) return state;
+    const reach = getReach(bounds);
+    if (offset.x < reach.minX || offset.y < reach.minY) return state;
 
     const grip = { x: offset.x - pointer.x, y: offset.y - pointer.y };
     if (state.thrown) return { ...state, thrown: null, grip };
@@ -309,7 +315,7 @@ export function createReducer(behaviors: Behavior[]) {
 
     // With reduced motion there are no throws, so nothing to aim at.
     const moves = state.warp !== null || state.portalHeight === null;
-    const nextHeight = moves ? pickPortalHeight(random, state.portalHeight) : state.portalHeight;
+    const nextHeight = moves ? pickPortalHeight(random, state.portalHeight, bounds.narrow) : state.portalHeight;
     const portalHeight = reducedMotion ? null : nextHeight;
 
     return { ...next, active, grip, portalHeight, warp: null };

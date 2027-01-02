@@ -15,7 +15,7 @@ import { AWAY, HELD, PLANTED } from "@/features/mascot/sign/frames";
 
 const reduce = createReducer([drag, lookAround]);
 
-const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
+const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0, narrow: false };
 const SIGN_TICK: Action = { type: "signTick", reducedMotion: false };
 const BODY_TICK: Action = { type: "bodyTick", reducedMotion: false };
 const GRAB: Extract<Action, { type: "grab" }> = { type: "grab", pointer: { x: 1000, y: 700 }, bounds: BOUNDS, random: 0.5, reducedMotion: false };
@@ -107,6 +107,16 @@ test("the mascot follows the pointer from where it was grabbed", () => {
 
 test("a held mascot stops at the middle of the window", () => {
   assert.deepEqual(getView(reduce(dragged, moveTo(-5000, 400))).offset, { x: -420, y: -300 });
+});
+
+test("in a narrow window a mascot is held and caught only below 2/3 of the height", () => {
+  const bounds = { ...BOUNDS, narrow: true };
+  const lifted = run(initialState, { ...GRAB, bounds }, { type: "move", pointer: { x: -5000, y: -5000 }, bounds });
+  assert.deepEqual(lifted.offset, { x: -900, y: -198 });
+
+  const flying = run(lifted, { ...RELEASE, bounds, velocity: { x: 0, y: -3000 } }, FLY, FLY);
+  assert.ok(flying.offset.y < -200);
+  assert.equal(reduce(flying, { ...GRAB, bounds }), flying);
 });
 
 test("a mascot past the middle cannot be caught, neither thrown nor on its way home", () => {

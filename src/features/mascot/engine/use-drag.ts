@@ -10,7 +10,13 @@ const DRAG_THRESHOLD_PX = 6;
 function getBounds(corner: HTMLElement): Bounds {
   const { left, right, top } = corner.getBoundingClientRect();
 
-  return { minX: -left, maxX: document.documentElement.clientWidth - right, minY: -top, maxY: 0 };
+  return {
+    minX: -left,
+    maxX: document.documentElement.clientWidth - right,
+    minY: -top,
+    maxY: 0,
+    narrow: matchMedia("(width < 40rem)").matches,
+  };
 }
 
 /** Pointer handlers that drag and throw the mascot; `corner` is its place at rest. */

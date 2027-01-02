@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { flyOn, getSwingVelocity, startThrow } from "@/features/mascot/engine/throw";
 
-const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0 };
+const BOUNDS = { minX: -900, maxX: 60, minY: -600, maxY: 0, narrow: false };
 const START = { x: -300, y: -300 };
 
 /** Flies until the end; returns the way and how long it took in frames. */
