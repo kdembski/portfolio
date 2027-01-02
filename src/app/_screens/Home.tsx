@@ -25,7 +25,7 @@ const contents = {
   en: {
     intro: (
       <>
-        Software Engineer with <span className="text-primary-text">5+ years</span> of building web applications, design systems and the tooling around them.
+        Software Engineer with <span className="text-primary-text">5+ years</span> of building web applications, <br className="hidden sm:inline" />design systems and the tooling around them.
       </>
     ),
     contact: "Get in touch",
